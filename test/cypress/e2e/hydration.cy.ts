@@ -22,6 +22,9 @@ const ROUTES = [
   '/posts/aboutme',
   '/posts/aboutme_en',
   '/projects',
+  '/projects/tools/screen-recorder',
+  '/projects/tools/raw-editor',
+  '/projects/tools/image-converter',
   '/tags/homelab',
   '/world',
 ]

@@ -12,11 +12,12 @@ It is a [Next.js](https://nextjs.org) 16 app (App Router, React 19, Tailwind CSS
 │   ├── public/
 │   │   ├── posts_md/         Blog posts, one Markdown file per language
 │   │   ├── assets/images/    Images used by pages and posts
-│   │   └── icons/            Home-screen icons listed in the web app manifest
-│   ├── scripts/              generate-icons.mjs, which draws the favicon and app icons
+│   │   ├── icons/            Home-screen icons listed in the web app manifest
+│   │   └── vendor/           Generated: WebAssembly worker files for the small tools (git-ignored)
+│   ├── scripts/              generate-icons.mjs (favicon and app icons), copy-vendor.mjs (public/vendor)
 │   └── src/
 │       ├── app/              Routes (App Router), sitemap.ts, robots.ts, manifest.ts, site icons
-│       ├── components/       UI components (Post/ renders blog posts)
+│       ├── components/       UI components (Post/ renders blog posts, tools/ the small tools)
 │       ├── constants/        Site config, animation presets, globe settings
 │       ├── data/             Page content kept as TypeScript (projects, friends, goals, …)
 │       ├── i18n/             UI translations (en-US, zh-HK, ja-JP)
@@ -42,6 +43,8 @@ npm run dev        # http://localhost:3000
 |---|---|
 | `npm run dev` | Development server with Turbopack |
 | `npm run build` | Production build (pages are pre-rendered at build time) |
+
+`dev` and `build` first run `scripts/copy-vendor.mjs`, which copies the small tools' worker files into `public/vendor/` (see [Small tools](#small-tools)).
 | `npm run start` | Serve the production build on port 3000 |
 | `npm run lint` | ESLint (Next.js core-web-vitals and TypeScript rules) |
 | `npm run icons` | Regenerate the favicon and app icons (see [Site icon](#site-icon)) |
@@ -59,7 +62,10 @@ A plain `npm ci` / `npm install` works. Don't add `--legacy-peer-deps`; if an in
 | `/world` | 3D globe of flights, train routes and visited places |
 | `/goals` | This year's goals, stats and a flight-distance widget |
 | `/arch` | Diagram of the infrastructure behind the site |
-| `/projects`, `/friends` | Project and friend links |
+| `/projects`, `/friends` | Project and friend links; `/projects` also lists the small tools |
+| `/projects/tools/screen-recorder` | Screen recorder (Screen Capture + MediaRecorder APIs) |
+| `/projects/tools/raw-editor` | RAW viewer and editor (LibRaw-Wasm, WebGL 2), with XMP presets |
+| `/projects/tools/image-converter` | Drag-and-drop image converter (ffmpeg.wasm) |
 | `/api/posts` | All post metadata as JSON |
 | `/testComponent/*` | Component playgrounds used during development |
 
@@ -152,6 +158,7 @@ Most non-post content is plain TypeScript data, so updating the site usually mea
 | File | Drives |
 |---|---|
 | `projects.ts`, `friends.ts` | `/projects` and `/friends` |
+| `tools.ts` | The "Small tools" section of `/projects` and the pages under `/projects/tools` |
 | `goals.ts` | `/goals` |
 | `routes.ts`, `train.ts`, `airports.ts`, `worldAirports.ts` | Flights and train routes on the `/world` globe |
 | `infrastructure.ts` | The `/arch` diagram |
@@ -185,9 +192,21 @@ The favicon is a white "A" in Geist (the site's typeface) on a rounded square of
 
 Next.js adds the `<link>` tags for the files in `src/app` by itself, so the root layout's metadata has no `icons` field; setting one would stop Next.js linking `icon.svg` and `apple-icon.png`.
 
+## Small tools
+
+The pages under `/projects/tools` run entirely in the browser; nothing is uploaded. Their code is in `homepage/src/components/tools/`, their list in `homepage/src/data/tools.ts` and their UI text under `tools` in the i18n catalogues.
+
+- **Screen recorder** (`recorder/`): `getDisplayMedia` and `MediaRecorder`, with microphone and tab/system audio mixed through Web Audio. WebM recordings get their duration written in afterwards (`src/lib/tools/webm-duration.ts`), since MediaRecorder leaves it out.
+- **RAW editor** (`raw/`): [LibRaw-Wasm](https://github.com/ybouane/LibRaw-Wasm) decodes the file to 16-bit linear RGB in a worker; a WebGL 2 shader (`raw/shaders.ts`) develops it live. Settings follow Adobe Camera Raw's, so `.xmp` presets and sidecars import (`raw/xmp.ts`) and export. Imported presets are kept in `localStorage`.
+- **Image converter** (`converter/`): ffmpeg.wasm, one file at a time in a worker. The ffmpeg core (about 32 MB) is fetched from jsDelivr on first use, pinned to a version in `converter/ffmpeg.ts`.
+
+Both libraries start Web Workers that load their other files from next to their own URL, so those files are served as they are from `public/vendor/` rather than bundled. `scripts/copy-vendor.mjs` copies them from `node_modules` before `dev` and `build`; on Vercel this relies on the build running `npm run build` (the default), which runs the `prebuild` script.
+
+LibRaw-Wasm is a threaded WebAssembly build, which needs `SharedArrayBuffer` and so a cross-origin isolated page. `next.config.ts` sends `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp` for the RAW editor and its worker files only. Headers only apply to a page load, so links to the editor are plain `<a>` tags, and `src/hooks/use-cross-origin-isolation.ts` reloads the page once if it was reached client-side and turns in-site links on it into full page loads.
+
 ## Tests
 
-The Cypress suite in `test/` checks that the site renders in every interface language and that its interactive controls work. The specs cover the page background, buttons, keyboard navigation, language switching, LaTeX rendering, tag pages and the Markdown versions of pages.
+The Cypress suite in `test/` checks that the site renders in every interface language and that its interactive controls work. The specs cover the page background, buttons, keyboard navigation, language switching, LaTeX rendering, tag pages, the small tools and the Markdown versions of pages.
 
 ```sh
 cd homepage && npm ci && npm run build

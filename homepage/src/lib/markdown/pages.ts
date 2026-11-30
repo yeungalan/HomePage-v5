@@ -14,6 +14,7 @@ import { GOALS_2026, GOAL_STATUS_LABELS } from '@/data/goals';
 import { INFRASTRUCTURE_CONFIG, UPTIME_SLA, UPTIME_STATUS_PAGE_URL } from '@/data/infrastructure';
 import { FOOTER_LINKS, HEADER_MENU_CONFIG } from '@/data/navigation';
 import { PROJECTS_DATA } from '@/data/projects';
+import { TOOLS, getTool, toolHref } from '@/data/tools';
 import { QUOTES_BY_LOCALE } from '@/data/quotes';
 import { FLIGHT_ROUTES } from '@/data/routes';
 import { getSocialLinksArray, type SocialPlatform } from '@/data/social';
@@ -90,8 +91,71 @@ const linkCards = (entries: LinkEntry[]) =>
 export const projectsMarkdown = (): MarkdownPage => ({
   path: '/projects',
   title: t('projects.title'),
-  body: [`# ${t('projects.title')}`, t('projects.subtitle'), linkCards(PROJECTS_DATA)].join('\n\n'),
+  body: [
+    `# ${t('projects.title')}`,
+    t('projects.subtitle'),
+    linkCards(PROJECTS_DATA),
+    `## ${t('tools.sectionTitle')}`,
+    t('tools.sectionSubtitle'),
+    bulletList(
+      TOOLS.map((tool) => `${link(t(`tools.${tool.key}.title`), toolHref(tool))}: ${t(`tools.${tool.key}.summary`)}`),
+    ),
+  ].join('\n\n'),
 });
+
+// ---------------------------------------------------------------------------
+// Small tools (/projects/tools/:slug)
+
+/**
+ * What each tool page offers. The pages are interactive and run in the
+ * browser, so this describes them rather than rendering their controls.
+ */
+const TOOL_DETAILS: Record<string, string[]> = {
+  'screen-recorder': [
+    'Records the entire screen, a window or a browser tab through the Screen Capture API (`getDisplayMedia`) and encodes it with `MediaRecorder`.',
+    'Formats: MP4 (H.264) or WebM (VP9 / VP8), whichever the browser can encode.',
+    'Options: quality (2.5, 8 or 16 Mbps), resolution (as captured, 4K, 1080p, 720p), 15/30/60 fps, a 3 or 5 second countdown, and a hint for which surface the picker suggests.',
+    'Audio: tab or system audio and the microphone, mixed into one track with Web Audio.',
+    'Pause and resume while recording; stopping sharing from the browser ends the recording.',
+    'Recordings stay in the tab until downloaded. WebM files get their duration written in, so players can seek in them.',
+    'Needs a desktop browser; phones and tablets cannot capture the screen from a web page.',
+  ],
+  'raw-editor': [
+    'Opens camera RAW files (CR2, CR3, NEF, ARW, DNG, RAF, ORF, RW2, PEF and more), decoded by LibRaw compiled to WebAssembly (LibRaw-Wasm) to 16-bit linear RGB.',
+    'Develops the image live on the GPU (WebGL 2) with Camera Raw style controls: white balance (as shot, auto, presets, temperature and tint), exposure, contrast, highlights, shadows, whites, blacks, clarity, dehaze, vibrance, saturation, a point and parametric tone curve, an eight-band colour mixer (hue, saturation, luminance), post-crop vignette, and crop with straighten.',
+    'Histogram with highlight and shadow clipping warnings, a before view, and zoom to fit, 50%, 100% or 200%.',
+    'Imports Adobe Lightroom / Camera Raw XMP presets and sidecars. They are kept in the browser (localStorage) as a preset library; settings the editor does not model are listed as ignored.',
+    'Exports a JPEG, PNG or WebP at full size or a chosen long edge, and an XMP sidecar with the edits that Lightroom and Camera Raw can read.',
+    'The page is served cross-origin isolated (COOP/COEP headers) because the WebAssembly build uses threads.',
+  ],
+  'image-converter': [
+    'Converts images with ffmpeg compiled to WebAssembly (ffmpeg.wasm), loaded on first use from jsDelivr.',
+    'Add images by drag and drop, the file picker, or pasting from the clipboard; any number at once.',
+    'Outputs: PNG, JPEG, WebP, GIF, BMP, TIFF, ICO, TGA, QOI and JPEG 2000.',
+    'Options: quality for JPEG and WebP, lossless WebP, a background colour for JPEG (which has no transparency), fit within a maximum width and height (never upscaling), and keeping the frames of animated GIFs as animated GIF or WebP.',
+    'Inputs ffmpeg cannot decode (HEIC, AVIF, SVG) are decoded by the browser first, where it can.',
+    'Each converted file downloads on its own, or all of them as one ZIP.',
+  ],
+};
+
+export const toolMarkdown = (slug: string): MarkdownPage | null => {
+  const tool = getTool(slug);
+  if (!tool) return null;
+  const title = t(`tools.${tool.key}.title`);
+  return {
+    path: toolHref(tool),
+    title,
+    meta: { description: t(`tools.${tool.key}.description`) },
+    body: [
+      `# ${title}`,
+      t(`tools.${tool.key}.description`),
+      sentence(t('tools.private')),
+      '## What it does',
+      bulletList(TOOL_DETAILS[tool.slug] ?? []),
+      `Open ${link(toolHref(tool), toolHref(tool))} in a browser to use it. ${link(t('tools.back'), '/projects')}`,
+    ].join('\n\n'),
+  };
+};
 
 export const friendsMarkdown = (): MarkdownPage => ({
   path: '/friends',

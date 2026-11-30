@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { getAllTags, getPosts } from '@/lib/posts';
 import { tagHref } from '@/lib/tags';
 import { SITE_CONFIG } from '@/constants/site';
+import { TOOLS, toolHref } from '@/data/tools';
 
 const BASE_URL = SITE_CONFIG.url;
 
@@ -38,6 +39,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
+  const toolPages = TOOLS.map((tool) => ({
+    url: `${BASE_URL}${toolHref(tool)}`,
+    lastModified: new Date(),
+    changeFrequency: 'monthly' as const,
+    priority: 0.5,
+  }));
+
   return [
     {
       url: BASE_URL,
@@ -52,6 +60,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     },
     ...staticPages,
+    ...toolPages,
     ...postEntries,
     ...tagEntries,
   ];

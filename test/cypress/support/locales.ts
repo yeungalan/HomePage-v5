@@ -62,4 +62,14 @@ export const LOCALES: LocaleExpectation[] = [
 ]
 
 /** Top-level routes that should render in every language. */
-export const ROUTES = ['/', '/goals', '/posts', '/projects', '/friends', '/arch']
+export const ROUTES = [
+  '/',
+  '/goals',
+  '/posts',
+  '/projects',
+  '/friends',
+  '/arch',
+  '/projects/tools/screen-recorder',
+  '/projects/tools/raw-editor',
+  '/projects/tools/image-converter',
+]

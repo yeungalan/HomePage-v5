@@ -16,6 +16,8 @@ import { HEADER_MENU_CONFIG } from '@/data/navigation';
  *   keyboard mode.
  * - Post pages opt out entirely: there ← / → mean previous / next post (see
  *   PostNavigation) and no hints are shown, so reading stays undisturbed.
+ * - So do the small tools under /projects/tools, so a stray key press can't
+ *   navigate away from a recording or an edit in progress.
  */
 
 /** Every navigable section, in header order (the "More" submenu flattened in). */
@@ -52,6 +54,11 @@ const sectionIndexOf = (pathname: string) =>
   );
 
 const isPostPage = (pathname: string) => pathname.startsWith('/posts/');
+
+const isToolPage = (pathname: string) => pathname.startsWith('/projects/tools/');
+
+/** Pages that keep the keyboard to themselves. */
+const optsOut = (pathname: string) => isPostPage(pathname) || isToolPage(pathname);
 
 const isTypingTarget = (target: EventTarget | null) => {
   if (!(target instanceof HTMLElement)) return false;
@@ -180,7 +187,7 @@ export function KeyboardNav() {
       if (['Shift', 'Control', 'Alt', 'Meta', 'CapsLock'].includes(e.key)) return;
 
       const { active, typed, hints, pathname } = state.current;
-      if (isPostPage(pathname)) return;
+      if (optsOut(pathname)) return;
 
       if (e.key === 'Escape') {
         if (typed) setTyped('');
@@ -250,9 +257,9 @@ export function KeyboardNav() {
     };
   }, [exit, goToSection]);
 
-  // Leave keyboard mode when opening a post (e.g. by its hint from /posts).
+  // Leave keyboard mode when opening a post (e.g. by its hint from /posts) or a tool.
   useEffect(() => {
-    if (isPostPage(pathname)) exit();
+    if (optsOut(pathname)) exit();
   }, [pathname, exit]);
 
   // While in keyboard mode, keep the hints in sync with the page.

@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { ISOLATED_TOOL_PATHS } from "./src/data/tools";
 
 /**
  * Requests whose Accept header lists `text/markdown`, as AI agents and other
@@ -11,7 +12,29 @@ const ACCEPTS_MARKDOWN = [{ type: 'header' as const, key: 'accept', value: '(.*)
  * Pages with a Markdown version. Each is served by the route handler at the
  * same path under /md (src/app/md/), built from the data the page renders.
  */
-const MARKDOWN_PAGES = ['/', '/posts', '/posts/:slug', '/tags/:slug', '/projects', '/friends', '/goals', '/world', '/arch'];
+const MARKDOWN_PAGES = [
+  '/',
+  '/posts',
+  '/posts/:slug',
+  '/tags/:slug',
+  '/projects',
+  '/projects/tools/:slug',
+  '/friends',
+  '/goals',
+  '/world',
+  '/arch',
+];
+
+/**
+ * Cross-origin isolation, which SharedArrayBuffer (threaded WebAssembly) needs.
+ * Only the tool pages that need it get it, since `require-corp` blocks
+ * cross-origin resources that don't opt in. The RAW editor's worker files are
+ * included so its nested workers inherit the same policy.
+ */
+const CROSS_ORIGIN_ISOLATION = [
+  { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
+  { key: 'Cross-Origin-Embedder-Policy', value: 'require-corp' },
+];
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -25,6 +48,12 @@ const nextConfig: NextConfig = {
   },
   images: {
     remotePatterns: [new URL("https://avatar.iran.liara.run/**")]
+  },
+  async headers() {
+    return [...ISOLATED_TOOL_PATHS, '/vendor/libraw-wasm/:file*'].map((source) => ({
+      source,
+      headers: CROSS_ORIGIN_ISOLATION,
+    }));
   },
   async rewrites() {
     return {

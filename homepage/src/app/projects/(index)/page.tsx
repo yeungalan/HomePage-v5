@@ -3,6 +3,7 @@
 import { useTranslation } from '@/i18n'
 import { LinkCardGrid } from '@/components/LinkCard'
 import { PROJECTS_DATA } from '@/data/projects'
+import { ToolCardGrid } from '@/components/tools/ToolCardGrid'
 
 export default function ProjectsPage() {
   const t = useTranslation()
@@ -14,6 +15,7 @@ export default function ProjectsPage() {
       </header>
       <main className="mt-10 flex w-full flex-col">
         <LinkCardGrid entries={PROJECTS_DATA} />
+        <ToolCardGrid />
       </main>
     </div>
   )

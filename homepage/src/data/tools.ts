@@ -9,7 +9,7 @@ export interface ToolEntry {
   /** URL segment under /projects/tools/. */
   slug: string;
   /** i18n key prefix: `tools.<key>.title`, `tools.<key>.description`, … */
-  key: 'recorder' | 'raw' | 'converter' | 'pdf' | 'timer' | 'speedometer';
+  key: 'recorder' | 'raw' | 'converter' | 'pdf' | 'timer' | 'speedometer' | 'qr';
   /** MingCute icon shown on the card and page header. */
   icon: string;
   /** Accent colour of the icon tile. */
@@ -59,6 +59,12 @@ export const TOOLS: ToolEntry[] = [
     key: 'speedometer',
     icon: 'mingcute:dashboard-3-line',
     color: '#10B981',
+  },
+  {
+    slug: 'qr-code',
+    key: 'qr',
+    icon: 'mingcute:qrcode-line',
+    color: '#8B5CF6',
   },
 ];
 

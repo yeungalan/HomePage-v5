@@ -69,6 +69,7 @@ A plain `npm ci` / `npm install` works. Don't add `--legacy-peer-deps`; if an in
 | `/projects/tools/pdf-merge` | Merge PDFs and reorder, rotate or remove pages (pdf-lib, pdf.js) |
 | `/projects/tools/timer` | Countdown timers that ring and send notifications |
 | `/projects/tools/speedometer` | GPS speedometer with the route on a map, exportable as GPX, KML, GeoJSON or CSV |
+| `/projects/tools/qr-code` | QR code generator for links, Wi-Fi, contacts, events and more, saved as PNG or SVG |
 | `/api/posts` | All post metadata as JSON |
 | `/testComponent/*` | Component playgrounds used during development |
 
@@ -205,6 +206,7 @@ The pages under `/projects/tools` run entirely in the browser; nothing is upload
 - **PDF merge and reorder** (`pdf/`): plain JavaScript. [pdf-lib](https://pdf-lib.js.org) copies the chosen pages, in order and with any rotation, into a new PDF (`pdf/merge.ts`); pdf.js only draws the thumbnails (`pdf/pdfjs.ts`). Encrypted PDFs are refused, since their pages would be copied still encrypted.
 - **Countdown timer** (`timer/`): each timer stores when it ends, so background-tab throttling can't make it late, and one plain `setTimeout` per timer fires at that moment (a chained timer would be throttled to once a minute in a hidden tab). Notifications go through `public/timer-sw.js`, a service worker registered with the timer page as its scope (Chrome on Android only shows notifications from one); it has no fetch handler, so it caches nothing.
 - **GPS speedometer** (`speedometer/`): `watchPosition` with high accuracy; `speedometer/track.ts` turns fixes into speeds, distance (ignoring movement inside the fixes' accuracy radius) and statistics, and writes GPX, KML, GeoJSON and CSV. The map is [Leaflet](https://leafletjs.com) with OpenStreetMap tiles, loaded only in the browser; in dark mode a CSS filter inverts the tiles (`globals.css`). A Screen Wake Lock keeps the screen on while tracking, and the track is saved to `localStorage` in a compact form.
+- **QR code generator** (`qr/`): [uqr](https://github.com/unjs/uqr) encodes the text (`qr/payload.ts` builds it for Wi-Fi, vCard, mailto:, SMSTO:, tel:, map links and VEVENT) into a grid of modules; `qr/render.ts` turns the grid into SVG path data in the chosen style, which fills the preview, the SVG file and, through `Path2D`, the PNG canvas. Where the browser has a `BarcodeDetector`, the drawn code is read back to check that it scans. Only the style is kept in `localStorage`.
 
 These libraries start Web Workers that load their other files from next to their own URL (or, for pdf.js, from URLs it is given), so those files are served as they are from `public/vendor/` rather than bundled. `scripts/copy-vendor.mjs` copies them from `node_modules` before `dev` and `build`; on Vercel this relies on the build running `npm run build` (the default), which runs the `prebuild` script.
 

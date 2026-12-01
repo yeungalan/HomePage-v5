@@ -32,6 +32,7 @@ const PAGES: { path: string; heading: RegExp }[] = [
   { path: '/projects/tools/pdf-merge', heading: /^# PDF Merge & Reorder$/m },
   { path: '/projects/tools/timer', heading: /^# Countdown Timer$/m },
   { path: '/projects/tools/speedometer', heading: /^# GPS Speedometer$/m },
+  { path: '/projects/tools/qr-code', heading: /^# QR Code Generator$/m },
   { path: '/friends', heading: /^# Friends$/m },
   { path: '/goals', heading: /^# \d{4} Goals$/m },
   { path: '/world', heading: /^# Places I visited$/m },

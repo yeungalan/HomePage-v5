@@ -12,6 +12,7 @@
  *  - The converter queues dropped images and videos.
  *  - The countdown timer counts down, finishes and keeps its timers.
  *  - The speedometer turns (stubbed) GPS fixes into a speed and a track.
+ *  - The QR code generator encodes text and Wi-Fi details, and saves SVG and PNG.
  *  - The PDF tool shows the pages of dropped PDFs, reorders them and downloads
  *    the merged file.
  *
@@ -26,6 +27,7 @@ const TOOLS = [
   { path: '/projects/tools/pdf-merge', title: 'PDF Merge & Reorder', control: 'Download PDF' },
   { path: '/projects/tools/timer', title: 'Countdown Timer', control: 'Start' },
   { path: '/projects/tools/speedometer', title: 'GPS Speedometer', control: 'Start tracking' },
+  { path: '/projects/tools/qr-code', title: 'QR Code Generator', control: 'Copy image' },
 ]
 
 const header = (headers: Record<string, string | string[]>, name: string) => [headers[name] ?? []].flat().join(', ')
@@ -255,5 +257,37 @@ describe('Small tools', () => {
     cy.window({ timeout: 8000 }).should((win) => {
       expect(JSON.parse(win.localStorage.getItem('tools.speedometer.track.v1') ?? 'null')?.segments?.[0]?.length).to.be.gte(3)
     })
+  })
+
+  it('encodes text and Wi-Fi details, remembers the style and saves SVG and PNG', () => {
+    visitHydrated('/projects/tools/qr-code', {
+      onBeforeLoad(win) {
+        win.localStorage.removeItem('tools.qr.style.v1')
+      },
+    })
+    cy.contains('Fill in the content to make a code.').should('be.visible')
+    cy.contains('button', /^SVG$/).should('be.disabled')
+    cy.get('textarea').type('https://example.com')
+    // 19 bytes need version 2 (25 × 25 modules) at level M.
+    cy.get('svg[aria-label="QR code"]').should('have.attr', 'data-version', '2')
+    cy.get('[data-testid=qr-info]').should('contain.text', '25 × 25 modules').and('contain.text', '19 bytes')
+    cy.contains('button', /^SVG$/).click()
+    cy.readFile('cypress/downloads/qr-text.svg').should('contain', '<svg').and('contain', 'viewBox="0 0 33 33"')
+    cy.contains('button', /^PNG$/).click()
+    cy.readFile('cypress/downloads/qr-text.png', 'binary').should((png: string) => {
+      expect(png.startsWith('\x89PNG')).to.equal(true)
+    })
+
+    cy.get('[role=radiogroup][aria-label="Dots"]').contains('button', 'Rounded').click()
+    cy.window().should((win) => {
+      expect(JSON.parse(win.localStorage.getItem('tools.qr.style.v1') ?? '{}').dots).to.eq('rounded')
+    })
+
+    cy.contains('[role=radio]', 'Wi-Fi').click()
+    cy.contains('label', 'Network name (SSID)').parent().find('input').type('Cafe;Net')
+    cy.contains('label', /^Password$/).parent().find('input').should('have.attr', 'type', 'password').type('secret')
+    cy.contains('summary', 'Encoded text').click()
+    cy.get('[data-testid=qr-payload]').should('have.text', 'WIFI:T:WPA;S:Cafe\\;Net;P:secret;;')
+    cy.get('svg[aria-label="QR code"]').should('exist')
   })
 })

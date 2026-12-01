@@ -28,6 +28,7 @@ const ROUTES = [
   '/projects/tools/pdf-merge',
   '/projects/tools/timer',
   '/projects/tools/speedometer',
+  '/projects/tools/qr-code',
   '/tags/homelab',
   '/world',
 ]

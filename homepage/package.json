@@ -56,7 +56,8 @@
     "stats.js": "^0.17.0",
     "tailwind-merge": "^3.5.0",
     "tailwind-variants": "^3.2.2",
-    "three": "^0.186.1"
+    "three": "^0.186.1",
+    "uqr": "0.1.3"
   },
   "devDependencies": {
     "@iconify-json/mingcute": "^1.2.7",

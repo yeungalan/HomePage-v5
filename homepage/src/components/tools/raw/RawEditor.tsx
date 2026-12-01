@@ -33,6 +33,7 @@ import { LibRawClient, as16Bit } from './libraw'
 import { PresetStorageError, createPreset, loadPresets, savePresets, type StoredPreset } from './presets'
 import { RawRenderer, WebGLUnavailableError, type DevelopUniforms, type ViewMapping } from './renderer'
 import { applyXmp, parseXmp, writeXmp, type ParsedXmp } from './xmp'
+import { cachedAdobeTable, loadAdobeTable } from './adobeTables'
 
 /**
  * RAW viewer and editor: LibRaw (WebAssembly) decodes the file to 16-bit
@@ -247,6 +248,7 @@ export const RawEditor = () => {
         vignette: [d.vignette.amount / 100, d.vignette.midpoint / 100, d.vignette.feather / 100, d.vignette.roundness / 100],
         crop,
         clipWarning: options.clip ?? 0,
+        profileAmount: options.before || !d.look ? 0 : d.look.amount / 100,
       }
     },
     [info, defaults],
@@ -279,6 +281,30 @@ export const RawEditor = () => {
     return { mapping, rect, canvasW, canvasH, scale, fit, zoomable: shownW > canvasW || shownH > canvasH }
   }, [info, viewport, cropMode, settings.crop, zoom, center])
 
+  // The profile's tables follow settings.look (decoded and cached by fingerprint).
+  const [tablesVersion, setTablesVersion] = useState(0)
+  const lookKey = settings.look?.tables.map((table) => table.hash).join(',') ?? ''
+  useEffect(() => {
+    if (!ready) return
+    let cancelled = false
+    const hashes = lookKey ? lookKey.split(',') : []
+    Promise.all(hashes.map((hash) => cachedAdobeTable(hash) ?? Promise.reject(new Error('missing table'))))
+      .then((tables) => {
+        const renderer = rendererRef.current
+        if (cancelled || !renderer) return
+        renderer.setLookTable(tables.find((table) => table.kind === 'look') ?? null)
+        renderer.setRgbTable(tables.find((table) => table.kind === 'rgb') ?? null)
+        setTablesVersion((version) => version + 1)
+      })
+      .catch(() => {
+        rendererRef.current?.setLookTable(null)
+        rendererRef.current?.setRgbTable(null)
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [ready, lookKey])
+
   // Curve texture follows the curve settings.
   useEffect(() => {
     if (!ready) return
@@ -303,7 +329,7 @@ export const RawEditor = () => {
       renderer.render(view.mapping, uniforms)
     })
     return () => cancelAnimationFrame(frame.current)
-  }, [ready, view, settings, before, clipWarning, cropMode, uniformsFor])
+  }, [ready, view, settings, before, clipWarning, cropMode, uniformsFor, tablesVersion])
 
   // Histogram of the developed crop, shortly after edits settle.
   useEffect(() => {
@@ -321,7 +347,7 @@ export const RawEditor = () => {
       }
     }, 150)
     return () => clearTimeout(timer)
-  }, [ready, info, settings, before, uniformsFor])
+  }, [ready, info, settings, before, uniformsFor, tablesVersion])
 
   // ---------------------------------------------------------------------------
   // Opening files
@@ -353,14 +379,26 @@ export const RawEditor = () => {
     return { added, problems, lastParsed: applyToImage && added.length === 1 ? lastParsed : null }
   }
 
-  const applyParsed = (parsed: ParsedXmp, label: string) => {
+  const applyParsed = async (parsed: ParsedXmp, label: string) => {
     const image = infoRef.current
     if (!image) return
+    // A profile look's tables are decoded (and cached) before the look is applied.
+    let tableProblem: string | null = null
+    if (parsed.look) {
+      try {
+        await Promise.all(parsed.look.tables.map((table) => loadAdobeTable(table.hash, table.encoded)))
+      } catch (error) {
+        tableProblem = error instanceof Error ? error.message : String(error)
+        parsed = { ...parsed, look: undefined, applied: parsed.applied - 1 }
+      }
+    }
     setSettings((current) => applyXmp(current, parsed, { asShot: image.asShot, auto: image.auto, flip: image.flip }))
     setMessage({
-      tone: parsed.ignored.length ? 'warning' : 'info',
+      tone: parsed.ignored.length || tableProblem ? 'warning' : 'info',
       text:
         t('tools.raw.applied', { name: label, count: parsed.applied }) +
+        (parsed.look ? ` ${t('tools.raw.lookApplied', { name: parsed.look.name })}` : '') +
+        (tableProblem ? ` ${t('tools.raw.lookFailed', { message: tableProblem })}` : '') +
         (parsed.ignored.length ? ` ${t('tools.raw.ignored', { list: parsed.ignored.slice(0, 8).join(', ') })}` : ''),
     })
   }
@@ -451,7 +489,7 @@ export const RawEditor = () => {
 
       if (sidecar) {
         const { lastParsed, problems } = await importXmpFiles([sidecar], true)
-        if (lastParsed) applyParsed(lastParsed, sidecar.name)
+        if (lastParsed) await applyParsed(lastParsed, sidecar.name)
         if (problems.length) setMessage({ tone: 'error', text: problems.join(' ') })
       }
     } catch (error) {
@@ -478,7 +516,7 @@ export const RawEditor = () => {
     }
     if (xmps.length) {
       const { added, problems, lastParsed } = await importXmpFiles(xmps, ready)
-      if (lastParsed) applyParsed(lastParsed, added[0].name)
+      if (lastParsed) await applyParsed(lastParsed, added[0].name)
       else if (added.length) setMessage({ tone: 'info', text: t('tools.raw.imported', { count: added.length }) })
       if (problems.length) setMessage({ tone: 'error', text: problems.join(' ') })
       return
@@ -889,6 +927,40 @@ export const RawEditor = () => {
 
         <fieldset disabled={!ready} className="flex flex-col gap-3 disabled:opacity-50">
           <Section title={t('tools.raw.basic')} icon="mingcute:sun-line">
+            <div className="flex flex-col gap-2 rounded-xl bg-gray-50 p-2.5 dark:bg-zinc-800/60">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs text-gray-700 dark:text-gray-300">{t('tools.raw.profile')}</span>
+                <span className="flex min-w-0 items-center gap-1">
+                  <span className="truncate text-xs font-medium text-gray-900 dark:text-gray-100" title={settings.look?.name}>
+                    {settings.look ? settings.look.name : t('tools.raw.profileDefault')}
+                  </span>
+                  {settings.look && (
+                    <button
+                      type="button"
+                      aria-label={t('tools.raw.removeProfile')}
+                      title={t('tools.raw.removeProfile')}
+                      onClick={() => set('look', null)}
+                      className="rounded p-0.5 text-gray-400 hover:text-gray-900 dark:hover:text-gray-100"
+                    >
+                      <Icon icon="mingcute:close-line" className="text-sm" aria-hidden />
+                    </button>
+                  )}
+                </span>
+              </div>
+              {settings.look ? (
+                <DevelopSlider
+                  label={t('tools.raw.profileAmount')}
+                  value={settings.look.amount}
+                  min={0}
+                  max={200}
+                  step={1}
+                  defaultValue={100}
+                  onChange={(amount) => settings.look && set('look', { ...settings.look, amount })}
+                />
+              ) : (
+                <p className="text-[11px] leading-snug text-gray-500 dark:text-gray-400">{t('tools.raw.profileHint')}</p>
+              )}
+            </div>
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs text-gray-700 dark:text-gray-300">{t('tools.raw.whiteBalance')}</span>
               <Select

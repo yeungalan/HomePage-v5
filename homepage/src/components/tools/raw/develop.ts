@@ -56,6 +56,18 @@ export interface Crop {
 
 export const FULL_CROP: Crop = { left: 0, top: 0, right: 1, bottom: 1, angle: 0 }
 
+/**
+ * A profile look from an Adobe XMP: its colour tables (decoded and cached by
+ * fingerprint in adobeTables.ts) and how strongly to apply them.
+ */
+export interface Look {
+  name: string
+  /** Table fingerprints and the crs property that referenced each (LookTable, RGBTable, …). */
+  tables: { hash: string; property: string }[]
+  /** 0–200 %. */
+  amount: number
+}
+
 export interface DevelopSettings {
   whiteBalance: WhiteBalanceMode
   /** Kelvin, 2000–50000. */
@@ -81,6 +93,7 @@ export interface DevelopSettings {
   lum: number[]
   vignette: { amount: number; midpoint: number; feather: number; roundness: number }
   crop: Crop
+  look: Look | null
 }
 
 export const createDefaultSettings = (asShot = { temperature: 5500, tint: 0 }): DevelopSettings => ({
@@ -104,6 +117,7 @@ export const createDefaultSettings = (asShot = { temperature: 5500, tint: 0 }): 
   lum: Array(8).fill(0),
   vignette: { amount: 0, midpoint: 50, feather: 50, roundness: 0 },
   crop: FULL_CROP,
+  look: null,
 })
 
 /** Slider definitions for the Basic panel (and friends), in panel order. */

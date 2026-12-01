@@ -6,9 +6,14 @@
  * mipmaps. The develop shader runs per output pixel:
  *
  *   view → crop → sample → white balance → exposure → dehaze
+ *   → profile look table (HSV, linear ProPhoto)
  *   → tone (whites/blacks, shadows/highlights, highlight roll-off, contrast,
- *     clarity) on luminance → vibrance/saturation/HSL → curves → vignette
- *   → sRGB
+ *     clarity) on luminance → profile RGB table → vibrance/saturation/HSL
+ *   → curves → vignette → sRGB
+ *
+ * The two profile tables come from Adobe XMP looks (adobeTables.ts) and sit
+ * where Adobe's DNG SDK applies them: the HSV look table after exposure and
+ * before the tone curve, the RGB table after it.
  *
  * Tone is applied to luminance and carried to the colour as a ratio, so hues
  * hold; colours pushed past white are desaturated towards it instead of
@@ -36,6 +41,7 @@ void main() {
 
 export const DEVELOP_FRAGMENT = /* glsl */ `#version 300 es
 precision highp float;
+precision highp sampler3D;
 
 uniform sampler2D uImage;
 uniform sampler2D uCurve;
@@ -69,6 +75,26 @@ uniform bool uCurveOn;
 uniform vec4 uVignette;
 uniform float uBlurLod;
 uniform int uClipWarning;
+
+// Profile look table: HSV deltas (hue shift °, saturation scale, value scale),
+// texel (saturation, hue, value).
+uniform sampler3D uLookTable;
+uniform bool uLookOn;
+uniform ivec3 uLookDims;
+uniform bool uLookSrgb;
+uniform float uLookAmount;
+uniform mat3 uToProPhoto;
+uniform mat3 uFromProPhoto;
+
+// Profile RGB table: texel (blue, green, red) holds the output RGB.
+uniform sampler3D uRgbTable;
+uniform bool uRgbOn;
+uniform int uRgbDivisions;
+uniform mat3 uRgbToTable;
+uniform mat3 uRgbFromTable;
+uniform int uRgbGamma;
+uniform bool uRgbExtend;
+uniform float uRgbAmount;
 
 out vec4 outColor;
 
@@ -142,6 +168,141 @@ vec3 hslToRgb(vec3 hsl) {
   return vec3(hueToRgb(p, q, hsl.x + 1.0 / 3.0), hueToRgb(p, q, hsl.x), hueToRgb(p, q, hsl.x - 1.0 / 3.0));
 }
 
+vec3 rgbToHsv6(vec3 c) {
+  float mx = max(c.r, max(c.g, c.b));
+  float mn = min(c.r, min(c.g, c.b));
+  float d = mx - mn;
+  float h = 0.0;
+  if (d > 0.0) {
+    if (mx == c.r) h = (c.g - c.b) / d;
+    else if (mx == c.g) h = (c.b - c.r) / d + 2.0;
+    else h = (c.r - c.g) / d + 4.0;
+    if (h < 0.0) h += 6.0;
+  }
+  return vec3(h, mx > 0.0 ? d / mx : 0.0, mx);
+}
+vec3 hsv6ToRgb(vec3 hsv) {
+  float h = mod(hsv.x, 6.0);
+  float s = hsv.y;
+  float v = hsv.z;
+  float i = floor(h);
+  float f = h - i;
+  float p = v * (1.0 - s);
+  float q = v * (1.0 - s * f);
+  float t = v * (1.0 - s * (1.0 - f));
+  if (i < 1.0) return vec3(v, t, p);
+  if (i < 2.0) return vec3(q, v, p);
+  if (i < 3.0) return vec3(p, v, t);
+  if (i < 4.0) return vec3(p, q, v);
+  if (i < 5.0) return vec3(t, p, v);
+  return vec3(v, p, q);
+}
+
+vec3 lookEntry(int s, int h, int v) {
+  return texelFetch(uLookTable, ivec3(s, h, v), 0).xyz;
+}
+
+// Adobe look table: interpolate the deltas at the pixel's hue (wrapping),
+// saturation and value, then shift and scale it in HSV.
+vec3 applyLook(vec3 linear) {
+  vec3 hsv = rgbToHsv6(max(uToProPhoto * max(linear, 0.0), 0.0));
+  int hueN = uLookDims.x;
+  int satN = uLookDims.y;
+  int valN = uLookDims.z;
+  float v = hsv.z;
+  float vClamped = min(v, 1.0);
+  float vIndex = (valN > 1 && uLookSrgb) ? encodeSrgb(vClamped) : vClamped;
+
+  float hScaled = hueN < 2 ? 0.0 : hsv.x * float(hueN) / 6.0;
+  int h0 = int(hScaled);
+  int h1 = h0 + 1;
+  if (h0 >= hueN - 1) { h0 = hueN - 1; h1 = 0; }
+  float hf = hScaled - float(h0);
+  int s0 = 0;
+  float sf = 0.0;
+  if (satN > 1) {
+    float sScaled = hsv.y * float(satN - 1);
+    s0 = min(int(sScaled), satN - 2);
+    sf = sScaled - float(s0);
+  }
+  int s1 = min(s0 + 1, satN - 1);
+  int v0 = 0;
+  float vf = 0.0;
+  if (valN > 1) {
+    float vScaled = vIndex * float(valN - 1);
+    v0 = min(int(vScaled), valN - 2);
+    vf = vScaled - float(v0);
+  }
+  int v1 = min(v0 + 1, valN - 1);
+  vec3 low = mix(mix(lookEntry(s0, h0, v0), lookEntry(s0, h1, v0), hf), mix(lookEntry(s0, h0, v1), lookEntry(s0, h1, v1), hf), vf);
+  vec3 high = mix(mix(lookEntry(s1, h0, v0), lookEntry(s1, h1, v0), hf), mix(lookEntry(s1, h0, v1), lookEntry(s1, h1, v1), hf), vf);
+  vec3 delta = mix(low, high, sf);
+
+  float hueShift = delta.x * uLookAmount;
+  float satScale = 1.0 + (delta.y - 1.0) * uLookAmount;
+  float valScale = 1.0 + (delta.z - 1.0) * uLookAmount;
+  float h = hsv.x + hueShift * (6.0 / 360.0);
+  float s = min(hsv.y * satScale, 1.0);
+  float vScaledOut = clamp(vIndex * valScale, 0.0, 1.0);
+  float vNew = (valN > 1 && uLookSrgb) ? decodeSrgb(vScaledOut) : vScaledOut;
+  // Values above white keep their headroom: scale them like white.
+  float vOut = vClamped > 1e-6 ? v * (vNew / vClamped) : vNew;
+  return uFromProPhoto * hsv6ToRgb(vec3(h, s, vOut));
+}
+
+float encodeTableGamma(float x) {
+  if (uRgbGamma == 1) return encodeSrgb(x);
+  if (uRgbGamma == 2) return pow(x, 1.0 / 1.8);
+  if (uRgbGamma == 3) return pow(x, 1.0 / 2.2);
+  if (uRgbGamma == 4) return x < 0.0180539685 ? 4.5 * x : 1.0992968268 * pow(x, 0.45) - 0.0992968268;
+  return x;
+}
+float decodeTableGamma(float x) {
+  if (uRgbGamma == 1) return decodeSrgb(x);
+  if (uRgbGamma == 2) return pow(x, 1.8);
+  if (uRgbGamma == 3) return pow(x, 2.2);
+  if (uRgbGamma == 4) return x < 0.0812428583 ? x / 4.5 : pow((x + 0.0992968268) / 1.0992968268, 1.0 / 0.45);
+  return x;
+}
+
+vec3 rgbEntry(ivec3 i) {
+  return texelFetch(uRgbTable, ivec3(i.z, i.y, i.x), 0).rgb;
+}
+
+// Adobe RGB table: tetrahedral interpolation in the table's own colour space.
+vec3 applyRgbTable(vec3 linear) {
+  vec3 t = uRgbToTable * linear;
+  vec3 clipped = clamp(t, 0.0, 1.0);
+  vec3 lost = uRgbExtend ? t - clipped : vec3(0.0);
+  vec3 e = vec3(encodeTableGamma(clipped.r), encodeTableGamma(clipped.g), encodeTableGamma(clipped.b));
+  vec3 scaled = e * float(uRgbDivisions - 1);
+  ivec3 i = min(ivec3(scaled), ivec3(uRgbDivisions - 2));
+  vec3 f = scaled - vec3(i);
+  vec3 c000 = rgbEntry(i);
+  vec3 c111 = rgbEntry(i + ivec3(1, 1, 1));
+  vec3 result;
+  if (f.g >= f.r) {
+    if (f.b >= f.g) {
+      result = (1.0 - f.b) * c000 + (f.b - f.g) * rgbEntry(i + ivec3(0, 0, 1)) + (f.g - f.r) * rgbEntry(i + ivec3(0, 1, 1)) + f.r * c111;
+    } else if (f.b >= f.r) {
+      result = (1.0 - f.g) * c000 + (f.g - f.b) * rgbEntry(i + ivec3(0, 1, 0)) + (f.b - f.r) * rgbEntry(i + ivec3(0, 1, 1)) + f.r * c111;
+    } else {
+      result = (1.0 - f.g) * c000 + (f.g - f.r) * rgbEntry(i + ivec3(0, 1, 0)) + (f.r - f.b) * rgbEntry(i + ivec3(1, 1, 0)) + f.b * c111;
+    }
+  } else {
+    if (f.b >= f.r) {
+      result = (1.0 - f.b) * c000 + (f.b - f.r) * rgbEntry(i + ivec3(0, 0, 1)) + (f.r - f.g) * rgbEntry(i + ivec3(1, 0, 1)) + f.g * c111;
+    } else if (f.b >= f.g) {
+      result = (1.0 - f.r) * c000 + (f.r - f.b) * rgbEntry(i + ivec3(1, 0, 0)) + (f.b - f.g) * rgbEntry(i + ivec3(1, 0, 1)) + f.g * c111;
+    } else {
+      result = (1.0 - f.r) * c000 + (f.r - f.g) * rgbEntry(i + ivec3(1, 0, 0)) + (f.g - f.b) * rgbEntry(i + ivec3(1, 1, 0)) + f.b * c111;
+    }
+  }
+  vec3 mixed = clamp(e + uRgbAmount * (result - e), 0.0, 1.0);
+  vec3 decoded = vec3(decodeTableGamma(mixed.r), decodeTableGamma(mixed.g), decodeTableGamma(mixed.b)) + lost;
+  return uRgbFromTable * decoded;
+}
+
 float curve(int channel, float x) {
   float f = clamp(x, 0.0, 1.0) * 1023.0;
   int i = int(floor(f));
@@ -197,6 +358,8 @@ void main() {
     blur = mix(blur, vec3(veil), -uDehaze * 0.5);
   }
 
+  if (uLookOn) c = applyLook(c);
+
   float y = max(dot(c, LUMA), 0.0);
   float g = contrastCurve(encodeSrgb(toneLuminance(y)));
   if (uClarity != 0.0) {
@@ -208,6 +371,7 @@ void main() {
   c = y > 1e-6 ? max(c, 0.0) * (yOut / y) : vec3(yOut);
   float peak = max(c.r, max(c.g, c.b));
   if (peak > 1.0) c = yOut + (c - yOut) * ((1.0 - yOut) / max(peak - yOut, 1e-6));
+  if (uRgbOn) c = max(applyRgbTable(c), 0.0);
 
   vec3 s = encodeSrgb(c);
 

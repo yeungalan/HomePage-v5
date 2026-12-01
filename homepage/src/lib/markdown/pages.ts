@@ -125,6 +125,7 @@ const TOOL_DETAILS: Record<string, string[]> = {
     'Develops the image live on the GPU (WebGL 2) with Camera Raw style controls: white balance (as shot, auto, presets, temperature and tint), exposure, contrast, highlights, shadows, whites, blacks, clarity, dehaze, vibrance, saturation, a point and parametric tone curve, an eight-band colour mixer (hue, saturation, luminance), post-crop vignette, and crop with straighten.',
     'Histogram with highlight and shadow clipping warnings, a before view, and zoom to fit, 50%, 100% or 200%.',
     'Imports Adobe Lightroom / Camera Raw XMP presets and sidecars. They are kept in the browser (localStorage) as a preset library; settings the editor does not model are listed as ignored.',
+    "Applies the colour tables of Adobe profile and look XMPs (crs:LookTable / crs:RGBTable with their crs:Table_ data): HSV look tables before the tone curve and 1D/3D RGB tables after it, as Adobe's DNG SDK does, with an amount from 0 to 200 %.",
     'Exports a JPEG, PNG or WebP at full size or a chosen long edge, and an XMP sidecar with the edits that Lightroom and Camera Raw can read.',
     'The page is served cross-origin isolated (COOP/COEP headers) because the WebAssembly build uses threads.',
   ],

@@ -7,6 +7,7 @@
  */
 
 import type { Crop } from './develop'
+import { GAMMA_CODES, tableSpaceMatrices, type LookTable, type RgbTable } from './adobeTables'
 import { LUT_SIZE } from './color'
 import { CONVERT_FRAGMENT, DEVELOP_FRAGMENT, FULLSCREEN_VERTEX } from './shaders'
 
@@ -33,6 +34,8 @@ export interface DevelopUniforms {
   crop: Crop
   /** Bit 1: highlight clipping, bit 2: shadow clipping. */
   clipWarning: number
+  /** Strength of the profile's look and RGB tables (0 = off, 1 = as designed, up to 2). */
+  profileAmount: number
 }
 
 /** Where the output pixels look: the crop-space point at the output's top-left, and crop units per pixel. */
@@ -85,6 +88,12 @@ export class RawRenderer {
   private quad: WebGLVertexArrayObject
   private image: WebGLTexture | null = null
   private curve: WebGLTexture
+  private lookTexture: WebGLTexture
+  private rgbTexture: WebGLTexture
+  private look: LookTable | null = null
+  private rgb: RgbTable | null = null
+  private readonly proPhoto = tableSpaceMatrices('ProPhoto')
+  private rgbSpace = tableSpaceMatrices('sRGB')
 
   constructor(canvas: HTMLCanvasElement) {
     const gl = canvas.getContext('webgl2', {
@@ -117,6 +126,37 @@ export class RawRenderer {
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, LUT_SIZE, 1, 0, gl.RGBA, gl.FLOAT, null)
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST)
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST)
+
+    // Profile tables live on texture units 2 and 3. They always hold a 3D
+    // texture (a 1×1×1 placeholder when unused): WebGL refuses to draw when a
+    // sampler3D's unit has no 3D texture.
+    this.lookTexture = this.create3D(1, 1, 1, new Float32Array(4))
+    this.rgbTexture = this.create3D(1, 1, 1, new Float32Array(4))
+  }
+
+  private create3D(width: number, height: number, depth: number, data: Float32Array, texture?: WebGLTexture) {
+    const gl = this.gl
+    const target = texture ?? gl.createTexture()!
+    gl.bindTexture(gl.TEXTURE_3D, target)
+    gl.texImage3D(gl.TEXTURE_3D, 0, gl.RGBA32F, width, height, depth, 0, gl.RGBA, gl.FLOAT, data)
+    gl.texParameteri(gl.TEXTURE_3D, gl.TEXTURE_MIN_FILTER, gl.NEAREST)
+    gl.texParameteri(gl.TEXTURE_3D, gl.TEXTURE_MAG_FILTER, gl.NEAREST)
+    return target
+  }
+
+  /** The profile's HSV look table, or null for none. */
+  setLookTable(table: LookTable | null) {
+    this.look = table
+    if (table) this.create3D(table.satDivisions, table.hueDivisions, table.valDivisions, table.data, this.lookTexture)
+  }
+
+  /** The profile's RGB table, or null for none. */
+  setRgbTable(table: RgbTable | null) {
+    this.rgb = table
+    if (table) {
+      this.create3D(table.divisions, table.divisions, table.divisions, table.data, this.rgbTexture)
+      this.rgbSpace = tableSpaceMatrices(table.primaries)
+    }
   }
 
   /** Upload LibRaw's 16-bit RGB pixels (rows top to bottom). */
@@ -222,6 +262,32 @@ export class RawRenderer {
     gl.uniform1f(p.uniform('uBlurLod'), Math.max(0, Math.log2(Math.max(this.width, this.height) / 96)))
     gl.uniform1i(p.uniform('uClipWarning'), u.clipWarning)
 
+    gl.activeTexture(gl.TEXTURE2)
+    gl.bindTexture(gl.TEXTURE_3D, this.lookTexture)
+    gl.uniform1i(p.uniform('uLookTable'), 2)
+    gl.activeTexture(gl.TEXTURE3)
+    gl.bindTexture(gl.TEXTURE_3D, this.rgbTexture)
+    gl.uniform1i(p.uniform('uRgbTable'), 3)
+    const look = this.look
+    gl.uniform1i(p.uniform('uLookOn'), look && u.profileAmount > 0 ? 1 : 0)
+    if (look) {
+      gl.uniform3i(p.uniform('uLookDims'), look.hueDivisions, look.satDivisions, look.valDivisions)
+      gl.uniform1i(p.uniform('uLookSrgb'), look.srgbValue ? 1 : 0)
+      gl.uniform1f(p.uniform('uLookAmount'), u.profileAmount)
+      gl.uniformMatrix3fv(p.uniform('uToProPhoto'), false, this.proPhoto.toTable)
+      gl.uniformMatrix3fv(p.uniform('uFromProPhoto'), false, this.proPhoto.fromTable)
+    }
+    const rgb = this.rgb
+    gl.uniform1i(p.uniform('uRgbOn'), rgb && u.profileAmount > 0 ? 1 : 0)
+    if (rgb) {
+      gl.uniform1i(p.uniform('uRgbDivisions'), rgb.divisions)
+      gl.uniformMatrix3fv(p.uniform('uRgbToTable'), false, this.rgbSpace.toTable)
+      gl.uniformMatrix3fv(p.uniform('uRgbFromTable'), false, this.rgbSpace.fromTable)
+      gl.uniform1i(p.uniform('uRgbGamma'), GAMMA_CODES[rgb.gamma])
+      gl.uniform1i(p.uniform('uRgbExtend'), rgb.gamutExtend ? 1 : 0)
+      gl.uniform1f(p.uniform('uRgbAmount'), u.profileAmount)
+    }
+
     gl.bindVertexArray(this.quad)
     if (bands <= 1) {
       gl.drawArrays(gl.TRIANGLES, 0, 3)
@@ -279,6 +345,8 @@ export class RawRenderer {
     const gl = this.gl
     if (this.image) gl.deleteTexture(this.image)
     gl.deleteTexture(this.curve)
+    gl.deleteTexture(this.lookTexture)
+    gl.deleteTexture(this.rgbTexture)
     gl.deleteProgram(this.develop.program)
     gl.deleteProgram(this.convert.program)
     this.image = null

@@ -12,6 +12,7 @@
  * crops are turned with LibRaw's `flip` on the way in and out.
  */
 
+import { encodedAdobeTable } from './adobeTables'
 import {
   FULL_CROP,
   HSL_BANDS,
@@ -22,6 +23,7 @@ import {
   type CurveChannel,
   type CurvePoint,
   type DevelopSettings,
+  type Look,
   type WhiteBalanceMode,
 } from './develop'
 
@@ -125,6 +127,9 @@ const METADATA_KEYS = new Set([
   'WhiteBalance',
   'Temperature',
   'Tint',
+  'PresetType',
+  'CameraModelRestriction',
+  'Description',
 ])
 
 export interface ParsedXmp {
@@ -134,6 +139,8 @@ export interface ParsedXmp {
   whiteBalance?: { mode: WhiteBalanceMode; temperature?: number; tint?: number }
   /** Crop in the sensor's orientation (turn it with `orientCrop`). */
   sensorCrop?: Crop | null
+  /** A profile look's colour tables, still encoded (decode with adobeTables.ts). */
+  look?: { name: string; amount: number; tables: { hash: string; property: string; encoded: string }[] }
   name?: string
   applied: number
   ignored: string[]
@@ -157,6 +164,7 @@ const collectValues = (doc: Document) => {
   const values = new Map<string, string>()
   const lists = new Map<string, string[]>()
   const structures = new Set<string>()
+  const looks: Element[] = []
   const descriptions = Array.from(doc.getElementsByTagNameNS(RDF, 'Description')).filter(
     (element) => element.parentElement?.namespaceURI === RDF && element.parentElement.localName === 'RDF',
   )
@@ -179,17 +187,53 @@ const collectValues = (doc: Document) => {
       } else if (child.children.length === 0) {
         values.set(child.localName, child.textContent?.trim() ?? '')
       } else {
+        if (child.localName === 'Look') looks.push(child)
         structures.add(child.localName)
       }
     }
   }
-  return { values, lists, structures }
+  return { values, lists, structures, looks }
+}
+
+/** The crs fields of a struct: an rdf:Description inside it, or the element itself (parseType="Resource"). */
+const structFields = (element: Element) => {
+  const node =
+    Array.from(element.children).find((child) => child.namespaceURI === RDF && child.localName === 'Description') ?? element
+  const fields = new Map<string, string>()
+  const children = new Map<string, Element>()
+  for (const attr of Array.from(node.attributes)) {
+    if (attr.namespaceURI === CRS) fields.set(attr.localName, attr.value)
+  }
+  for (const child of Array.from(node.children)) {
+    if (child.namespaceURI !== CRS) continue
+    if (child.children.length === 0) fields.set(child.localName, child.textContent?.trim() ?? '')
+    else children.set(child.localName, child)
+  }
+  return { fields, children }
+}
+
+/** Text of an rdf:Alt (or plain) element, such as crs:Name. */
+const altText = (element?: Element) =>
+  element ? (Array.from(element.getElementsByTagNameNS(RDF, 'li'))[0]?.textContent ?? element.textContent ?? '').trim() : ''
+
+/**
+ * Big tables (`Table_<fingerprint>`) and the properties that reference them by
+ * fingerprint (LookTable, RGBTable, …).
+ */
+const tableReferences = (fields: Map<string, string>) => {
+  const tables = new Map<string, string>()
+  for (const [key, value] of fields) if (key.startsWith('Table_')) tables.set(key.slice(6), value)
+  const references: { hash: string; property: string; encoded: string }[] = []
+  for (const [key, value] of fields) {
+    if (!key.startsWith('Table_') && tables.has(value)) references.push({ hash: value, property: key, encoded: tables.get(value)! })
+  }
+  return references
 }
 
 export const parseXmp = (text: string): ParsedXmp => {
   const doc = new DOMParser().parseFromString(text, 'application/xml')
   if (doc.getElementsByTagName('parsererror').length) throw new Error('Not a valid XMP (XML) file')
-  const { values, lists, structures } = collectValues(doc)
+  const { values, lists, structures, looks } = collectValues(doc)
   if (!values.size && !lists.size) throw new Error('No Camera Raw settings (crs:) found in this file')
 
   const settings: Partial<DevelopSettings> = {}
@@ -307,10 +351,32 @@ export const parseXmp = (text: string): ParsedXmp => {
   }
   CROP_KEYS.forEach((key) => handled.add(key))
 
-  // The camera profile's look isn't a develop setting; other structures are.
+  // A profile look: tables referenced at the top level (a profile or look
+  // preset file), or inside a sidecar's crs:Look structure.
+  let look: ParsedXmp['look']
+  const topLevel = tableReferences(values)
+  if (topLevel.length) {
+    look = { name: lists.get('Name')?.find(Boolean) ?? values.get('Name') ?? 'Profile', amount: 1, tables: topLevel }
+    topLevel.forEach((reference) => handled.add(reference.property))
+  } else {
+    for (const element of looks) {
+      const { fields, children } = structFields(element)
+      const parameters = children.get('Parameters')
+      const references = parameters ? tableReferences(structFields(parameters).fields) : []
+      if (!references.length) continue
+      look = {
+        name: fields.get('Name') || altText(children.get('Name')) || 'Profile',
+        amount: clamp(parseNumber(fields.get('Amount')) ?? 1, 0, 2),
+        tables: references,
+      }
+      break
+    }
+  }
+  if (look) applied++
+  // The look structure is handled above (or isn't a develop setting).
   structures.delete('Look')
   for (const key of [...values.keys(), ...lists.keys(), ...structures]) {
-    if (handled.has(key) || METADATA_KEYS.has(key)) continue
+    if (handled.has(key) || METADATA_KEYS.has(key) || key.startsWith('Table_')) continue
     // Neutral values of features we don't model don't matter either.
     const value = values.get(key)
     if (value !== undefined && (parseNumber(value) === 0 || value === 'False' || value === '')) continue
@@ -319,7 +385,7 @@ export const parseXmp = (text: string): ParsedXmp => {
 
   // A Lightroom preset's display name (crs:Name, an rdf:Alt list).
   const name = lists.get('Name')?.find(Boolean) ?? values.get('Name') ?? undefined
-  return { settings, whiteBalance, sensorCrop, name, applied, ignored: [...new Set(ignored)] }
+  return { settings, whiteBalance, sensorCrop, look, name, applied, ignored: [...new Set(ignored)] }
 }
 
 // ---------------------------------------------------------------------------
@@ -443,11 +509,25 @@ export const writeXmp = (settings: DevelopSettings, options: WriteXmpOptions = {
   const nameText = options.name
     ? `\n${pad}<crs:Name>\n${pad} <rdf:Alt>\n${pad}  <rdf:li xml:lang="x-default">${escapeXml(options.name)}</rdf:li>\n${pad} </rdf:Alt>\n${pad}</crs:Name>`
     : ''
+  // The profile look, as Lightroom writes it in sidecars: a crs:Look structure
+  // whose parameters carry the table references and the tables themselves.
+  const look = settings.look
+  const lookTables = look?.tables
+    .map((table) => ({ ...table, encoded: encodedAdobeTable(table.hash) }))
+    .filter((table): table is { hash: string; property: string; encoded: string } => !!table.encoded)
+  const lookText =
+    look && lookTables?.length
+      ? `\n${pad}<crs:Look>\n${pad} <rdf:Description\n${pad}  crs:Name="${escapeXml(look.name)}"\n${pad}  crs:Amount="${(look.amount / 100).toFixed(2)}">\n` +
+        `${pad}  <crs:Parameters>\n${pad}   <rdf:Description\n${pad}    crs:Version="15.0"\n${pad}    crs:ProcessVersion="11.0"` +
+        lookTables.map((table) => `\n${pad}    crs:${table.property}="${table.hash}"`).join('') +
+        lookTables.map((table) => `\n${pad}    crs:Table_${table.hash}="${escapeXml(table.encoded)}"`).join('') +
+        `/>\n${pad}  </crs:Parameters>\n${pad} </rdf:Description>\n${pad}</crs:Look>`
+      : ''
 
   return `<x:xmpmeta xmlns:x="adobe:ns:meta/" x:xmptk="alanyeung.co RAW editor">
  <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
   <rdf:Description rdf:about=""
-    xmlns:crs="${CRS}"${attributeText}>${nameText}${curveText}
+    xmlns:crs="${CRS}"${attributeText}>${nameText}${lookText}${curveText}
   </rdf:Description>
  </rdf:RDF>
 </x:xmpmeta>
@@ -477,5 +557,13 @@ export const applyXmp = (
   }
   if (parsed.sensorCrop === null) next.crop = FULL_CROP
   else if (parsed.sensorCrop) next.crop = orientCrop(parsed.sensorCrop, image.flip, 'toDisplay')
+  if (parsed.look) {
+    const look: Look = {
+      name: parsed.look.name,
+      tables: parsed.look.tables.map(({ hash, property }) => ({ hash, property })),
+      amount: Math.round(parsed.look.amount * 100),
+    }
+    next.look = look
+  }
   return next
 }

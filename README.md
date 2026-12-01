@@ -66,6 +66,7 @@ A plain `npm ci` / `npm install` works. Don't add `--legacy-peer-deps`; if an in
 | `/projects/tools/screen-recorder` | Screen recorder (Screen Capture + MediaRecorder APIs) |
 | `/projects/tools/raw-editor` | RAW viewer and editor (LibRaw-Wasm, WebGL 2), with XMP presets |
 | `/projects/tools/image-converter` | Drag-and-drop image converter (ffmpeg.wasm) |
+| `/projects/tools/pdf-merge` | Merge PDFs and reorder, rotate or remove pages (pdf-lib, pdf.js) |
 | `/api/posts` | All post metadata as JSON |
 | `/testComponent/*` | Component playgrounds used during development |
 
@@ -199,8 +200,9 @@ The pages under `/projects/tools` run entirely in the browser; nothing is upload
 - **Screen recorder** (`recorder/`): `getDisplayMedia` and `MediaRecorder`, with microphone and tab/system audio mixed through Web Audio. WebM recordings get their duration written in afterwards (`src/lib/tools/webm-duration.ts`), since MediaRecorder leaves it out.
 - **RAW editor** (`raw/`): [LibRaw-Wasm](https://github.com/ybouane/LibRaw-Wasm) decodes the file to 16-bit linear RGB in a worker; a WebGL 2 shader (`raw/shaders.ts`) develops it live. Settings follow Adobe Camera Raw's, so `.xmp` presets and sidecars import (`raw/xmp.ts`) and export. Imported presets are kept in `localStorage`.
 - **Image converter** (`converter/`): ffmpeg.wasm, one file at a time in a worker. The ffmpeg core (about 32 MB) is fetched from jsDelivr on first use, pinned to a version in `converter/ffmpeg.ts`.
+- **PDF merge and reorder** (`pdf/`): plain JavaScript. [pdf-lib](https://pdf-lib.js.org) copies the chosen pages, in order and with any rotation, into a new PDF (`pdf/merge.ts`); pdf.js only draws the thumbnails (`pdf/pdfjs.ts`). Encrypted PDFs are refused, since their pages would be copied still encrypted.
 
-Both libraries start Web Workers that load their other files from next to their own URL, so those files are served as they are from `public/vendor/` rather than bundled. `scripts/copy-vendor.mjs` copies them from `node_modules` before `dev` and `build`; on Vercel this relies on the build running `npm run build` (the default), which runs the `prebuild` script.
+These libraries start Web Workers that load their other files from next to their own URL (or, for pdf.js, from URLs it is given), so those files are served as they are from `public/vendor/` rather than bundled. `scripts/copy-vendor.mjs` copies them from `node_modules` before `dev` and `build`; on Vercel this relies on the build running `npm run build` (the default), which runs the `prebuild` script.
 
 LibRaw-Wasm is a threaded WebAssembly build, which needs `SharedArrayBuffer` and so a cross-origin isolated page. `next.config.ts` sends `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp` for the RAW editor and its worker files only. Headers only apply to a page load, so links to the editor are plain `<a>` tags, and `src/hooks/use-cross-origin-isolation.ts` reloads the page once if it was reached client-side and turns in-site links on it into full page loads.
 

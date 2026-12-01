@@ -1,18 +1,20 @@
-// Copies the browser-side files of the WebAssembly tools under /projects/tools
-// from node_modules into public/vendor, where the pages load them at runtime:
+// Copies the browser-side files of the small tools under /projects/tools from
+// node_modules into public/vendor, where the pages load them at runtime:
 //
 //   public/vendor/libraw-wasm/   worker.js, libraw.js, libraw.wasm   (RAW editor)
 //   public/vendor/ffmpeg/        the @ffmpeg/ffmpeg worker modules   (image converter)
+//   public/vendor/pdfjs/         pdf.js, its worker, CMaps, standard fonts and
+//                                image decoders                      (PDF tool)
 //
-// Both libraries start a Web Worker that finds its other files next to its own
-// URL, so they are served as plain static files instead of going through the
-// bundler. public/vendor is generated (and git-ignored); `npm run dev` and
-// `npm run build` run this first.
+// Each library starts a Web Worker that finds its other files next to its own
+// URL (or, for pdf.js, at URLs it is given), so they are served as plain static
+// files instead of going through the bundler. public/vendor is generated (and
+// git-ignored); `npm run dev` and `npm run build` run this first.
 //
 // The ffmpeg core itself (about 32 MB) is not copied: the converter fetches it
 // from jsDelivr when it is first used (see src/components/tools/converter).
 
-import { copyFile, mkdir, readdir, rm } from 'node:fs/promises'
+import { copyFile, cp, mkdir, readdir, rm } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -31,6 +33,18 @@ const BUNDLES = [
     // worker.js and the modules it imports.
     files: (names) => names.filter((name) => name.endsWith('.js')),
   },
+  {
+    // The legacy build includes polyfills, so the PDF tool works in browsers a
+    // few versions back too.
+    from: 'node_modules/pdfjs-dist/legacy/build',
+    to: 'pdfjs',
+    files: ['pdf.min.mjs', 'pdf.worker.min.mjs'],
+  },
+  {
+    from: 'node_modules/pdfjs-dist',
+    to: 'pdfjs',
+    directories: ['cmaps', 'standard_fonts', 'wasm', 'iccs'],
+  },
 ]
 
 await rm(VENDOR, { recursive: true, force: true })
@@ -38,8 +52,13 @@ await rm(VENDOR, { recursive: true, force: true })
 for (const bundle of BUNDLES) {
   const source = join(ROOT, bundle.from)
   const target = join(VENDOR, bundle.to)
-  const files = Array.isArray(bundle.files) ? bundle.files : bundle.files(await readdir(source))
   await mkdir(target, { recursive: true })
+  if (bundle.directories) {
+    await Promise.all(bundle.directories.map((name) => cp(join(source, name), join(target, name), { recursive: true })))
+    console.log(`vendor: ${bundle.from}/{${bundle.directories.join(',')}} -> public/vendor/${bundle.to}`)
+    continue
+  }
+  const files = Array.isArray(bundle.files) ? bundle.files : bundle.files(await readdir(source))
   await Promise.all(files.map((name) => copyFile(join(source, name), join(target, name))))
   console.log(`vendor: ${bundle.from} -> public/vendor/${bundle.to} (${files.length} files)`)
 }

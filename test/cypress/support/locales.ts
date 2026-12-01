@@ -72,4 +72,5 @@ export const ROUTES = [
   '/projects/tools/screen-recorder',
   '/projects/tools/raw-editor',
   '/projects/tools/image-converter',
+  '/projects/tools/pdf-merge',
 ]

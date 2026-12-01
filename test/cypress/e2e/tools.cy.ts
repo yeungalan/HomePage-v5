@@ -10,6 +10,8 @@
  *    /vendor.
  *  - XMP presets imported into the RAW editor are kept in localStorage.
  *  - The converter queues dropped files.
+ *  - The PDF tool shows the pages of dropped PDFs, reorders them and downloads
+ *    the merged file.
  *
  * Decoding RAW files and running ffmpeg are left to manual testing: they need
  * a real GPU or download the 32 MB ffmpeg core.
@@ -19,9 +21,20 @@ const TOOLS = [
   { path: '/projects/tools/screen-recorder', title: 'Screen Recorder', control: 'Start recording' },
   { path: '/projects/tools/raw-editor', title: 'RAW Editor', control: 'Import XMP' },
   { path: '/projects/tools/image-converter', title: 'Image Converter', control: 'Convert 0' },
+  { path: '/projects/tools/pdf-merge', title: 'PDF Merge & Reorder', control: 'Download PDF' },
 ]
 
 const header = (headers: Record<string, string | string[]>, name: string) => [headers[name] ?? []].flat().join(', ')
+
+/**
+ * Visit a page and wait until React has hydrated it (KeyboardNav marks the root
+ * once its effects run). The pre-rendered HTML shows before that, but file
+ * inputs only react once their handlers are attached.
+ */
+const visitHydrated = (path: string, options?: Partial<Cypress.VisitOptions>) => {
+  cy.visit(path, options)
+  cy.get('html[data-keyboard-nav="ready"]')
+}
 
 describe('Small tools', () => {
   beforeEach(() => {
@@ -74,7 +87,7 @@ describe('Small tools', () => {
   })
 
   it('keeps imported XMP presets in localStorage', () => {
-    cy.visit('/projects/tools/raw-editor', {
+    visitHydrated('/projects/tools/raw-editor', {
       onBeforeLoad(win) {
         win.localStorage.removeItem('tools.raw.presets.v1')
       },
@@ -90,11 +103,12 @@ describe('Small tools', () => {
     })
     // Still there after a reload.
     cy.reload()
+    cy.get('html[data-keyboard-nav="ready"]')
     cy.contains('aside li', 'Cypress Look').should('exist')
   })
 
   it('queues dropped images in the converter', () => {
-    cy.visit('/projects/tools/image-converter')
+    visitHydrated('/projects/tools/image-converter')
     cy.get('input[type=file]').selectFile(
       {
         contents: Cypress.Buffer.from(
@@ -109,5 +123,27 @@ describe('Small tools', () => {
     cy.contains('Images (1)').should('be.visible')
     cy.contains('pixel.png').should('be.visible')
     cy.contains('button', 'Convert 1').should('be.enabled')
+  })
+
+  it('merges and reorders PDF pages', () => {
+    const order = () => cy.get('li[role=option]').then(($tiles) => [...$tiles].map((tile) => tile.dataset.page))
+    visitHydrated('/projects/tools/pdf-merge')
+    cy.get('input[type=file]').selectFile(['cypress/fixtures/alpha.pdf', 'cypress/fixtures/beta.pdf'], { force: true })
+    cy.contains('5 page(s) from 2 file(s)').should('be.visible')
+    // pdf.js draws a thumbnail for every page.
+    cy.get('li[role=option] img', { timeout: 20000 }).should('have.length', 5)
+    order().should('deep.equal', ['alpha.pdf#1', 'alpha.pdf#2', 'alpha.pdf#3', 'beta.pdf#1', 'beta.pdf#2'])
+
+    cy.contains('button', 'Reverse').click()
+    order().should('deep.equal', ['beta.pdf#2', 'beta.pdf#1', 'alpha.pdf#3', 'alpha.pdf#2', 'alpha.pdf#1'])
+    cy.get('li[role=option]').first().find('button[aria-label="Delete"]').click({ force: true })
+    cy.get('li[role=option]').first().find('button[aria-label="Move later"]').click({ force: true })
+    order().should('deep.equal', ['alpha.pdf#3', 'beta.pdf#1', 'alpha.pdf#2', 'alpha.pdf#1'])
+
+    cy.contains('button', 'Merge and download (4 pages)').click()
+    cy.contains('Saved merged.pdf: 4 page(s)').should('be.visible')
+    cy.readFile('cypress/downloads/merged.pdf', 'binary').should((pdf: string) => {
+      expect(pdf.startsWith('%PDF-')).to.equal(true)
+    })
   })
 })

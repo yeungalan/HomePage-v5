@@ -136,6 +136,14 @@ const TOOL_DETAILS: Record<string, string[]> = {
     'Inputs ffmpeg cannot decode (HEIC, AVIF, SVG) are decoded by the browser first, where it can.',
     'Each converted file downloads on its own, or all of them as one ZIP.',
   ],
+  'pdf-merge': [
+    'Merges PDFs and reorders, rotates or removes their pages, in plain JavaScript: pdf-lib builds the output and pdf.js draws the page thumbnails.',
+    'Add PDFs by drag and drop or the file picker; their pages appear as thumbnails, colour-coded by file.',
+    'Drag pages to reorder them (several at once when selected), or use the move, rotate and delete buttons on each page, or the keyboard.',
+    'Select pages with click and shift-click to rotate, delete or download just those; reverse the order, restore the original order, or move a whole file up or down.',
+    'Downloads one PDF with the pages in the chosen order. Pages are copied as they are, so text, fonts and images keep their quality.',
+    'Encrypted PDFs cannot be merged.',
+  ],
 };
 
 export const toolMarkdown = (slug: string): MarkdownPage | null => {

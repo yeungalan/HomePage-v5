@@ -53,7 +53,7 @@ export const ToolCardGrid = () => {
     <section id="small-tools" className="mt-16 scroll-mt-24">
       <h2 className="mb-2 text-2xl font-bold dark:text-white">{t('tools.sectionTitle')}</h2>
       <p className="mb-6 text-gray-600 dark:text-gray-400">{t('tools.sectionSubtitle')}</p>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2">
         {TOOLS.map((tool) => (
           <BottomToUpTransitionView key={tool.slug} duration={50} className="h-full">
             <ToolCard tool={tool} />

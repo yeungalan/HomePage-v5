@@ -1,9 +1,10 @@
 'use client'
 
 import Link from 'next/link'
-import { usePathname, useRouter } from 'next/navigation'
+import { useRouter } from 'next/navigation'
+import { useSitePathname } from '@/hooks/use-site-pathname'
 import { motion, MotionConfig, type Variants } from 'motion/react'
-import { Icon } from '@iconify/react'
+import { Icon } from '@/components/Icon'
 import { useTranslation } from '@/i18n'
 import { fadeInUpVariants, softBouncePreset } from '@/constants/motion'
 import { useIsClient } from '@/hooks/use-is-client'
@@ -41,7 +42,7 @@ const decodePath = (path: string) => {
 export function NotFoundView() {
   const t = useTranslation()
   const router = useRouter()
-  const pathname = usePathname()
+  const pathname = useSitePathname()
   // One pre-rendered page answers every unknown URL, so the address is only
   // known in the browser; showing it after mount keeps hydration clean.
   const isClient = useIsClient()

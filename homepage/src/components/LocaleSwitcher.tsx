@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { Icon } from '@iconify/react'
+import { Icon } from '@/components/Icon'
 
 import { clsxm } from '@/lib/helper'
 import { LOCALES, LOCALE_LABELS, LOCALE_SHORT_LABELS, useI18n } from '@/i18n'

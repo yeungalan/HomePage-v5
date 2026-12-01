@@ -1,5 +1,5 @@
 /**
- * Verifies the 404 page (homepage/src/app/not-found.tsx):
+ * Verifies the 404 page (homepage/src/app/[locale]/not-found.tsx):
  *
  *  - Unknown URLs, posts and tags answer with HTTP 404.
  *  - The page shows the confused-face logo, a translated title and the address
@@ -28,10 +28,10 @@ const visitMissing = (
   locale = 'en-US',
   onBeforeLoad?: (win: Cypress.AUTWindow) => void,
 ) => {
+  cy.setCookie('locale', locale)
   cy.visit(path, {
     failOnStatusCode: false,
     onBeforeLoad(win) {
-      win.localStorage.setItem('locale', locale)
       onBeforeLoad?.(win)
     },
   })

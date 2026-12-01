@@ -14,9 +14,9 @@ It is a [Next.js](https://nextjs.org) 16 app (App Router, React 19, Tailwind CSS
 │   │   ├── assets/images/    Images used by pages and posts
 │   │   ├── icons/            Home-screen icons listed in the web app manifest
 │   │   └── vendor/           Generated: WebAssembly worker files for the small tools (git-ignored)
-│   ├── scripts/              generate-icons.mjs (favicon and app icons), copy-vendor.mjs (public/vendor)
+│   ├── scripts/              generate-icons.mjs (favicon and app icons), copy-vendor.mjs (public/vendor), icon-subset.mjs (icons.json)
 │   └── src/
-│       ├── app/              Routes (App Router), sitemap.ts, robots.ts, manifest.ts, site icons
+│       ├── app/              Routes (App Router): pages under [locale]/, sitemap.ts, robots.ts, manifest.ts, site icons
 │       ├── components/       UI components (Post/ renders blog posts, tools/ the small tools)
 │       ├── constants/        Site config, animation presets, globe settings
 │       ├── data/             Page content kept as TypeScript (projects, friends, goals, …)
@@ -174,13 +174,21 @@ Site-wide settings (URL, author, Google Analytics ID) are in `homepage/src/const
 
 ## Interface languages
 
-The interface (menus, headings, buttons) is translated into English, Traditional Chinese (Hong Kong) and Japanese. Translations live in `homepage/src/i18n/messages/`. The language is chosen client-side: a saved choice from the footer switcher wins, otherwise the browser's language is used. There are no per-locale URLs.
+The interface (menus, headings, buttons) is translated into English, Traditional Chinese (Hong Kong) and Japanese. Translations live in `homepage/src/i18n/messages/` (the small tools' under `messages/tools/`).
+
+The server renders each page in the visitor's language, so the HTML arrives translated and nothing switches language after it loads. Every page lives under `src/app/[locale]/` and is pre-rendered once per language. `src/proxy.ts` serves the right copy under the page's normal URL (there are no per-locale URLs): the language picked in the footer switcher, kept in a `locale` cookie, wins; otherwise the first language in the browser's `Accept-Language` that the site has; otherwise English. Switching language sets the cookie and reloads the page. A choice saved by the old client-side switcher (localStorage only) is moved into the cookie on the next visit.
+
+- Server Components translate with `getTranslator()` from `src/i18n/server.ts`, which reads the locale with `next/root-params`.
+- Client components use `useTranslation()`. The root layout hands the browser only the page's language (`src/i18n/providers.tsx`), and a tool page adds only that tool's `tools.*` messages (`toolMessages` and `MessagesScope`), so no catalogue is part of the JavaScript.
+- Use `useSitePathname()` (`src/hooks/use-site-pathname.ts`) instead of `usePathname()`: while pre-rendering, the path includes the locale (`/zh-HK/posts`), but in the browser it doesn't, so anything rendered from `usePathname()` would not hydrate.
 
 This is separate from post translations, which are separate Markdown files as described above.
 
 ## Icons
 
-Icons come from [MingCute](https://www.mingcute.com) through Iconify: `<Icon icon="mingcute:link-line" />` from `@iconify/react`. `src/components/IconifyConfig.tsx` registers the whole MingCute set from `@iconify-json/mingcute`, so those icons load without calling the Iconify API. Icon names are listed in `homepage/node_modules/@iconify-json/mingcute/icons.json`. A few menu icons use other Iconify sets (such as `mdi:` and `mage:`), which are fetched from the Iconify API.
+Icons come from [MingCute](https://www.mingcute.com) through Iconify: `<Icon icon="mingcute:link-line" />` from `@/components/Icon` (not from `@iconify/react`). Icon names are listed in `homepage/node_modules/@iconify-json/mingcute/icons.json`. A few icons use other Iconify sets (`mdi:`, `mage:`, `cbi:`).
+
+The site ships only the icons it uses. `scripts/icon-subset.mjs` collects every `mingcute:`, `mdi:`, `mage:` and `cbi:` name written in `src/` and in the posts, and writes their data to `src/components/icons.json` (it runs before `dev` and `build`; the output is committed). `Icon` is @iconify/react's offline build with that subset registered when its module loads, so icons are drawn into the pre-rendered HTML and the browser downloads no icon set and never calls the Iconify API. Write icon names out in full: a name built from pieces isn't found, and an icon missing from the subset doesn't show. Server Components can use `<ServerIcon>`, plain SVG with no client component; raw HTML strings (the globe's tooltips) use `iconMarkup()` from `src/lib/icons.ts`.
 
 ## Site icon
 
@@ -210,7 +218,7 @@ The pages under `/projects/tools` run entirely in the browser; nothing is upload
 
 These libraries start Web Workers that load their other files from next to their own URL (or, for pdf.js, from URLs it is given), so those files are served as they are from `public/vendor/` rather than bundled. `scripts/copy-vendor.mjs` copies them from `node_modules` before `dev` and `build`; on Vercel this relies on the build running `npm run build` (the default), which runs the `prebuild` script.
 
-The tool pages are pre-rendered with as much as possible in the HTML. `ToolPage` (each page's header) and the cards on `/projects` are Server Components; their text comes from `T` (`src/i18n/T.tsx`), a one-line client component, because the language is picked in the browser. The tools import `Icon` from `src/components/tools/Icon.tsx` instead of `@iconify/react`: it registers `src/components/tools/icons.json`, just the MingCute icons the tools use, before the first render, so the icons are drawn on the server too rather than appearing once the full icon set has loaded. `scripts/tool-icons.mjs` rebuilds that file before `dev` and `build` from the `mingcute:` names in the tools' source, so write icon names out in full.
+The tool pages are pre-rendered in the visitor's language with everything that doesn't need the browser in the HTML. `ToolPage` (each page's header, `src/components/tools/ToolPage.tsx`) and the cards on `/projects` are Server Components. Each tool is a client component, rendered on the server too; `ToolPage` passes it just its own messages in the page's language. Only what the browser alone can know waits for it: which formats it can record or encode, notification permission, saved timers and settings, the map. Libraries a tool needs only once it is used (LibRaw, ffmpeg, pdf.js, Leaflet) load on first use.
 
 LibRaw-Wasm is a threaded WebAssembly build, which needs `SharedArrayBuffer` and so a cross-origin isolated page. `next.config.ts` sends `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp` for the RAW editor and its worker files only. Headers only apply to a page load, so links to the editor are plain `<a>` tags, and `src/hooks/use-cross-origin-isolation.ts` reloads the page once if it was reached client-side and turns in-site links on it into full page loads.
 

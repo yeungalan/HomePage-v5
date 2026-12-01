@@ -6,7 +6,7 @@
  * changed or removed, so it must not import the app's own message source.
  */
 export interface LocaleExpectation {
-  /** The locale code persisted in localStorage under the `locale` key. */
+  /** The locale code, as stored in the `locale` cookie. */
   code: string
   /** Short label rendered inside the footer language-switcher trigger. */
   shortLabel: string

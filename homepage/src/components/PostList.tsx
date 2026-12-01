@@ -4,8 +4,8 @@ import { motion } from 'motion/react';
 import Link from 'next/link';
 
 import { RelativeTime } from '@/components/RelativeTime';
-import { isLocale, useI18n } from '@/i18n';
-import { LOCALE_STORAGE_KEY } from '@/i18n/config';
+import { useI18n } from '@/i18n';
+import { hasLocaleCookie } from '@/i18n/context';
 import { localizePost, type LocalizablePost } from '@/lib/postLanguage';
 import { NormalContainer } from './NormalContainer';
 import { staggerListVariants } from '@/constants/motion';
@@ -23,24 +23,21 @@ interface PostsListProps {
 }
 
 /**
- * The reader's language: the site language they picked in the footer, else the
- * browser's own preference (not the site's English fallback, so e.g. a French
- * browser gets each post's native version). Client-only: call after mount.
+ * The reader's language: the site language if they picked one in the footer,
+ * else the browser's own preference (not the site's English fallback, so e.g.
+ * a French browser gets each post's native version). Client-only: call after
+ * mount.
  */
-const readerLanguage = (siteLocale: string): string => {
-  try {
-    if (isLocale(window.localStorage.getItem(LOCALE_STORAGE_KEY))) return siteLocale;
-  } catch {
-    // localStorage may be unavailable; fall back to the browser language.
-  }
-  return navigator.languages?.[0] ?? navigator.language ?? siteLocale;
-};
+const readerLanguage = (siteLocale: string): string =>
+  hasLocaleCookie() ? siteLocale : (navigator.languages?.[0] ?? navigator.language ?? siteLocale);
 
 export const PostsList: React.FC<PostsListProps> = ({ posts, title, subtitle }) => {
   const { t, locale, ready } = useI18n();
-  // Until the reader's language is known (SSR / first render), show each
-  // post's primary version so server and client markup match.
-  const lang = ready ? readerLanguage(locale) : null;
+  // The server renders each post in the page's language. After mount the
+  // browser can refine that: a visitor who never picked a language and whose
+  // browser asks for one the site lacks (French, say) gets each post's
+  // native version rather than the English fallback.
+  const lang = ready ? readerLanguage(locale) : locale;
   return (
   <div className="relative w-full overflow-hidden">
     <NormalContainer>

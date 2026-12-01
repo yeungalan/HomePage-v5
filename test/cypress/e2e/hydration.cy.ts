@@ -10,6 +10,10 @@
  * CI builds the site in UTC and runs this browser in Asia/Tokyo, like Vercel
  * and a visitor in Japan, and each visit moves the browser clock 40 days past
  * the build, so timezone- and time-dependent rendering is caught as well.
+ *
+ * Every page is pre-rendered once per language and served under its normal URL
+ * (homepage/src/proxy.ts), so each route is checked in every language: the
+ * pre-rendered path then differs from the browser's (see useSitePathname).
  */
 
 const ROUTES = [
@@ -35,10 +39,13 @@ const ROUTES = [
 
 const HYDRATION_ERROR = /hydrat|did(n't| not) match|Minified React error #(418|421|422|423|425)/i
 
+const LOCALES = ['en-US', 'zh-HK', 'ja-JP']
+
 describe('Hydration', () => {
-  ROUTES.forEach((route) => {
-    it(`${route} hydrates without errors when visited 40 days after the build`, () => {
+  LOCALES.flatMap((locale) => ROUTES.map((route) => [locale, route])).forEach(([locale, route]) => {
+    it(`${route} in ${locale} hydrates without errors when visited 40 days after the build`, () => {
       const problems: string[] = []
+      cy.setCookie('locale', locale)
       cy.clock(Date.now() + 40 * 86_400_000, ['Date'])
       cy.visit(route, {
         onBeforeLoad(win) {

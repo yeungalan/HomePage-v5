@@ -3,7 +3,7 @@
 import type { ChangeEvent } from 'react';
 import { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
-import { Icon } from '@iconify/react';
+import { Icon } from '@/components/Icon';
 import { getAirportByIata, type AirportInfo as Airport } from '@/data/airports';
 import { haversineDistance } from '@/lib/worldUtils';
 import { useTranslation } from '@/i18n';

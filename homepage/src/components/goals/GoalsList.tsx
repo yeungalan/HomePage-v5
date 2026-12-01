@@ -2,7 +2,7 @@
 
 import type { FC } from 'react';
 import { motion } from 'motion/react';
-import { Icon } from '@iconify/react';
+import { Icon } from '@/components/Icon';
 import { GOALS_2026, GOAL_STATUS_CONFIG } from '@/data/goals';
 import { useTranslation } from '@/i18n';
 

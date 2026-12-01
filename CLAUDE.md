@@ -4,8 +4,8 @@
 
 Never use emoji characters (🔗 ⚠️ 💡 ✈️ 👋 …) anywhere in the site: code, i18n strings or posts. Use MingCute icons via Iconify instead (names: `node_modules/@iconify-json/mingcute/icons.json`). Plain text symbols such as → ↔ ♪ ✕ are fine.
 
-- **React components:** `<Icon icon="mingcute:link-line" />` from `@iconify/react`.
-- **Raw HTML strings** (e.g. globe tooltips in `homepage/src/components/World.tsx`): use the `tooltipIcon('mingcute:…')` helper there.
+- **React components:** `<Icon icon="mingcute:link-line" />` from `@/components/Icon` (not `@iconify/react`); in Server Components `<ServerIcon>` from `@/components/ServerIcon`. Write the name out in full: `scripts/icon-subset.mjs` bundles only the icons whose names appear in the source, and one it can't find doesn't show.
+- **Raw HTML strings** (e.g. globe tooltips in `homepage/src/components/World.tsx`): use the `tooltipIcon('mingcute:…')` helper there (it calls `iconMarkup()` from `src/lib/icons.ts`).
 - **Posts** (`homepage/public/posts_md/*.md`): write `<span data-icon="mingcute:link-line"></span>`; `SimpleMarkdown.tsx` renders it as an icon.
 - **alert() / Notification text:** icons can't render there, so just leave the emoji out.
 
@@ -25,9 +25,13 @@ Every post's `### AUTOMATE FIELD` block carries an `AI_SUMMARY=` line: a 100–1
 
 Describe the post from the outside, as a reader would: refer to the author as "Alan", "he" or 作者/他 (Japanese: 筆者 or the name), never "I", "my", 我 or 私. For guides and notes, describe what the post covers ("This post explains…", 文章介紹…), not what "we" will do.
 
+## Interface languages
+
+Every page is pre-rendered once per language under `homepage/src/app/[locale]/`, and `homepage/src/proxy.ts` serves the visitor's language (the `locale` cookie, else `Accept-Language`) under the normal URL, so pages arrive already translated. Put new pages under `app/[locale]/`. In Server Components translate with `getTranslator()` from `@/i18n/server`; in client components with `useTranslation()`. Use `useSitePathname()` from `@/hooks/use-site-pathname`, never `usePathname()`, which includes the locale while pre-rendering and breaks hydration.
+
 ## Markdown versions of pages
 
-Agents that send `Accept: text/markdown` get every page as Markdown instead of HTML: `homepage/next.config.ts` rewrites them to the route handlers in `homepage/src/app/md/`, which render the page with `homepage/src/lib/markdown/`. The Markdown reads the same data as the page, but its layout is written separately, so when you add a page or change what a page shows (not just its data), update its Markdown version too, and list a new page in `MARKDOWN_PAGES` in `next.config.ts`. The no-emoji rule applies to it as well.
+Agents that send `Accept: text/markdown` get every page as Markdown instead of HTML: `homepage/next.config.ts` rewrites them to the route handlers in `homepage/src/app/md/`, which render the page with `homepage/src/lib/markdown/`. The Markdown reads the same data as the page, but its layout is written separately, so when you add a page or change what a page shows (not just its data), update its Markdown version too, and list a new page in `MARKDOWN_PAGES` in `homepage/src/lib/markdown/routes.ts`. The no-emoji rule applies to it as well.
 
 ## Publishing
 

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { memo, useMemo } from 'react'
-import { Icon } from '@iconify/react'
+import { Icon } from '@/components/Icon'
 
 import { BilibiliIcon } from '@/components/icons/platform/BilibiliIcon'
 import { BlueskyIcon } from '@/components/icons/platform/BlueskyIcon'

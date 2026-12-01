@@ -1,5 +1,5 @@
 import React from 'react'
-import { Icon } from '@iconify/react'
+import { Icon } from '@/components/Icon'
 import { useCurrentNoteDataSelector } from '../hooks/useCurrentNoteData'
 import { useTranslation } from '@/i18n'
 

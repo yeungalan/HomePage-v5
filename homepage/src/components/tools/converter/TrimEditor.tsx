@@ -1,6 +1,6 @@
 'use client'
 
-import { Icon } from '@/components/tools/Icon'
+import { Icon } from '@/components/Icon'
 import { memo, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { useTranslation } from '@/i18n'
 import { clsxm } from '@/lib/helper'

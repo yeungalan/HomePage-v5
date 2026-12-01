@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { usePathname, useRouter } from 'next/navigation';
+import { useRouter } from 'next/navigation';
+import { useSitePathname } from '@/hooks/use-site-pathname';
 import { useTranslation } from '@/i18n';
 import { HEADER_MENU_CONFIG } from '@/data/navigation';
 
@@ -151,7 +152,7 @@ const collectHints = (): Hint[] => {
 };
 
 export function KeyboardNav() {
-  const pathname = usePathname();
+  const pathname = useSitePathname();
   const router = useRouter();
   const t = useTranslation();
   const [active, setActive] = useState(false);

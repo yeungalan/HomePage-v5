@@ -2,7 +2,7 @@
 
 import type { FC } from 'react';
 import { motion } from 'motion/react';
-import { Icon } from '@iconify/react';
+import { Icon } from '@/components/Icon';
 
 interface ClockDisplayProps {
   hours: string;

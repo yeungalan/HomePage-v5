@@ -1,5 +1,5 @@
 import { clsxm } from '@/lib/helper'
-import { Icon } from '@iconify/react'
+import { Icon } from '@/components/Icon'
 import threeDotsLoading from '@iconify/icons-eos-icons/three-dots-loading';
 import * as React from 'react'
 

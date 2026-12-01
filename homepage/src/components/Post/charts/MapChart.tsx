@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import dynamic from 'next/dynamic'
-import { Icon } from '@iconify/react'
+import { Icon } from '@/components/Icon'
 import type { MapChartSpec, MapRouteEndpoint } from './types'
 import { paletteColor } from './palette'
 import type { ResolvedArc, ResolvedPoint } from './GlobeMap'

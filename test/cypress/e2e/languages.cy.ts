@@ -1,12 +1,16 @@
 /**
  * Verifies that the site displays correctly in every supported UI language.
  *
- * Two things are checked:
- *   1. When a locale is preselected (persisted in localStorage, exactly how the
- *      real app remembers a returning visitor's choice), every page renders in
- *      that language with no Next.js error overlay.
- *   2. The footer language switcher actually changes the language live and
- *      persists the new choice.
+ * The server renders every page in the visitor's language (homepage/src/proxy.ts
+ * picks it from the `locale` cookie, else Accept-Language), so:
+ *   1. The HTML itself arrives translated, with the right <html lang>: the page
+ *      never shows English before switching.
+ *   2. With a locale chosen (the cookie, exactly how the app remembers a
+ *      returning visitor's choice), every page renders in that language with
+ *      no Next.js error overlay.
+ *   3. A choice saved before the cookie existed (localStorage only) is carried
+ *      over.
+ *   4. The footer language switcher changes the language and persists it.
  */
 import { LOCALES, ROUTES } from '../support/locales'
 
@@ -18,18 +22,25 @@ const assertNoErrorOverlay = () => {
   )
 }
 
-/** Force the app to boot in a given locale before any script runs. */
+/** Visit a page as a visitor who picked `code` in the footer (the cookie the server reads). */
 const visitWithLocale = (path: string, code: string) => {
-  cy.visit(path, {
-    onBeforeLoad(win) {
-      win.localStorage.setItem('locale', code)
-    },
-  })
+  cy.setCookie('locale', code)
+  cy.visit(path)
 }
 
 describe('Multi-language display', () => {
   LOCALES.forEach((locale) => {
     describe(`Locale: ${locale.fullLabel} (${locale.code})`, () => {
+      it('serves HTML that is already translated', () => {
+        for (const headers of [{ Cookie: `locale=${locale.code}` }, { 'Accept-Language': `${locale.code},en;q=0.5` }]) {
+          cy.request({ url: '/', headers }).then(({ body }) => {
+            expect(body).to.include(`<html lang="${locale.code}"`)
+            expect(body).to.include(locale.home.navPosts)
+            expect(body).to.include(locale.home.quickLinksTitle)
+          })
+        }
+      })
+
       it('renders the home page with the correct translations', () => {
         visitWithLocale('/', locale.code)
 
@@ -61,12 +72,32 @@ describe('Multi-language display', () => {
     })
   })
 
-  it('switches language live through the footer switcher and persists it', () => {
+  it('picks the browser language when none was chosen, and the cookie over it', () => {
+    cy.request({ url: '/projects', headers: { 'Accept-Language': 'fr-FR,fr;q=0.9,zh-TW;q=0.8,en;q=0.5' } })
+      .its('body')
+      .should('include', '<html lang="zh-HK"')
+    cy.request({ url: '/projects', headers: { 'Accept-Language': 'fr-FR,fr;q=0.9' } })
+      .its('body')
+      .should('include', '<html lang="en-US"')
+    cy.request({ url: '/projects', headers: { 'Accept-Language': 'zh-TW', Cookie: 'locale=ja-JP' } })
+      .its('body')
+      .should('include', '<html lang="ja-JP"')
+  })
+
+  it('carries over a language chosen before the cookie existed', () => {
     cy.visit('/', {
       onBeforeLoad(win) {
-        win.localStorage.setItem('locale', 'en-US')
+        win.localStorage.setItem('locale', 'ja-JP')
       },
     })
+    // The page reloads once in the stored language and remembers it in the cookie.
+    cy.get('html').should('have.attr', 'lang', 'ja-JP')
+    cy.contains('クイックリンク').should('be.visible')
+    cy.getCookie('locale').should('have.property', 'value', 'ja-JP')
+  })
+
+  it('switches language through the footer switcher and persists it', () => {
+    visitWithLocale('/', 'en-US')
 
     cy.contains('Quick links').should('be.visible')
     cy.revealFooter()
@@ -76,12 +107,13 @@ describe('Multi-language display', () => {
     cy.get('ul[role="listbox"]').should('be.visible')
     cy.get('li[role="option"]').contains('日本語').click()
 
-    // UI updates live...
+    // The page reloads in Japanese...
+    cy.get('html').should('have.attr', 'lang', 'ja-JP')
     cy.get('button[aria-haspopup="listbox"]').should('contain.text', 'JA')
     cy.contains('クイックリンク').should('be.visible')
-    cy.get('html').should('have.attr', 'lang', 'ja-JP')
 
-    // ...and the choice is persisted for the next visit.
+    // ...and the choice is remembered for the next visit.
+    cy.getCookie('locale').should('have.property', 'value', 'ja-JP')
     cy.window().its('localStorage.locale').should('eq', 'ja-JP')
   })
 })

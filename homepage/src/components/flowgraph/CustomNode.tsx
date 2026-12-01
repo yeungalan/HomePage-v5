@@ -1,5 +1,5 @@
 import { Handle, Position } from '@xyflow/react';
-import { Icon } from '@iconify/react';
+import { Icon } from '@/components/Icon';
 import { HEALTH_STATUS_COLORS, FLOWGRAPH_DEFAULTS } from '@/constants/colors';
 import { NODE_SIZES } from '@/constants/spacing';
 

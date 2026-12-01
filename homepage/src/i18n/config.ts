@@ -1,9 +1,11 @@
 /**
  * Site-wide internationalization (i18n) configuration.
  *
- * This powers the UI-language switcher in the footer. It is intentionally a
- * lightweight, client-side system (mirroring how `next-themes` works in this
- * project) rather than URL/locale routing, so no page restructuring is needed.
+ * Every page is pre-rendered once per locale under `app/[locale]`, and
+ * `src/proxy.ts` serves each visitor the copy in their language without
+ * changing the URL: the language they picked in the footer (a cookie), else
+ * their browser's (`Accept-Language`), else English. The HTML therefore
+ * arrives already translated.
  *
  * Note: this is distinct from the per-post language system used by the blog
  * (see `src/components/LanguageSwitcher.tsx`), which swaps Markdown documents.
@@ -15,8 +17,29 @@ export type Locale = (typeof LOCALES)[number]
 
 export const DEFAULT_LOCALE: Locale = 'en-US'
 
-/** Key used to persist the user's explicit choice in localStorage. */
+/**
+ * Key of the visitor's explicit choice in localStorage. The cookie is what the
+ * server reads; this copy restores it when the cookie is gone (expired or
+ * cleared) and carried over choices made before the cookie existed (see
+ * `context.tsx`).
+ */
 export const LOCALE_STORAGE_KEY = 'locale'
+
+/** Cookie carrying the visitor's explicit choice to `src/proxy.ts`. */
+export const LOCALE_COOKIE = 'locale'
+
+/** The language tags of an `Accept-Language` header, most preferred first. */
+export const parseAcceptLanguage = (header: string | null | undefined): string[] =>
+  (header ?? '')
+    .split(',')
+    .map((part, index) => {
+      const [tag, ...params] = part.trim().split(';')
+      const q = params.map((param) => param.trim()).find((param) => param.startsWith('q='))
+      return { tag: tag.trim(), q: q ? Number(q.slice(2)) : 1, index }
+    })
+    .filter(({ tag, q }) => tag && tag !== '*' && q > 0)
+    .sort((a, b) => b.q - a.q || a.index - b.index)
+    .map(({ tag }) => tag)
 
 /** Human-readable labels shown in the language switcher (in their own script). */
 export const LOCALE_LABELS: Record<Locale, string> = {

@@ -1,7 +1,7 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { Icon } from '@iconify/react';
+import { Icon } from '@/components/Icon';
 import { useLanguageData } from '../hooks/useLanguageData';
 
 const LANGUAGE_LABELS: Record<string, string> = {

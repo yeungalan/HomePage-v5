@@ -27,11 +27,8 @@ const tagPath = (tag: string) => `/tags/${encodeURIComponent(tag)}`
  * browser's language.
  */
 const visitReady = (path: string) => {
-  cy.visit(path, {
-    onBeforeLoad(win) {
-      win.localStorage.setItem('locale', 'zh-HK')
-    },
-  })
+  cy.setCookie('locale', 'zh-HK')
+  cy.visit(path)
   cy.get('html[data-keyboard-nav="ready"]')
 }
 

@@ -1,7 +1,7 @@
 'use client'
 
 import type { FC } from 'react'
-import { Icon } from '@iconify/react'
+import { Icon } from '@/components/Icon'
 
 import type { Service, ServiceStatus } from '@/components/FlowGraph'
 import { HEALTH_STATUS_COLORS } from '@/constants/colors'

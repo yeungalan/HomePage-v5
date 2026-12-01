@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { Icon } from '@iconify/react';
+import { Icon } from '@/components/Icon';
 
 export interface AdjacentPost {
   slug: string;

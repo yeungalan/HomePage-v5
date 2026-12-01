@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import { ISOLATED_TOOL_PATHS } from "./src/data/tools";
+import { MARKDOWN_PAGES } from "./src/lib/markdown/routes";
 
 /**
  * Requests whose Accept header lists `text/markdown`, as AI agents and other
@@ -7,23 +8,6 @@ import { ISOLATED_TOOL_PATHS } from "./src/data/tools";
  * checks that the type is listed; it doesn't weigh q-values.
  */
 const ACCEPTS_MARKDOWN = [{ type: 'header' as const, key: 'accept', value: '(.*)text/markdown(.*)' }];
-
-/**
- * Pages with a Markdown version. Each is served by the route handler at the
- * same path under /md (src/app/md/), built from the data the page renders.
- */
-const MARKDOWN_PAGES = [
-  '/',
-  '/posts',
-  '/posts/:slug',
-  '/tags/:slug',
-  '/projects',
-  '/projects/tools/:slug',
-  '/friends',
-  '/goals',
-  '/world',
-  '/arch',
-];
 
 /**
  * Cross-origin isolation, which SharedArrayBuffer (threaded WebAssembly) needs.
@@ -63,8 +47,8 @@ const nextConfig: NextConfig = {
         destination: source === '/' ? '/md' : `/md${source}`,
         has: ACCEPTS_MARKDOWN,
       })),
-      // Checked only when nothing else matched: a Markdown 404 instead of the HTML one.
-      fallback: [{ source: '/:path*', destination: '/md/not-found', has: ACCEPTS_MARKDOWN }],
+      // Other paths get the Markdown 404 from src/proxy.ts: every path matches a
+      // route now (app/[locale]), so a `fallback` rewrite would never run.
     };
   },
 };

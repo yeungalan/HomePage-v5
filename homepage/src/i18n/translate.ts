@@ -1,45 +1,25 @@
 /**
- * Message lookup shared by the client-side `t()` (see `context.tsx`) and server
- * code that renders text outside React, such as the Markdown versions of pages
- * served to agents (`src/lib/markdown/`). Unlike `context.tsx`, it is safe to
- * import from server modules.
+ * Server-side message lookup in any locale, for code that renders text outside
+ * React or without a route, such as the Markdown versions of pages served to
+ * agents (`src/lib/markdown/`) and page metadata. It imports every catalogue,
+ * so keep it out of client components: those use `useTranslation()`.
  */
 
 import { DEFAULT_LOCALE, type Locale } from './config'
+import { createTranslator, type TranslateFn, type TranslateVars } from './format'
 import { MESSAGES } from './messages'
 
-export type TranslateVars = Record<string, string | number>
-
-/** Translate function shape, as returned by `useTranslation()`. */
-export type TranslateFn = (key: string, vars?: TranslateVars) => string
-
-/** Resolve a dot-path (`a.b.c`) against a nested message object. */
-const lookup = (messages: unknown, key: string): string | undefined => {
-  const value = key
-    .split('.')
-    .reduce<unknown>((acc, part) =>
-      acc && typeof acc === 'object'
-        ? (acc as Record<string, unknown>)[part]
-        : undefined,
-    messages)
-  return typeof value === 'string' ? value : undefined
-}
-
-const interpolate = (template: string, vars?: TranslateVars): string => {
-  if (!vars) return template
-  return template.replace(/\{\{\s*(\w+)\s*\}\}/g, (match, name: string) =>
-    name in vars ? String(vars[name]) : match,
-  )
-}
+export type { TranslateFn, TranslateVars }
 
 /**
  * Translate a dot-path key (e.g. `nav.home`) into `locale`, falling back to the
  * default (English) catalogue and then to the key itself.
  */
-export const translate = (locale: Locale, key: string, vars?: TranslateVars): string => {
-  const template =
-    lookup(MESSAGES[locale], key) ??
-    lookup(MESSAGES[DEFAULT_LOCALE], key) ??
-    key
-  return interpolate(template, vars)
-}
+export const translate = (locale: Locale, key: string, vars?: TranslateVars): string =>
+  createTranslator(MESSAGES[locale], MESSAGES[DEFAULT_LOCALE])(key, vars)
+
+/** `translate` bound to one locale. */
+export const translatorFor =
+  (locale: Locale): TranslateFn =>
+  (key, vars) =>
+    translate(locale, key, vars)

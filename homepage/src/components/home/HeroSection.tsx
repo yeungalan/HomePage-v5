@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { motion } from 'motion/react';
-import { Icon } from '@iconify/react';
+import { Icon } from '@/components/Icon';
 import Image from 'next/image';
 import clsx from 'clsx';
 import { TwoColumnLayout } from '@/components/layouts/TwoColumnLayout';

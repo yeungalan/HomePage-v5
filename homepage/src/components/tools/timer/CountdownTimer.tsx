@@ -1,6 +1,6 @@
 'use client'
 
-import { Icon } from '@/components/tools/Icon'
+import { Icon } from '@/components/Icon'
 import { useEffect, useRef, useState } from 'react'
 import { useI18n, useTranslation } from '@/i18n'
 import { clsxm } from '@/lib/helper'

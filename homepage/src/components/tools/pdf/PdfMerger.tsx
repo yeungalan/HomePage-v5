@@ -1,6 +1,6 @@
 'use client'
 
-import { Icon } from '@/components/tools/Icon'
+import { Icon } from '@/components/Icon'
 import type { PDFDocumentProxy } from 'pdfjs-dist'
 import type { DragEvent, KeyboardEvent, MouseEvent } from 'react'
 import { useEffect, useRef, useState } from 'react'

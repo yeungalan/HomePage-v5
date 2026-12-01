@@ -1,7 +1,7 @@
 'use client'
 
 import clsx from 'clsx'
-import { Icon } from '@iconify/react'
+import { Icon } from '@/components/Icon'
 import { BRAND_COLORS } from '@/constants/colors'
 import { useTranslation } from '@/i18n'
 

@@ -1,6 +1,6 @@
 'use client'
 
-import { Icon } from '@/components/tools/Icon'
+import { Icon } from '@/components/Icon'
 import type { FFmpeg, FFFSType } from '@ffmpeg/ffmpeg'
 import type { VideoCodec } from 'mediabunny'
 import { useCallback, useEffect, useRef, useState } from 'react'

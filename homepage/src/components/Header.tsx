@@ -1,9 +1,9 @@
 "use client";
 import { useState, useEffect, useCallback, memo } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Icon } from '@iconify/react';
+import { Icon } from '@/components/Icon';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { useSitePathname } from '@/hooks/use-site-pathname';
 import { MobileNav } from './MobileNav';
 import { clsxm } from '@/lib/helper';
 import { useTranslation } from '@/i18n';
@@ -166,7 +166,7 @@ const DesktopNav = ({
   hasShadow: boolean;
   forceDarkMode?: boolean;
 }) => {
-  const pathname = usePathname();
+  const pathname = useSitePathname();
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
 
   const handleMouseMove = useCallback((e: React.MouseEvent<HTMLElement>) => {
@@ -239,7 +239,7 @@ const DesktopNav = ({
 // Main Header Component
 export default function Header({ forceDarkMode: propForceDarkMode = false }: HeaderProps) {
   const [hasShadow, setHasShadow] = useState(false);
-  const pathname = usePathname();
+  const pathname = useSitePathname();
 
   // Check if "Places I visited" tab is active
   const placesSection = HEADER_MENU_CONFIG.find(item => item.path === '/world');

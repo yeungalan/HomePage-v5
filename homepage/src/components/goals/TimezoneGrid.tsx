@@ -2,7 +2,7 @@
 
 import type { FC } from 'react';
 import { motion } from 'motion/react';
-import { Icon } from '@iconify/react';
+import { Icon } from '@/components/Icon';
 import { TIMEZONES, getDaylightInfo } from '@/constants/timezones';
 
 function getDayOffset(date: Date, tz: string): number {

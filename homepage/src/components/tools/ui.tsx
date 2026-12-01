@@ -5,7 +5,7 @@
  * buttons, form fields and a drag-and-drop file zone, in the site's style.
  */
 
-import { Icon } from '@/components/tools/Icon'
+import { Icon } from '@/components/Icon'
 import type { ButtonHTMLAttributes, ChangeEvent, DragEvent, ReactNode, SelectHTMLAttributes } from 'react'
 import { useId, useRef, useState } from 'react'
 import { clsxm } from '@/lib/helper'

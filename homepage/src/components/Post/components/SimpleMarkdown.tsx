@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useRef, useEffect, ReactNode } from 'react'
-import { Icon } from '@iconify/react'
+import { Icon } from '@/components/Icon'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import remarkMath from 'remark-math'

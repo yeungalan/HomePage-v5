@@ -10,7 +10,8 @@ import {
   Vector2,
 } from "three";
 import { motion } from "motion/react";
-import { Icon, getIcon, buildIcon } from '@iconify/react';
+import { Icon } from '@/components/Icon';
+import { iconMarkup } from '@/lib/icons';
 import { FullPageLoading } from "./Loading";
 import { useTranslation } from "@/i18n";
 import { GLOBE_COLORS } from "@/constants/colors";
@@ -20,13 +21,9 @@ import { sunPosAt, clusterPoints } from "@/lib/worldUtils";
 import type { Airport, Route, TrainStation, TrainPath, PointData, Dimensions, TimeMode } from "@/types/world";
 
 // Point tooltips are raw HTML strings, so the <Icon> component can't be used
-// there; render the (already registered) icon's SVG markup instead.
+// there; use the icon's SVG markup instead.
 function tooltipIcon(name: string): string {
-  const data = getIcon(name);
-  if (!data) return '';
-  const { attributes, body } = buildIcon(data, { height: '1em' });
-  const attrs = Object.entries(attributes).map(([k, v]) => `${k}="${v}"`).join(' ');
-  return `<svg ${attrs} style="display:inline-block;vertical-align:-0.125em">${body}</svg>`;
+  return iconMarkup(name, 'style="display:inline-block;vertical-align:-0.125em"');
 }
 
 interface GlobeInstance {

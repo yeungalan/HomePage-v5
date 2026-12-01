@@ -76,12 +76,10 @@ const jenkinsDetail = {
 
 const node = (id: string) => cy.get(`.react-flow__node[data-id="${id}"]`)
 
-const visitArch = () =>
-  cy.visit('/arch', {
-    onBeforeLoad(win) {
-      win.localStorage.setItem('locale', 'en-US')
-    },
-  })
+const visitArch = () => {
+  cy.setCookie('locale', 'en-US')
+  return cy.visit('/arch')
+}
 
 describe('Architecture uptime', () => {
   beforeEach(() => {

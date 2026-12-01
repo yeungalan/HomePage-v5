@@ -8,4 +8,4 @@ export {
   detectLocale,
   type Locale,
 } from './config'
-export { I18nProvider, useI18n, useTranslation } from './context'
+export { I18nProvider, MessagesScope, useI18n, useTranslation } from './context'

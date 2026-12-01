@@ -2,9 +2,9 @@
 import { useState } from "react";
 import { AnimatePresence, motion, useDragControls, PanInfo } from "motion/react";
 import * as Dialog from "@radix-ui/react-dialog";
-import { Icon } from "@iconify/react";
+import { Icon } from "@/components/Icon";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useSitePathname } from "@/hooks/use-site-pathname";
 import { clsxm } from "@/lib/helper";
 import { useTranslation } from "@/i18n";
 import { type MenuItem } from "@/data/navigation";
@@ -28,7 +28,7 @@ export function MobileNav({ menuConfig, forceDarkMode = false }: MobileNavProps)
   const [internalOpen, setInternalOpen] = useState(false); // controls animation
   const [, setDragY] = useState(0);
   const dragControls = useDragControls();
-  const pathname = usePathname();
+  const pathname = useSitePathname();
   const t = useTranslation();
 
   // Open menu

@@ -1,83 +1,106 @@
 'use client'
 
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-  type ReactNode,
-} from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 
-import {
-  DEFAULT_LOCALE,
-  LOCALE_STORAGE_KEY,
-  detectLocale,
-  isLocale,
-  type Locale,
-} from './config'
-import { translate, type TranslateFn, type TranslateVars } from './translate'
+import { LOCALE_COOKIE, LOCALE_STORAGE_KEY, isLocale, type Locale } from './config'
+import { createTranslator, type TranslateFn } from './format'
 
 interface I18nContextValue {
   locale: Locale
+  /** Switch language: remembered in a cookie, then the page reloads in it. */
   setLocale: (locale: Locale) => void
   /** Translate a dot-path key (e.g. `nav.home`) with optional interpolation. */
   t: TranslateFn
-  /** True once the persisted/detected locale has been resolved on the client. */
+  /** True once mounted, for the few things only the browser can tell (see PostList). */
   ready: boolean
+  /** The catalogues `t` looks keys up in, innermost scope first. */
+  catalogues: unknown[]
 }
 
 const I18nContext = createContext<I18nContextValue | null>(null)
 
-export const I18nProvider = ({ children }: { children: ReactNode }) => {
-  // Start from the default locale so the server-rendered markup and the first
-  // client render agree (avoids hydration mismatches). The real preference is
-  // applied in the effect below, after mount.
-  const [locale, setLocaleState] = useState<Locale>(DEFAULT_LOCALE)
+const ONE_YEAR = 60 * 60 * 24 * 365
+
+/** Whether the visitor picked a language in the footer (the cookie the server reads). Browser only. */
+export const hasLocaleCookie = () => document.cookie.split('; ').some((entry) => entry.startsWith(`${LOCALE_COOKIE}=`))
+
+/** Remember `locale` as the visitor's choice; returns whether the cookie stuck. */
+const persistLocale = (locale: Locale): boolean => {
+  document.cookie = `${LOCALE_COOKIE}=${locale}; path=/; max-age=${ONE_YEAR}; samesite=lax`
+  try {
+    window.localStorage.setItem(LOCALE_STORAGE_KEY, locale)
+  } catch {
+    // localStorage can throw (private mode, blocked storage); the cookie is what counts.
+  }
+  return hasLocaleCookie()
+}
+
+/**
+ * The page's language and its messages. The server picked the locale (see
+ * `src/proxy.ts`) and rendered the page in it, so the first client render
+ * matches the HTML and nothing is re-rendered in another language. `messages`
+ * is that one language's catalogue, passed in by `providers.tsx`.
+ */
+export const I18nProvider = ({
+  locale,
+  messages,
+  children,
+}: {
+  locale: Locale
+  messages: unknown
+  children: ReactNode
+}) => {
   const [ready, setReady] = useState(false)
 
   useEffect(() => {
-    let next: Locale | null = null
-
-    try {
-      const stored = window.localStorage.getItem(LOCALE_STORAGE_KEY)
-      if (isLocale(stored)) next = stored
-    } catch {
-      // Access to localStorage can throw (private mode / blocked cookies).
+    // A language picked before the server could see the choice was kept only
+    // in localStorage. Move it into the cookie once, and reload if the server
+    // guessed a different language.
+    if (!hasLocaleCookie()) {
+      let stored: string | null = null
+      try {
+        stored = window.localStorage.getItem(LOCALE_STORAGE_KEY)
+      } catch {
+        // Storage is unavailable: there is nothing to carry over.
+      }
+      if (isLocale(stored) && persistLocale(stored) && stored !== locale) {
+        window.location.reload()
+        return
+      }
     }
-
-    // No explicit choice yet: auto-detect from the browser preferences.
-    if (!next) next = detectLocale(navigator.languages ?? [navigator.language])
-
-    setLocaleState(next)
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- `ready` marks the first client render.
     setReady(true)
-  }, [])
-
-  // Keep the document language in sync for accessibility and SEO.
-  useEffect(() => {
-    document.documentElement.lang = locale
   }, [locale])
 
-  const setLocale = useCallback((next: Locale) => {
-    setLocaleState(next)
-    try {
-      window.localStorage.setItem(LOCALE_STORAGE_KEY, next)
-    } catch {
-      // Ignore persistence failures; the in-memory choice still applies.
-    }
-  }, [])
-
-  const t = useCallback(
-    (key: string, vars?: TranslateVars): string => translate(locale, key, vars),
+  const setLocale = useCallback(
+    (next: Locale) => {
+      if (next === locale) return
+      // The server renders each language separately, so load the page again in
+      // the new one. Without cookies the choice can't reach the server.
+      if (persistLocale(next)) window.location.reload()
+    },
     [locale],
   )
 
   const value = useMemo<I18nContextValue>(
-    () => ({ locale, setLocale, t, ready }),
-    [locale, setLocale, t, ready],
+    () => ({ locale, setLocale, t: createTranslator(messages), ready, catalogues: [messages] }),
+    [locale, setLocale, messages, ready],
   )
 
+  return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>
+}
+
+/**
+ * Extra messages for part of a page, such as a tool's own text, which only its
+ * page sends to the browser. Keys are looked up here first, then in the
+ * surrounding provider.
+ */
+export const MessagesScope = ({ messages, children }: { messages: unknown; children: ReactNode }) => {
+  const parent = useI18n()
+  const value = useMemo<I18nContextValue>(() => {
+    const catalogues = [messages, ...parent.catalogues]
+    return { ...parent, catalogues, t: createTranslator(...catalogues) }
+  }, [messages, parent])
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>
 }
 

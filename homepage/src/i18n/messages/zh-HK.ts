@@ -59,9 +59,8 @@ export const zhHK: Messages = {
   },
   tools: {
     sectionTitle: '小工具',
-    sectionSubtitle: '完全在瀏覽器內運行的小工具，檔案不會上傳。',
+    sectionSubtitle: '日常用得着的小工具：螢幕錄影、修相、轉換檔案、合併 PDF 等等。',
     back: '項目',
-    private: '在瀏覽器內運行 · 檔案不會離開你的裝置',
     settings: '設定',
     download: '下載',
     delete: '刪除',
@@ -70,7 +69,7 @@ export const zhHK: Messages = {
       title: '螢幕錄影',
       summary: '錄製整個螢幕、視窗或分頁，可同時錄下系統聲音和咪高峰。',
       description:
-        '用 Screen Capture 和 MediaRecorder API 錄製整個螢幕、單一視窗或瀏覽器分頁，再下載成 MP4 或 WebM 影片。',
+        '錄製整個螢幕、單一視窗或瀏覽器分頁，可同時錄下系統聲音和咪高峰。可選擇畫質、解像度和幀率，錄影途中可暫停再繼續，完成後下載成 MP4 或 WebM 影片。',
       start: '開始錄影',
       waiting: '請選擇要分享的畫面…',
       pause: '暫停',
@@ -110,9 +109,9 @@ export const zhHK: Messages = {
     },
     raw: {
       title: 'RAW 編輯器',
-      summary: '檢視和沖曬相機 RAW 檔，匯入 XMP 預設集並匯出。',
+      summary: '開啟和編輯相機 RAW 相片，套用 Lightroom 預設集並匯出。',
       description:
-        '開啟相機 RAW 檔（由 WebAssembly 版 LibRaw 解碼），用類似 Camera Raw 的工具調整，套用你自己的 XMP 預設集，再匯出 JPEG、PNG 或 WebP 及 XMP 附屬檔。',
+        '直接開啟相機拍攝的 RAW 相片並進行調整：白平衡、曝光、對比、色調曲線、混色器、裁剪等，附色階分佈圖和調整前對比。可套用你自己的 Lightroom 預設集和描述檔，再儲存為 JPEG、PNG 或 WebP，並匯出 Lightroom 可讀取、記錄了各項調整的 XMP 檔。',
       open: '開啟',
       dropLabel: '開啟 RAW 檔',
       dropTitle: '把 RAW 檔拖放到這裏，或按此選擇',
@@ -249,7 +248,7 @@ export const zhHK: Messages = {
       title: '圖片及影片轉換器',
       summary: '拖放圖片或影片即可轉換：JPG、PNG、WebP、MP4、WebM、GIF 等。',
       description:
-        '用編譯成 WebAssembly 的 ffmpeg 在 JPG、PNG、WebP、GIF、TIFF、ICO 等格式之間轉換圖片；影片則用瀏覽器內建的影片編碼器轉成 MP4、WebM、MOV、MKV、動態 GIF 或 MP3。一次放多少個都可以。',
+        '把相片轉成 JPG、PNG、WebP、GIF、TIFF、ICO 等格式（iPhone 的 HEIC 相片也可以），影片則可轉成 MP4、WebM、MOV、MKV、動態 GIF 或 MP3 音訊。可調整大小和畫質、把影片剪到想要的片段，一次轉換多少個檔案都可以。',
       dropLabel: '加入要轉換的圖片或影片',
       dropTitle: '把圖片或影片拖放到這裏，或按此選擇',
       dropHint: '也可以直接貼上圖片。圖片：JPG、PNG、WebP、GIF、TIFF、HEIC（iPhone 相片）等；影片：MP4、MOV、WebM、MKV、AVI 等。',
@@ -324,7 +323,8 @@ export const zhHK: Messages = {
     pdf: {
       title: 'PDF 合併與排序',
       summary: '合併 PDF，拖曳頁面排序，旋轉或刪除頁面。',
-      description: '把多個 PDF 合併成一個，拖曳頁面即可重新排序、旋轉或刪除。全部以純 JavaScript（pdf-lib 和 pdf.js）完成。',
+      description:
+        '把多個 PDF 合併成一個，並按你想要的次序排列頁面：拖曳即可重新排序，也可旋轉或刪除不需要的頁面，然後下載合併後的檔案。頁面會保持原有質素。',
       dropLabel: '加入 PDF 檔案',
       dropTitle: '把 PDF 拖放到這裏，或按此選擇',
       dropMore: '拖放更多 PDF 到這裏以加入其頁面',
@@ -375,7 +375,7 @@ export const zhHK: Messages = {
       title: '倒數計時器',
       summary: '倒數計時，時間到時響鬧並發出通知。',
       description:
-        '設定一個或多個倒數計時器，時間到時會響鬧、震動並發出通知，即使你在其他分頁也一樣。重新載入頁面後計時器會繼續。',
+        '設定一個或多個倒數計時器，或一按即可開始 1 分鐘至 1 小時的計時。時間到時會響鬧、震動並發出通知，即使你在其他分頁也一樣；重新載入頁面後計時器會繼續。',
       newTimer: '新計時器',
       hours: '小時',
       minutes: '分鐘',
@@ -416,9 +416,9 @@ export const zhHK: Messages = {
     },
     speedometer: {
       title: 'GPS 速度計',
-      summary: '用 GPS 即時顯示速度與路線地圖，可匯出為 GPX、KML、GeoJSON 或 CSV。',
+      summary: '即時顯示速度與路線地圖，可匯出為 GPX、KML、GeoJSON 或 CSV。',
       description:
-        '用裝置的 GPS 顯示你的速度，以及最高與平均速度、距離和時間，並在地圖上按速度以不同顏色畫出路線。路線可匯出為 GPX、KML、GeoJSON 或 CSV。',
+        '以儀表顯示你現在的速度（km/h、mph、節或 m/s），以及最高與平均速度、距離和時間。路線會按速度以不同顏色畫在地圖上，並可匯出為 GPX、KML、GeoJSON 或 CSV，在 Strava、Google Earth 等應用程式中使用。',
       speed: '速度',
       max: '最高速度',
       average: '平均速度',
@@ -466,7 +466,7 @@ export const zhHK: Messages = {
       title: 'QR Code 產生器',
       summary: '為連結、文字、Wi-Fi、聯絡人、活動等製作 QR Code，可自訂樣式，儲存為 PNG 或 SVG。',
       description:
-        '為連結或文字、Wi-Fi 網絡、聯絡人卡片、電郵、短訊、電話號碼、地點或活動製作 QR Code。可選擇顏色和點與角的形狀、加入標誌，然後儲存為 PNG 或 SVG。',
+        '為連結或文字、Wi-Fi 網絡、聯絡人卡片、電郵、短訊、電話號碼、地點或活動製作 QR Code。可選擇顏色和點與角的形狀、加入你的標誌，然後儲存為 PNG 或 SVG，或直接複製、分享。',
       content: '內容',
       type: 'QR Code 的內容',
       types: {

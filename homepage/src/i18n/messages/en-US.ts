@@ -63,18 +63,17 @@ export const enUS = {
   },
   tools: {
     sectionTitle: 'Small tools',
-    sectionSubtitle: 'Little utilities that run entirely in your browser. Nothing is uploaded.',
+    sectionSubtitle: 'Handy little tools for everyday jobs: record your screen, edit photos, convert files, merge PDFs and more.',
     back: 'Projects',
-    private: 'Runs in your browser · files never leave your device',
     settings: 'Settings',
     download: 'Download',
     delete: 'Delete',
     dismiss: 'Dismiss',
     recorder: {
       title: 'Screen Recorder',
-      summary: 'Record a screen, window or tab, with system audio and microphone.',
+      summary: 'Record your screen, a window or a tab, with system sound and your microphone.',
       description:
-        'Record your screen, a window or a browser tab with the Screen Capture and MediaRecorder APIs, then download the video as MP4 or WebM.',
+        'Record your whole screen, a single window or a browser tab, with system sound and your microphone if you like. Pick the quality, resolution and frame rate, pause and resume as you go, then download the video as MP4 or WebM.',
       start: 'Start recording',
       waiting: 'Choose what to share…',
       pause: 'Pause',
@@ -114,9 +113,9 @@ export const enUS = {
     },
     raw: {
       title: 'RAW Editor',
-      summary: 'View and develop camera RAW files, import XMP presets and export.',
+      summary: 'Open and edit camera RAW photos, apply your Lightroom presets and export.',
       description:
-        'Open camera RAW files (decoded by LibRaw in WebAssembly), develop them with Camera Raw style controls, apply your own XMP presets and export a JPEG, PNG or WebP plus an XMP sidecar.',
+        'Open RAW photos straight from your camera and edit them: white balance, exposure, contrast, tone curve, colour mixer, crop and more, with a histogram and a before view. Apply your own Lightroom presets and profiles, then save a JPEG, PNG or WebP, plus an XMP file with your edits that Lightroom can read.',
       open: 'Open',
       dropLabel: 'Open a RAW file',
       dropTitle: 'Drop a RAW file here, or click to choose one',
@@ -251,9 +250,9 @@ export const enUS = {
     },
     converter: {
       title: 'Image & Video Converter',
-      summary: 'Drag and drop images or videos to convert them: JPG, PNG, WebP, MP4, WebM, GIF and more.',
+      summary: 'Drop in images or videos to convert them: JPG, PNG, WebP, MP4, WebM, GIF and more.',
       description:
-        'Convert images between JPG, PNG, WebP, GIF, TIFF, ICO and more with ffmpeg compiled to WebAssembly, and videos to MP4, WebM, MOV, MKV, animated GIF or MP3 with the browser\'s own video encoders. Drop in as many as you like.',
+        'Turn photos into JPG, PNG, WebP, GIF, TIFF, ICO and more (iPhone HEIC photos included), and videos into MP4, WebM, MOV, MKV, an animated GIF or MP3 audio. Resize, set the quality, trim videos down to the part you want, and convert as many files as you like at once.',
       dropLabel: 'Add images or videos to convert',
       dropTitle: 'Drop images or videos here, or click to choose',
       dropHint: 'You can also paste an image. Images: JPG, PNG, WebP, GIF, TIFF, HEIC (iPhone photos) and more. Videos: MP4, MOV, WebM, MKV, AVI and more.',
@@ -329,7 +328,7 @@ export const enUS = {
       title: 'PDF Merge & Reorder',
       summary: 'Merge PDFs and drag pages into order, rotate or remove them.',
       description:
-        'Combine PDFs into one, and reorder, rotate or remove pages by dragging them around. Done in plain JavaScript with pdf-lib and pdf.js.',
+        'Combine several PDFs into one and put the pages in the order you want: drag them around, rotate them or remove the ones you don\'t need, then download the result. Pages keep their original quality.',
       dropLabel: 'Add PDF files',
       dropTitle: 'Drop PDFs here, or click to choose',
       dropMore: 'Drop more PDFs here to add their pages',
@@ -378,9 +377,9 @@ export const enUS = {
     },
     timer: {
       title: 'Countdown Timer',
-      summary: 'Countdown timers that ring and send a notification when they finish.',
+      summary: 'Countdown timers that ring and notify you when time is up.',
       description:
-        'Set one or more countdown timers; each rings, vibrates and sends a notification when it finishes, even while you\'re in another tab. Timers keep running across reloads.',
+        'Set one or more countdown timers, or start one in a tap from 1 minute to 1 hour. Each rings, vibrates and sends a notification when it finishes, even while you\'re in another tab, and timers keep going if you reload the page.',
       newTimer: 'New timer',
       hours: 'Hours',
       minutes: 'Minutes',
@@ -421,9 +420,9 @@ export const enUS = {
     },
     speedometer: {
       title: 'GPS Speedometer',
-      summary: 'Your speed and route from GPS, live on a map, exportable as GPX, KML, GeoJSON or CSV.',
+      summary: 'Your speed and route live on a map, saved as GPX, KML, GeoJSON or CSV.',
       description:
-        'Shows how fast you\'re going from your device\'s GPS, with top and average speed, distance and time, and draws the route on a map coloured by speed. Export the track as GPX, KML, GeoJSON or CSV.',
+        'Shows how fast you\'re going on a dial in km/h, mph, knots or m/s, with your top and average speed, distance and time. Your route is drawn on a map coloured by speed, and you can save the track as GPX, KML, GeoJSON or CSV for Strava, Google Earth and other apps.',
       speed: 'Speed',
       max: 'Top speed',
       average: 'Average',
@@ -471,7 +470,7 @@ export const enUS = {
       title: 'QR Code Generator',
       summary: 'QR codes for links, text, Wi-Fi, contacts, events and more, styled and saved as PNG or SVG.',
       description:
-        'Make a QR code for a link or text, a Wi-Fi network, a contact card, an email, a text message, a phone number, a place or an event. Choose the colours and the shape of the dots and corners, add a logo, then save it as PNG or SVG.',
+        'Make a QR code for a link or text, a Wi-Fi network, a contact card, an email, a text message, a phone number, a place or an event. Pick the colours and the shape of the dots and corners, add your logo, then save it as PNG or SVG, copy it or share it.',
       content: 'Content',
       type: 'What the code holds',
       types: {

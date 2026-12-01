@@ -1,6 +1,6 @@
 'use client'
 
-import { Icon } from '@iconify/react'
+import { Icon } from '@/components/tools/Icon'
 import type { Metadata as RawMetadata } from 'libraw-wasm'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useCrossOriginIsolation } from '@/hooks/use-cross-origin-isolation'

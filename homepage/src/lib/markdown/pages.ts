@@ -107,8 +107,8 @@ export const projectsMarkdown = (): MarkdownPage => ({
 // Small tools (/projects/tools/:slug)
 
 /**
- * What each tool page offers. The pages are interactive and run in the
- * browser, so this describes them rather than rendering their controls.
+ * What each tool page offers. The pages are interactive, so this describes
+ * them rather than rendering their controls.
  */
 const TOOL_DETAILS: Record<string, string[]> = {
   'screen-recorder': [
@@ -184,7 +184,6 @@ export const toolMarkdown = (slug: string): MarkdownPage | null => {
     body: [
       `# ${title}`,
       t(`tools.${tool.key}.description`),
-      sentence(t('tools.private')),
       '## What it does',
       bulletList(TOOL_DETAILS[tool.slug] ?? []),
       `Open ${link(toolHref(tool), toolHref(tool))} in a browser to use it. ${link(t('tools.back'), '/projects')}`,

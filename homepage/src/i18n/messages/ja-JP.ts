@@ -59,9 +59,8 @@ export const jaJP: Messages = {
   },
   tools: {
     sectionTitle: '小さなツール',
-    sectionSubtitle: 'すべてブラウザ内で動く小さなツールです。ファイルはアップロードされません。',
+    sectionSubtitle: '画面録画、写真の現像、ファイル変換、PDF の結合など、日常で役立つ小さなツールです。',
     back: 'プロジェクト',
-    private: 'ブラウザ内で動作 · ファイルは端末から出ません',
     settings: '設定',
     download: 'ダウンロード',
     delete: '削除',
@@ -70,7 +69,7 @@ export const jaJP: Messages = {
       title: '画面録画',
       summary: '画面・ウィンドウ・タブを、システム音声やマイクと一緒に録画します。',
       description:
-        'Screen Capture API と MediaRecorder API で画面全体・ウィンドウ・ブラウザのタブを録画し、MP4 または WebM でダウンロードできます。',
+        '画面全体・ウィンドウ・ブラウザのタブを、必要ならシステム音声やマイクと一緒に録画できます。画質・解像度・フレームレートを選び、途中で一時停止・再開して、MP4 または WebM でダウンロードできます。',
       start: '録画を開始',
       waiting: '共有する画面を選んでください…',
       pause: '一時停止',
@@ -110,9 +109,9 @@ export const jaJP: Messages = {
     },
     raw: {
       title: 'RAW エディター',
-      summary: 'カメラの RAW ファイルを表示・現像し、XMP プリセットを読み込んで書き出します。',
+      summary: 'カメラの RAW 写真を開いて現像し、Lightroom のプリセットを適用して書き出します。',
       description:
-        'カメラの RAW ファイルを開き（WebAssembly 版 LibRaw でデコード）、Camera Raw 風の操作で現像し、手持ちの XMP プリセットを適用して JPEG・PNG・WebP と XMP サイドカーを書き出せます。',
+        'カメラで撮った RAW 写真をそのまま開いて現像できます。ホワイトバランス、露光量、コントラスト、トーンカーブ、カラーミキサー、切り抜きなどを調整し、ヒストグラムや補正前の表示で確認できます。手持ちの Lightroom プリセットやプロファイルを適用し、JPEG・PNG・WebP と、補正内容を Lightroom で読み込める XMP ファイルを書き出せます。',
       open: '開く',
       dropLabel: 'RAW ファイルを開く',
       dropTitle: 'RAW ファイルをここにドロップ、またはクリックして選択',
@@ -249,7 +248,7 @@ export const jaJP: Messages = {
       title: '画像・動画変換',
       summary: '画像や動画をドラッグ＆ドロップして、JPG・PNG・WebP・MP4・WebM・GIF などに変換します。',
       description:
-        'WebAssembly にコンパイルした ffmpeg で画像を JPG・PNG・WebP・GIF・TIFF・ICO などに、ブラウザ内蔵の動画エンコーダーで動画を MP4・WebM・MOV・MKV・アニメーション GIF・MP3 に変換します。何件でもまとめてドロップできます。',
+        '写真を JPG・PNG・WebP・GIF・TIFF・ICO など（iPhone の HEIC 写真にも対応）に、動画を MP4・WebM・MOV・MKV・アニメーション GIF・MP3 音声に変換します。サイズや画質の変更、動画の必要な部分だけの切り出しもでき、何件でもまとめて変換できます。',
       dropLabel: '変換する画像や動画を追加',
       dropTitle: '画像や動画をここにドロップ、またはクリックして選択',
       dropHint: '画像の貼り付けもできます。画像：JPG・PNG・WebP・GIF・TIFF・HEIC（iPhone の写真）など。動画：MP4・MOV・WebM・MKV・AVI など。',
@@ -324,7 +323,8 @@ export const jaJP: Messages = {
     pdf: {
       title: 'PDF 結合・並べ替え',
       summary: 'PDF を結合し、ページをドラッグで並べ替え・回転・削除します。',
-      description: '複数の PDF を 1 つにまとめ、ページをドラッグして並べ替え・回転・削除できます。pdf-lib と pdf.js による純粋な JavaScript で動作します。',
+      description:
+        '複数の PDF を 1 つにまとめ、ページを好きな順に並べられます。ドラッグで並べ替え、回転、不要なページの削除をして、結合したファイルをダウンロードできます。ページは元の画質のままです。',
       dropLabel: 'PDF ファイルを追加',
       dropTitle: 'PDF をここにドロップ、またはクリックして選択',
       dropMore: 'さらに PDF をドロップしてページを追加',
@@ -375,7 +375,7 @@ export const jaJP: Messages = {
       title: 'カウントダウンタイマー',
       summary: '終わるとアラームと通知で知らせるカウントダウンタイマー。',
       description:
-        'カウントダウンタイマーをいくつでも設定できます。時間になるとアラームが鳴り、振動し、通知が届きます。別のタブを見ていても大丈夫です。ページを再読み込みしてもタイマーは続きます。',
+        'カウントダウンタイマーをいくつでも設定でき、1 分から 1 時間まではワンタップで開始できます。時間になるとアラームが鳴り、振動し、通知が届きます。別のタブを見ていても大丈夫で、ページを再読み込みしてもタイマーは続きます。',
       newTimer: '新しいタイマー',
       hours: '時間',
       minutes: '分',
@@ -416,9 +416,9 @@ export const jaJP: Messages = {
     },
     speedometer: {
       title: 'GPS スピードメーター',
-      summary: 'GPS で速度とルートをリアルタイムに地図表示。GPX・KML・GeoJSON・CSV で書き出せます。',
+      summary: '速度とルートをリアルタイムに地図表示。GPX・KML・GeoJSON・CSV で書き出せます。',
       description:
-        '端末の GPS で今の速度を表示し、最高・平均速度、距離、時間も記録します。ルートは速度ごとに色分けして地図に描きます。トラックは GPX・KML・GeoJSON・CSV で書き出せます。',
+        '今の速度をメーターで表示し（km/h・mph・ノット・m/s）、最高・平均速度、距離、時間も記録します。ルートは速度ごとに色分けして地図に描かれ、GPX・KML・GeoJSON・CSV で書き出して Strava や Google Earth などのアプリで使えます。',
       speed: '速度',
       max: '最高速度',
       average: '平均速度',
@@ -466,7 +466,7 @@ export const jaJP: Messages = {
       title: 'QR コードジェネレーター',
       summary: 'リンク・テキスト・Wi-Fi・連絡先・予定などの QR コードを作成。デザインを変えて PNG や SVG で保存できます。',
       description:
-        'リンクやテキスト、Wi-Fi ネットワーク、連絡先、メール、SMS、電話番号、場所、予定の QR コードを作成します。色やドットと角の形を選び、ロゴを入れて、PNG または SVG で保存できます。',
+        'リンクやテキスト、Wi-Fi ネットワーク、連絡先、メール、SMS、電話番号、場所、予定の QR コードを作成します。色やドットと角の形を選び、ロゴを入れて、PNG または SVG で保存したり、コピー・共有したりできます。',
       content: '内容',
       type: 'QR コードの内容',
       types: {

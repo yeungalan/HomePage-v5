@@ -210,6 +210,8 @@ The pages under `/projects/tools` run entirely in the browser; nothing is upload
 
 These libraries start Web Workers that load their other files from next to their own URL (or, for pdf.js, from URLs it is given), so those files are served as they are from `public/vendor/` rather than bundled. `scripts/copy-vendor.mjs` copies them from `node_modules` before `dev` and `build`; on Vercel this relies on the build running `npm run build` (the default), which runs the `prebuild` script.
 
+The tool pages are pre-rendered with as much as possible in the HTML. `ToolPage` (each page's header) and the cards on `/projects` are Server Components; their text comes from `T` (`src/i18n/T.tsx`), a one-line client component, because the language is picked in the browser. The tools import `Icon` from `src/components/tools/Icon.tsx` instead of `@iconify/react`: it registers `src/components/tools/icons.json`, just the MingCute icons the tools use, before the first render, so the icons are drawn on the server too rather than appearing once the full icon set has loaded. `scripts/tool-icons.mjs` rebuilds that file before `dev` and `build` from the `mingcute:` names in the tools' source, so write icon names out in full.
+
 LibRaw-Wasm is a threaded WebAssembly build, which needs `SharedArrayBuffer` and so a cross-origin isolated page. `next.config.ts` sends `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp` for the RAW editor and its worker files only. Headers only apply to a page load, so links to the editor are plain `<a>` tags, and `src/hooks/use-cross-origin-isolation.ts` reloads the page once if it was reached client-side and turns in-site links on it into full page loads.
 
 ## Tests

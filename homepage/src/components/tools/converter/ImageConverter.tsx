@@ -1,6 +1,6 @@
 'use client'
 
-import { Icon } from '@iconify/react'
+import { Icon } from '@/components/tools/Icon'
 import type { FFmpeg, FFFSType } from '@ffmpeg/ffmpeg'
 import type { VideoCodec } from 'mediabunny'
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -530,7 +530,8 @@ export const ImageConverter = () => {
       .filter(Boolean)
       .join(' · ')
 
-  const codecOptions = videoSpec.codecs.filter((codec) => canFFmpegEncode(codec) || encodable?.has(codec))
+  // Every codec until the check has run (and in the pre-rendered HTML); then only those that can be encoded here.
+  const codecOptions = videoSpec.codecs.filter((codec) => !encodable || canFFmpegEncode(codec) || encodable.has(codec))
   const qualityOptions: VideoQuality[] =
     videoSpec.kind === 'video' || video.format === 'm4a' ? ['original', 'high', 'medium', 'low'] : ['high', 'medium', 'low']
   const qualityValue = qualityOptions.includes(video.quality) ? video.quality : 'high'

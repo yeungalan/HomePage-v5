@@ -1,6 +1,6 @@
 'use client'
 
-import { Icon } from '@iconify/react'
+import { Icon } from '@/components/tools/Icon'
 import type { ReactNode } from 'react'
 import { useId, useState } from 'react'
 import { clsxm } from '@/lib/helper'

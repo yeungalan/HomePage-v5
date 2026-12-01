@@ -1,6 +1,6 @@
 'use client'
 
-import { Icon } from '@iconify/react'
+import { Icon } from '@/components/tools/Icon'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from '@/i18n'
 import { clsxm } from '@/lib/helper'
@@ -114,7 +114,8 @@ const supportedMime = (format: FormatOption) =>
 export const ScreenRecorder = () => {
   const t = useTranslation()
   const [supported, setSupported] = useState<boolean | null>(null)
-  const [formats, setFormats] = useState<FormatOption[]>([])
+  // Every format until feature detection has run (and in the pre-rendered HTML); then the ones this browser can record.
+  const [formats, setFormats] = useState<FormatOption[]>(FORMATS)
   const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS)
   const [phase, setPhase] = useState<Phase>('idle')
   const [countdown, setCountdown] = useState(0)

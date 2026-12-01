@@ -70,3 +70,8 @@ export const loadFFmpeg = (onProgress?: (progress: LoadProgress) => void): Promi
   })
   return instance
 }
+
+/** Forget the instance after `terminate()` (a stopped job), so the next call loads a fresh one. */
+export const resetFFmpeg = () => {
+  instance = null
+}

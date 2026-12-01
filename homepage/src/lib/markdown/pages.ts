@@ -131,11 +131,14 @@ const TOOL_DETAILS: Record<string, string[]> = {
     'The page is served cross-origin isolated (COOP/COEP headers) because the WebAssembly build uses threads.',
   ],
   'image-converter': [
-    'Converts images with ffmpeg compiled to WebAssembly (ffmpeg.wasm), loaded on first use from jsDelivr.',
-    'Add images by drag and drop, the file picker, or pasting from the clipboard; any number at once.',
-    'Outputs: PNG, JPEG, WebP, GIF, BMP, TIFF, ICO, TGA, QOI and JPEG 2000.',
-    'Options: quality for JPEG and WebP, lossless WebP, a background colour for JPEG (which has no transparency), fit within a maximum width and height (never upscaling), and keeping the frames of animated GIFs as animated GIF or WebP.',
+    'Converts images with ffmpeg compiled to WebAssembly (ffmpeg.wasm), loaded on first use from jsDelivr, and videos with the browser\'s own video decoders and encoders (WebCodecs, through Mediabunny).',
+    'Add images or videos by drag and drop or the file picker (images also by pasting); any number at once, converted one at a time.',
+    'Image outputs: PNG, JPEG, WebP, GIF, BMP, TIFF, ICO, TGA, QOI and JPEG 2000. Options: quality for JPEG and WebP, lossless WebP, a background colour for JPEG (which has no transparency), fit within a maximum width and height (never upscaling), and keeping the frames of animated GIFs as animated GIF or WebP.',
     'Inputs ffmpeg cannot decode (HEIC, AVIF, SVG) are decoded by the browser first, where it can.',
+    'Video outputs: MP4, WebM, MOV and MKV (H.264, HEVC, VP9, AV1 or VP8, as the browser can encode them), animated GIF or WebP, and audio only as MP3 or M4A (AAC).',
+    'Video options: codec, quality (original copies the streams when nothing about them changes, for example a MOV to MP4 remux), resolution by the shorter side (never upscaling), maximum frame rate, keep or drop the audio, and a per-file trim with a preview player.',
+    'Videos the browser cannot decode (AVI, WMV, FLV, ProRes in most browsers), and GIF, WebP and MP3 output, go through ffmpeg.wasm instead; it is slower, and the file is mounted rather than copied into its memory.',
+    'Shows each video\'s size, length, codec and frame rate, a progress bar while converting, and a Stop button.',
     'Each converted file downloads on its own, or all of them as one ZIP.',
   ],
   'pdf-merge': [

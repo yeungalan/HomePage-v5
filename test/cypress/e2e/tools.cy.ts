@@ -20,7 +20,7 @@
 const TOOLS = [
   { path: '/projects/tools/screen-recorder', title: 'Screen Recorder', control: 'Start recording' },
   { path: '/projects/tools/raw-editor', title: 'RAW Editor', control: 'Import XMP' },
-  { path: '/projects/tools/image-converter', title: 'Image Converter', control: 'Convert 0' },
+  { path: '/projects/tools/image-converter', title: 'Image & Video Converter', control: 'Convert 0' },
   { path: '/projects/tools/pdf-merge', title: 'PDF Merge & Reorder', control: 'Download PDF' },
 ]
 
@@ -50,9 +50,9 @@ describe('Small tools', () => {
         cy.contains('a', title).should('have.attr', 'href', path)
       })
     })
-    cy.get('#small-tools').contains('a', 'Image Converter').click()
+    cy.get('#small-tools').contains('a', 'Image & Video Converter').click()
     cy.location('pathname').should('eq', '/projects/tools/image-converter')
-    cy.contains('h1', 'Image Converter').should('be.visible')
+    cy.contains('h1', 'Image & Video Converter').should('be.visible')
   })
 
   TOOLS.forEach(({ path, title, control }) => {
@@ -128,9 +128,28 @@ describe('Small tools', () => {
       },
       { force: true },
     )
-    cy.contains('Images (1)').should('be.visible')
+    cy.contains('Files (1)').should('be.visible')
     cy.contains('pixel.png').should('be.visible')
     cy.contains('button', 'Convert 1').should('be.enabled')
+  })
+
+  it('queues dropped videos with their details and a trim editor', () => {
+    visitHydrated('/projects/tools/image-converter')
+    cy.get('input[type=file]').selectFile('cypress/fixtures/clip.webm', { force: true })
+    cy.contains('Files (1)').should('be.visible')
+    // Read from the container: size, length and codec.
+    cy.contains('li', 'clip.webm').should('contain.text', '160 × 90').and('contain.text', 'VP9')
+    // Only the video settings apply now.
+    cy.contains('h2', 'Videos').should('be.visible')
+    cy.contains('h2', 'Images').should('not.exist')
+    cy.get('#conv-video-format').select('gif')
+    cy.get('#conv-codec').should('not.exist')
+    cy.get('#conv-resolution').should('have.value', '480')
+    cy.contains('button', 'Convert 1').should('be.enabled')
+    cy.contains('li', 'clip.webm').contains('button', 'Trim').click()
+    cy.contains('label', 'Start (seconds)').find('input').clear().type('0.5')
+    cy.contains('Keeping 0:00.5 to').should('be.visible')
+    cy.contains('li', 'clip.webm').should('contain.text', '0:00.5–')
   })
 
   it('merges and reorders PDF pages', () => {

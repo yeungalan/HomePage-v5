@@ -273,18 +273,32 @@ const sample = (lut: Float32Array, x: number) => {
  * The curve texture, RGBA per entry: the red, green and blue point curves and
  * in alpha the master curve (parametric, then point).
  */
-export const buildCurveLut = (settings: Pick<DevelopSettings, 'curve' | 'parametric'>): Float32Array => {
+export const buildCurveLut = (settings: Pick<DevelopSettings, 'curve' | 'parametric' | 'look'>): Float32Array => {
   const master = splineLut(settings.curve.master)
   const parametric = parametricLut(settings.parametric)
   const red = splineLut(settings.curve.red)
   const green = splineLut(settings.curve.green)
   const blue = splineLut(settings.curve.blue)
+  // A look's own curves come first (the profile renders before the sliders),
+  // blended towards straight by its amount.
+  const look = settings.look
+  const k = look ? look.amount / 100 : 0
+  const lookCurve = (points?: CurvePoint[]) => {
+    if (!points || !k) return (x: number) => x
+    const lut = splineLut(points)
+    return (x: number) => x + (sample(lut, x) - x) * k
+  }
+  const lookMaster = lookCurve(look?.params.curve?.master)
+  const lookRed = lookCurve(look?.params.curve?.red)
+  const lookGreen = lookCurve(look?.params.curve?.green)
+  const lookBlue = lookCurve(look?.params.curve?.blue)
   const out = new Float32Array(LUT_SIZE * 4)
   for (let i = 0; i < LUT_SIZE; i++) {
-    out[i * 4] = red[i]
-    out[i * 4 + 1] = green[i]
-    out[i * 4 + 2] = blue[i]
-    out[i * 4 + 3] = sample(master, parametric[i])
+    const x = i / (LUT_SIZE - 1)
+    out[i * 4] = sample(red, lookRed(x))
+    out[i * 4 + 1] = sample(green, lookGreen(x))
+    out[i * 4 + 2] = sample(blue, lookBlue(x))
+    out[i * 4 + 3] = sample(master, sample(parametric, lookMaster(x)))
   }
   return out
 }

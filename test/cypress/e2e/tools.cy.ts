@@ -101,10 +101,18 @@ describe('Small tools', () => {
       expect(presets[0].name).to.eq('Cypress Look')
       expect(presets[0].xmp).to.include('crs:Exposure2012="+0.35"')
     })
+    // A profile XMP (PresetType Look, with its colour table) joins the same library.
+    cy.get('input[type=file][accept*="rdf+xml"]').selectFile('cypress/fixtures/profile.xmp', { force: true })
+    cy.contains('aside li', 'Cypress Profile').should('exist')
+    cy.window().then((win) => {
+      const presets = JSON.parse(win.localStorage.getItem('tools.raw.presets.v1') ?? '[]')
+      expect(presets.map((preset: { name: string }) => preset.name)).to.have.members(['Cypress Look', 'Cypress Profile'])
+    })
     // Still there after a reload.
     cy.reload()
     cy.get('html[data-keyboard-nav="ready"]')
     cy.contains('aside li', 'Cypress Look').should('exist')
+    cy.contains('aside li', 'Cypress Profile').should('exist')
   })
 
   it('queues dropped images in the converter', () => {

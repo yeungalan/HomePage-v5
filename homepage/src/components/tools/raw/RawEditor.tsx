@@ -24,16 +24,18 @@ import {
   isLinearCurve,
   kelvinToSlider,
   sliderToKelvin,
+  withLook,
   type BasicKey,
   type DevelopSettings,
+  type Look,
   type WhiteBalanceMode,
 } from './develop'
 import { Histogram, computeHistogram, type HistogramData } from './Histogram'
 import { LibRawClient, as16Bit } from './libraw'
 import { PresetStorageError, createPreset, loadPresets, savePresets, type StoredPreset } from './presets'
 import { RawRenderer, WebGLUnavailableError, type DevelopUniforms, type ViewMapping } from './renderer'
-import { applyXmp, parseXmp, writeXmp, type ParsedXmp } from './xmp'
-import { cachedAdobeTable, loadAdobeTable } from './adobeTables'
+import { applyXmp, parseXmp, toLook, writeXmp, type ParsedLook, type ParsedXmp } from './xmp'
+import { cachedAdobeTable, encodedAdobeTable, loadAdobeTable } from './adobeTables'
 
 /**
  * RAW viewer and editor: LibRaw (WebAssembly) decodes the file to 16-bit
@@ -130,6 +132,47 @@ const analyze = (data: Uint16Array, width: number, height: number) => {
   return { baseline: clamp(Math.log2(65535 / Math.max(white, 64)), 0, 8), average }
 }
 
+interface LibraryProfile {
+  id: string
+  look: ParsedLook
+}
+
+const sameName = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase()
+
+/** True when a look's colour can't be rendered yet: a table's data is missing. */
+const lookIsMissing = (look: ParsedLook) =>
+  look.tables.some((table) => !table.encoded) || (!look.tables.length && !Object.keys(look.params).length)
+
+/**
+ * Fill in a look's missing tables from the profiles in the library: by table
+ * fingerprint, else the same profile by UUID, else by name. (Camera Raw
+ * sidecars only reference the profile; the tables are in its own XMP.)
+ */
+const resolveLook = (look: ParsedLook, library: LibraryProfile[]): ParsedLook => {
+  if (!lookIsMissing(look)) return look
+  const byHash = new Map<string, string>()
+  for (const profile of library) {
+    for (const table of profile.look.tables) if (table.encoded) byHash.set(table.hash, table.encoded)
+  }
+  const tables = look.tables.map((table) => (table.encoded ? table : { ...table, encoded: byHash.get(table.hash) }))
+  if (tables.length && tables.every((table) => table.encoded)) return { ...look, tables }
+  const match =
+    library.find((profile) => look.uuid && profile.look.uuid === look.uuid) ??
+    library.find((profile) => sameName(profile.look.name, look.name))
+  if (!match) return { ...look, tables }
+  return {
+    ...look,
+    tables: match.look.tables,
+    params: Object.keys(look.params).length ? look.params : match.look.params,
+  }
+}
+
+/** Does this library profile stand for the look? */
+const isSameLook = (profile: ParsedLook, look: Look) =>
+  (!!look.uuid && profile.uuid === look.uuid) ||
+  (!!look.tables[0] && profile.tables[0]?.hash === look.tables[0].hash) ||
+  sameName(profile.name, look.name)
+
 const formatShutter = (seconds: number) =>
   seconds <= 0 ? '' : seconds >= 0.5 ? `${Number(seconds.toFixed(1))}s` : `1/${Math.round(1 / seconds)}s`
 
@@ -179,6 +222,23 @@ export const RawEditor = () => {
 
   useEffect(() => setPresets(loadPresets()), [])
 
+  /** Imported profile/look XMPs (such as Adobe Vivid), usable as the photo's profile. */
+  const libraryProfiles = useMemo<LibraryProfile[]>(
+    () =>
+      presets.flatMap((preset) => {
+        try {
+          const parsed = parseXmp(preset.xmp)
+          return parsed.isProfile && parsed.look ? [{ id: preset.id, look: parsed.look }] : []
+        } catch {
+          return []
+        }
+      }),
+    [presets],
+  )
+  const profileIds = useMemo(() => new Set(libraryProfiles.map((profile) => profile.id)), [libraryProfiles])
+  /** Fingerprints of the tables decoded so far. */
+  const [loadedTables, setLoadedTables] = useState<Set<string>>(() => new Set())
+
   // Free the worker, the GPU and the preview when leaving.
   useEffect(
     () => () => {
@@ -224,7 +284,7 @@ export const RawEditor = () => {
   const uniformsFor = useCallback(
     (s: DevelopSettings, options: { before?: boolean; fullFrame?: boolean; clip?: number } = {}): DevelopUniforms | null => {
       if (!info) return null
-      const d = options.before ? { ...defaults, crop: s.crop } : s
+      const d = options.before ? { ...defaults, crop: s.crop } : withLook(s)
       const crop = options.fullFrame ? FULL_CROP : d.crop
       return {
         wbGain: whiteBalanceGains(info.asShot, { temperature: d.temperature, tint: d.tint }),
@@ -244,7 +304,8 @@ export const RawEditor = () => {
         curveOn:
           !options.before &&
           (Object.values(d.curve).some((points) => !isLinearCurve(points)) ||
-            Object.values(d.parametric).some((v) => v !== 0)),
+            Object.values(d.parametric).some((v) => v !== 0) ||
+            Object.values(d.look?.params.curve ?? {}).some((points) => !isLinearCurve(points))),
         vignette: [d.vignette.amount / 100, d.vignette.midpoint / 100, d.vignette.feather / 100, d.vignette.roundness / 100],
         crop,
         clipWarning: options.clip ?? 0,
@@ -303,13 +364,13 @@ export const RawEditor = () => {
     return () => {
       cancelled = true
     }
-  }, [ready, lookKey])
+  }, [ready, lookKey, loadedTables])
 
   // Curve texture follows the curve settings.
   useEffect(() => {
     if (!ready) return
     rendererRef.current?.setCurve(buildCurveLut(settings))
-  }, [ready, settings.curve, settings.parametric]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [ready, settings.curve, settings.parametric, settings.look]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // Draw on the next frame whenever anything visible changes.
   const frame = useRef(0)
@@ -379,14 +440,27 @@ export const RawEditor = () => {
     return { added, problems, lastParsed: applyToImage && added.length === 1 ? lastParsed : null }
   }
 
+  /** Decode and cache a look's tables (those whose data is known). */
+  const loadLookTables = async (look: ParsedLook) => {
+    const known = look.tables.filter((table) => table.encoded)
+    await Promise.all(known.map((table) => loadAdobeTable(table.hash, table.encoded!)))
+    if (known.length) setLoadedTables((set) => new Set([...set, ...known.map((table) => table.hash)]))
+  }
+
   const applyParsed = async (parsed: ParsedXmp, label: string) => {
     const image = infoRef.current
     if (!image) return
-    // A profile look's tables are decoded (and cached) before the look is applied.
+    // A look's tables come from the file or, for a sidecar that only names its
+    // profile, from that profile's XMP in the library; they are decoded before
+    // the look is applied.
     let tableProblem: string | null = null
+    let missingProfile: string | null = null
     if (parsed.look) {
+      const look = resolveLook(parsed.look, libraryProfiles)
       try {
-        await Promise.all(parsed.look.tables.map((table) => loadAdobeTable(table.hash, table.encoded)))
+        await loadLookTables(look)
+        if (lookIsMissing(look)) missingProfile = look.name
+        parsed = { ...parsed, look }
       } catch (error) {
         tableProblem = error instanceof Error ? error.message : String(error)
         parsed = { ...parsed, look: undefined, applied: parsed.applied - 1 }
@@ -394,14 +468,64 @@ export const RawEditor = () => {
     }
     setSettings((current) => applyXmp(current, parsed, { asShot: image.asShot, auto: image.auto, flip: image.flip }))
     setMessage({
-      tone: parsed.ignored.length || tableProblem ? 'warning' : 'info',
+      tone: parsed.ignored.length || tableProblem || missingProfile ? 'warning' : 'info',
       text:
-        t('tools.raw.applied', { name: label, count: parsed.applied }) +
-        (parsed.look ? ` ${t('tools.raw.lookApplied', { name: parsed.look.name })}` : '') +
+        (parsed.isProfile && parsed.look
+          ? t('tools.raw.profileApplied', { name: parsed.look.name })
+          : t('tools.raw.applied', { name: label, count: parsed.applied }) +
+            (parsed.look && !missingProfile ? ` ${t('tools.raw.lookApplied', { name: parsed.look.name })}` : '')) +
+        (missingProfile ? ` ${t('tools.raw.lookMissing', { name: missingProfile })}` : '') +
         (tableProblem ? ` ${t('tools.raw.lookFailed', { message: tableProblem })}` : '') +
         (parsed.ignored.length ? ` ${t('tools.raw.ignored', { list: parsed.ignored.slice(0, 8).join(', ') })}` : ''),
     })
   }
+
+  /** Use a library profile for the photo, keeping its own settings. */
+  const chooseProfile = async (id: string) => {
+    if (id === 'default') return set('look', null)
+    const profile = libraryProfiles.find((entry) => entry.id === id)
+    if (!profile) return
+    try {
+      await loadLookTables(profile.look)
+      set('look', toLook(profile.look))
+    } catch (error) {
+      setMessage({ tone: 'error', text: t('tools.raw.lookFailed', { message: error instanceof Error ? error.message : String(error) }) })
+    }
+  }
+
+  // A look whose profile wasn't in the library yet picks it up once it is imported.
+  useEffect(() => {
+    const look = settings.look
+    if (!ready || !look) return
+    const parsed: ParsedLook = {
+      ...look,
+      amount: look.amount / 100,
+      tables: look.tables.map((table) => ({ ...table, encoded: encodedAdobeTable(table.hash) })),
+    }
+    if (!lookIsMissing(parsed)) return
+    const resolved = resolveLook(parsed, libraryProfiles)
+    if (lookIsMissing(resolved)) return
+    let cancelled = false
+    loadLookTables(resolved)
+      .then(() => {
+        if (cancelled) return
+        setSettings((current) => (current.look === look ? { ...current, look: { ...toLook(resolved), amount: look.amount } } : current))
+        setMessage({ tone: 'info', text: t('tools.raw.lookResolved', { name: resolved.name }) })
+      })
+      .catch(() => {})
+    return () => {
+      cancelled = true
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready, settings.look, libraryProfiles])
+
+  const lookMissing =
+    !!settings.look &&
+    (settings.look.tables.some((table) => !loadedTables.has(table.hash)) ||
+      (!settings.look.tables.length && !Object.keys(settings.look.params).length))
+  const currentProfileId = settings.look
+    ? (libraryProfiles.find((profile) => isSameLook(profile.look, settings.look!))?.id ?? 'current')
+    : 'default'
 
   const openRaw = async (file: File, sidecar?: File, decodeHalf = halfSize) => {
     const token = ++loadToken.current
@@ -929,24 +1053,33 @@ export const RawEditor = () => {
           <Section title={t('tools.raw.basic')} icon="mingcute:sun-line">
             <div className="flex flex-col gap-2 rounded-xl bg-gray-50 p-2.5 dark:bg-zinc-800/60">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs text-gray-700 dark:text-gray-300">{t('tools.raw.profile')}</span>
-                <span className="flex min-w-0 items-center gap-1">
-                  <span className="truncate text-xs font-medium text-gray-900 dark:text-gray-100" title={settings.look?.name}>
-                    {settings.look ? settings.look.name : t('tools.raw.profileDefault')}
-                  </span>
-                  {settings.look && (
-                    <button
-                      type="button"
-                      aria-label={t('tools.raw.removeProfile')}
-                      title={t('tools.raw.removeProfile')}
-                      onClick={() => set('look', null)}
-                      className="rounded p-0.5 text-gray-400 hover:text-gray-900 dark:hover:text-gray-100"
-                    >
-                      <Icon icon="mingcute:close-line" className="text-sm" aria-hidden />
-                    </button>
+                <span className="shrink-0 text-xs text-gray-700 dark:text-gray-300">{t('tools.raw.profile')}</span>
+                <Select
+                  value={currentProfileId}
+                  onChange={(event) => chooseProfile(event.target.value)}
+                  className="max-w-60 min-w-0 flex-1 py-1 text-xs"
+                  title={settings.look?.name}
+                  aria-label={t('tools.raw.profile')}
+                >
+                  <option value="default">{t('tools.raw.profileDefault')}</option>
+                  {currentProfileId === 'current' && settings.look && (
+                    <option value="current">
+                      {settings.look.name}
+                      {lookMissing ? ` (${t('tools.raw.profileMissingShort')})` : ''}
+                    </option>
                   )}
-                </span>
+                  {libraryProfiles.map((profile) => (
+                    <option key={profile.id} value={profile.id}>
+                      {profile.look.name}
+                    </option>
+                  ))}
+                </Select>
               </div>
+              {settings.look && lookMissing && (
+                <p className="text-[11px] leading-snug text-amber-700 dark:text-amber-300">
+                  {t('tools.raw.profileMissing', { name: settings.look.name })}
+                </p>
+              )}
               {settings.look ? (
                 <DevelopSlider
                   label={t('tools.raw.profileAmount')}
@@ -1162,7 +1295,13 @@ export const RawEditor = () => {
                     title={ready ? t('tools.raw.applyPreset') : t('tools.raw.openFirst')}
                   >
                     <Icon
-                      icon={preset.source === 'import' ? 'mingcute:file-import-line' : 'mingcute:bookmark-line'}
+                      icon={
+                        profileIds.has(preset.id)
+                          ? 'mingcute:palette-line'
+                          : preset.source === 'import'
+                            ? 'mingcute:file-import-line'
+                            : 'mingcute:bookmark-line'
+                      }
                       className="shrink-0 text-gray-400"
                       aria-hidden
                     />

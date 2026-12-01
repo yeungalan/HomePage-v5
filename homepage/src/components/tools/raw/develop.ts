@@ -58,14 +58,19 @@ export const FULL_CROP: Crop = { left: 0, top: 0, right: 1, bottom: 1, angle: 0 
 
 /**
  * A profile look from an Adobe XMP: its colour tables (decoded and cached by
- * fingerprint in adobeTables.ts) and how strongly to apply them.
+ * fingerprint in adobeTables.ts), its own parameters, and how strongly to
+ * apply them.
  */
 export interface Look {
   name: string
+  /** Camera Raw's profile UUID, to find the profile's own XMP in the library. */
+  uuid?: string
   /** Table fingerprints and the crs property that referenced each (LookTable, RGBTable, …). */
   tables: { hash: string; property: string }[]
   /** 0–200 %. */
   amount: number
+  /** Settings built into the look, applied on top of the photo's own (see withLook). */
+  params: LookParams
 }
 
 export interface DevelopSettings {
@@ -95,6 +100,29 @@ export interface DevelopSettings {
   crop: Crop
   look: Look | null
 }
+
+/** What a look can carry as its own parameters. */
+export type LookParams = Partial<
+  Pick<
+    DevelopSettings,
+    | 'exposure'
+    | 'contrast'
+    | 'highlights'
+    | 'shadows'
+    | 'whites'
+    | 'blacks'
+    | 'clarity'
+    | 'dehaze'
+    | 'vibrance'
+    | 'saturation'
+    | 'parametric'
+    | 'curve'
+    | 'hue'
+    | 'sat'
+    | 'lum'
+    | 'vignette'
+  >
+>
 
 export const createDefaultSettings = (asShot = { temperature: 5500, tint: 0 }): DevelopSettings => ({
   whiteBalance: 'asShot',
@@ -189,3 +217,32 @@ export const isEdited = (settings: DevelopSettings, defaults: DevelopSettings): 
   JSON.stringify(settings) !== JSON.stringify(defaults)
 
 export const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value))
+
+const ADDITIVE_KEYS = ['contrast', 'highlights', 'shadows', 'whites', 'blacks', 'clarity', 'dehaze', 'vibrance', 'saturation'] as const
+
+/**
+ * The settings the photo renders with: its own plus the look's parameters,
+ * added and scaled by the look's amount, as Camera Raw stacks a profile's
+ * settings under the sliders. (The look's tone curve is composed in
+ * buildCurveLut.)
+ */
+export const withLook = (s: DevelopSettings): DevelopSettings => {
+  const look = s.look
+  if (!look) return s
+  const k = look.amount / 100
+  const p = look.params
+  const next: DevelopSettings = { ...s, exposure: clamp(s.exposure + (p.exposure ?? 0) * k, -5, 5) }
+  for (const key of ADDITIVE_KEYS) next[key] = clamp(s[key] + (p[key] ?? 0) * k, -100, 100)
+  if (p.parametric) {
+    next.parametric = { ...s.parametric }
+    for (const key of Object.keys(p.parametric) as (keyof DevelopSettings['parametric'])[]) {
+      next.parametric[key] = clamp(s.parametric[key] + p.parametric[key] * k, -100, 100)
+    }
+  }
+  for (const key of ['hue', 'sat', 'lum'] as const) {
+    const extra = p[key]
+    if (extra) next[key] = s[key].map((value, i) => clamp(value + (extra[i] ?? 0) * k, -100, 100))
+  }
+  if (p.vignette) next.vignette = { ...s.vignette, amount: clamp(s.vignette.amount + p.vignette.amount * k, -100, 100) }
+  return next
+}

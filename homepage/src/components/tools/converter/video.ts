@@ -65,6 +65,12 @@ const FFMPEG_ENCODERS: Partial<Record<VideoCodec, string>> = {
 
 export const canFFmpegEncode = (codec: VideoCodec) => codec in FFMPEG_ENCODERS
 
+/**
+ * Formats whose audio is always AAC. MP4 and MOV can hold Opus or PCM too,
+ * but QuickTime, iOS, video editors and many TVs play those silent.
+ */
+const AAC_FORMATS = new Set<VideoFormat>(['mp4', 'mov', 'm4a'])
+
 /** Short-side sizes offered ("1080p"), and frame rates. 0 keeps the original. */
 export const RESOLUTIONS = [0, 2160, 1440, 1080, 720, 480, 360]
 export const ANIMATION_RESOLUTIONS = [0, 720, 480, 360, 240]
@@ -286,12 +292,15 @@ export const convertWithWebCodecs = async (
   }
 
   const keepAudio = spec.kind === 'audio' || settings.keepAudio
+  const aac = AAC_FORMATS.has(settings.format)
   const audioOptions: import('mediabunny').ConversionAudioOptions = keepAudio
-    ? { ...(transcode ? { quality } : {}), ...(settings.format === 'm4a' ? { codec: 'aac' as const } : {}) }
+    ? { ...(transcode ? { quality } : {}), ...(aac ? { codec: 'aac' as const } : {}) }
     : { discard: true }
   if (spec.kind === 'audio' && !probe.hasAudio) return { ok: false, reason: 'no audio' }
-  // M4A needs AAC: copied when it already is, else this browser must encode it.
-  if (settings.format === 'm4a' && (transcode || probe.audioCodec !== 'aac') && !(await mb.canEncodeAudio('aac'))) {
+  // AAC is copied when the audio already is; anything else needs this
+  // browser's AAC encoder (Firefox and Chrome on Linux have none), else
+  // ffmpeg, which has one, does the job.
+  if (aac && keepAudio && probe.hasAudio && (transcode || probe.audioCodec !== 'aac') && !(await mb.canEncodeAudio('aac'))) {
     return { ok: false, reason: 'no aac encoder' }
   }
 

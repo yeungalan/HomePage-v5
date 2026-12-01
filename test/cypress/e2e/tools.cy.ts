@@ -126,19 +126,42 @@ describe('Small tools', () => {
   })
 
   it('merges and reorders PDF pages', () => {
-    const order = () => cy.get('li[role=option]').then(($tiles) => [...$tiles].map((tile) => tile.dataset.page))
+    // Retries until the tiles are in this order (a .then() snapshot would not).
+    const expectOrder = (expected: string[]) =>
+      cy.get('li[role=option]').should(($tiles) => {
+        expect([...$tiles].map((tile) => tile.dataset.page)).to.deep.equal(expected)
+      })
     visitHydrated('/projects/tools/pdf-merge')
     cy.get('input[type=file]').selectFile(['cypress/fixtures/alpha.pdf', 'cypress/fixtures/beta.pdf'], { force: true })
     cy.contains('5 page(s) from 2 file(s)').should('be.visible')
     // pdf.js draws a thumbnail for every page.
     cy.get('li[role=option] img', { timeout: 20000 }).should('have.length', 5)
-    order().should('deep.equal', ['alpha.pdf#1', 'alpha.pdf#2', 'alpha.pdf#3', 'beta.pdf#1', 'beta.pdf#2'])
+    expectOrder(['alpha.pdf#1', 'alpha.pdf#2', 'alpha.pdf#3', 'beta.pdf#1', 'beta.pdf#2'])
 
     cy.contains('button', 'Reverse').click()
-    order().should('deep.equal', ['beta.pdf#2', 'beta.pdf#1', 'alpha.pdf#3', 'alpha.pdf#2', 'alpha.pdf#1'])
+    expectOrder(['beta.pdf#2', 'beta.pdf#1', 'alpha.pdf#3', 'alpha.pdf#2', 'alpha.pdf#1'])
     cy.get('li[role=option]').first().find('button[aria-label="Delete"]').click({ force: true })
     cy.get('li[role=option]').first().find('button[aria-label="Move later"]').click({ force: true })
-    order().should('deep.equal', ['alpha.pdf#3', 'beta.pdf#1', 'alpha.pdf#2', 'alpha.pdf#1'])
+    expectOrder(['alpha.pdf#3', 'beta.pdf#1', 'alpha.pdf#2', 'alpha.pdf#1'])
+
+    // Drag (pointer events, as a mouse sends them) the first page to the end.
+    cy.get('li[role=option]').then(($tiles) => {
+      const from = $tiles[0].getBoundingClientRect()
+      const to = $tiles[$tiles.length - 1].getBoundingClientRect()
+      cy.window().then((win) => {
+        const fire = (target: EventTarget, type: string, x: number, y: number) =>
+          target.dispatchEvent(
+            new win.PointerEvent(type, { bubbles: true, pointerId: 7, pointerType: 'mouse', button: 0, isPrimary: true, clientX: x, clientY: y }),
+          )
+        const startX = from.left + from.width / 2
+        const startY = from.top + from.height / 3
+        fire($tiles[0], 'pointerdown', startX, startY)
+        fire(win, 'pointermove', startX + 20, startY)
+        fire(win, 'pointermove', to.right - 5, to.top + to.height / 3)
+        fire(win, 'pointerup', to.right - 5, to.top + to.height / 3)
+      })
+    })
+    expectOrder(['beta.pdf#1', 'alpha.pdf#2', 'alpha.pdf#1', 'alpha.pdf#3'])
 
     cy.contains('button', 'Merge and download (4 pages)').click()
     cy.contains('Saved merged.pdf: 4 page(s)').should('be.visible')

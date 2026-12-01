@@ -53,7 +53,8 @@ export const renderThumbnail = async (doc: PDFDocumentProxy, pageNumber: number,
     canvas.width = Math.max(1, Math.round(viewport.width))
     canvas.height = Math.max(1, Math.round(viewport.height))
     await page.render({ canvas, viewport, background: '#ffffff' }).promise
-    const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'))
+    // JPEG keeps hundreds of page previews light on memory.
+    const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.85))
     if (!blob) throw new Error('Could not draw the page')
     return blob
   } finally {

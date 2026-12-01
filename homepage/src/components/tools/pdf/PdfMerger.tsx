@@ -7,9 +7,10 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from '@/i18n'
 import { clsxm } from '@/lib/helper'
 import { baseName, downloadBlob, formatBytes, randomId } from '@/lib/tools/files'
-import { DropZone, Field, Notice, ToolButton, ToolPanel } from '../ui'
+import { DropZone, Field, Notice, Segmented, ToolButton, ToolPanel } from '../ui'
 import { EncryptedPdfError, buildPdf, inspectPdf, type OutputPage } from './merge'
 import { openPreview, renderThumbnail } from './pdfjs'
+import { useDragSort } from './useDragSort'
 
 /**
  * PDF merge and reorder: drop PDFs in, arrange their pages (drag, move,
@@ -18,7 +19,16 @@ import { openPreview, renderThumbnail } from './pdfjs'
  */
 
 const FILE_COLORS = ['#3b82f6', '#f59e0b', '#10b981', '#ef4444', '#8b5cf6', '#ec4899', '#14b8a6', '#f97316']
-const THUMB_SIZE = 180
+/** Longer side of a rendered thumbnail, in CSS pixels (sharp at the largest tile size). */
+const THUMB_SIZE = 360
+
+type TileSize = 's' | 'm' | 'l'
+const GRID_COLUMNS: Record<TileSize, string> = {
+  s: 'grid-cols-3 sm:grid-cols-4 xl:grid-cols-6',
+  m: 'grid-cols-2 sm:grid-cols-3 xl:grid-cols-4',
+  l: 'grid-cols-1 sm:grid-cols-2 xl:grid-cols-3',
+}
+const SIZE_KEY = 'tools.pdf.tileSize'
 
 interface PdfFile {
   id: string
@@ -49,8 +59,8 @@ export const PdfMerger = () => {
   const [thumbs, setThumbs] = useState<Record<string, string>>({})
   const [selected, setSelected] = useState<Set<string>>(new Set())
   const [anchor, setAnchor] = useState<string | null>(null)
-  const [dropIndex, setDropIndex] = useState<number | null>(null)
-  const [dragKeys, setDragKeys] = useState<string[] | null>(null)
+  const [previewFailed, setPreviewFailed] = useState<Record<string, string>>({})
+  const [tileSize, setTileSize] = useState<TileSize>('m')
   const [outputName, setOutputName] = useState('')
   const [nameTouched, setNameTouched] = useState(false)
   const [building, setBuilding] = useState(false)
@@ -58,6 +68,20 @@ export const PdfMerger = () => {
 
   /** pdf.js documents for thumbnails, by file id. */
   const previews = useRef(new Map<string, PDFDocumentProxy>())
+  const grid = useRef<HTMLOListElement>(null)
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(SIZE_KEY)
+      if (saved === 's' || saved === 'm' || saved === 'l') setTileSize(saved)
+    } catch {}
+  }, [])
+  const changeTileSize = (size: TileSize) => {
+    setTileSize(size)
+    try {
+      localStorage.setItem(SIZE_KEY, size)
+    } catch {}
+  }
   const thumbsRef = useRef(thumbs)
   useEffect(() => {
     thumbsRef.current = thumbs
@@ -116,8 +140,10 @@ export const PdfMerger = () => {
     let doc: PDFDocumentProxy
     try {
       doc = await openPreview(bytes)
-    } catch {
-      return // No thumbnails; the pages still merge fine.
+    } catch (error) {
+      // No thumbnails; the pages still merge fine. Say why instead of spinning.
+      setPreviewFailed((map) => ({ ...map, [fileId]: error instanceof Error ? error.message : String(error) }))
+      return
     }
     previews.current.set(fileId, doc)
     for (let index = 0; index < pageCount; index++) {
@@ -128,7 +154,8 @@ export const PdfMerger = () => {
         const url = URL.createObjectURL(blob)
         setThumbs((map) => ({ ...map, [thumbKey(fileId, index)]: url }))
       } catch {
-        // Leave this page without a preview.
+        // Leave this page without a preview (it shows its number instead).
+        setThumbs((map) => ({ ...map, [thumbKey(fileId, index)]: '' }))
       }
     }
   }
@@ -142,10 +169,15 @@ export const PdfMerger = () => {
       const next = { ...map }
       for (const key of Object.keys(next)) {
         if (key.startsWith(`${fileId}:`)) {
-          URL.revokeObjectURL(next[key])
+          if (next[key]) URL.revokeObjectURL(next[key])
           delete next[key]
         }
       }
+      return next
+    })
+    setPreviewFailed((map) => {
+      const next = { ...map }
+      delete next[fileId]
       return next
     })
   }
@@ -227,34 +259,25 @@ export const PdfMerger = () => {
   }
 
   // ---------------------------------------------------------------------------
-  // Drag and drop (pages within the grid, or new files from outside)
+  // Dragging pages (pointer events: mouse, touch and pen alike)
 
-  const onTileDragStart = (event: DragEvent, key: string) => {
-    const keys = selected.has(key) ? pages.filter((page) => selected.has(page.key)).map((page) => page.key) : [key]
-    setDragKeys(keys)
-    event.dataTransfer.effectAllowed = 'move'
-    // Firefox only starts a drag that carries data.
-    event.dataTransfer.setData('text/plain', keys.join(','))
+  const { drag, onPointerDown, consumeClick } = useDragSort({
+    grid,
+    // Dragging a selected page moves the whole selection, in page order.
+    keysFor: (key) =>
+      selected.has(key) ? pages.filter((page) => selected.has(page.key)).map((page) => page.key) : [key],
+    onDrop: (keys, index) => moveTo(keys, index),
+  })
+  const dropIndex = drag?.dropIndex ?? null
+
+  // Files dragged in from the desktop can be dropped anywhere on the grid.
+  const onGridDragOver = (event: DragEvent) => {
+    if (Array.from(event.dataTransfer.types).includes('Files')) event.preventDefault()
   }
-
-  const onTileDragOver = (event: DragEvent, index: number) => {
-    if (!dragKeys) return
-    event.preventDefault()
-    event.dataTransfer.dropEffect = 'move'
-    const rect = (event.currentTarget as HTMLElement).getBoundingClientRect()
-    setDropIndex(event.clientX < rect.left + rect.width / 2 ? index : index + 1)
-  }
-
-  const endDrag = () => {
-    setDragKeys(null)
-    setDropIndex(null)
-  }
-
   const onGridDrop = (event: DragEvent) => {
+    if (!event.dataTransfer.files.length) return
     event.preventDefault()
-    if (dragKeys && dropIndex !== null) moveTo(dragKeys, dropIndex)
-    else if (event.dataTransfer.files.length) addFiles(Array.from(event.dataTransfer.files))
-    endDrag()
+    addFiles(Array.from(event.dataTransfer.files))
   }
 
   // ---------------------------------------------------------------------------
@@ -320,6 +343,11 @@ export const PdfMerger = () => {
         </DropZone>
 
         {message && <Notice tone={message.tone}>{message.text}</Notice>}
+        {Object.keys(previewFailed).length > 0 && (
+          <Notice tone="warning">
+            {t('tools.pdf.previewFailed', { message: Object.values(previewFailed)[0] })}
+          </Notice>
+        )}
 
         {pages.length > 0 && (
           <ToolPanel>
@@ -362,38 +390,49 @@ export const PdfMerger = () => {
                   </ToolButton>
                 </>
               )}
+              <Segmented
+                size="sm"
+                label={t('tools.pdf.previewSize')}
+                value={tileSize}
+                onChange={changeTileSize}
+                options={[
+                  { value: 's', label: 'S', title: t('tools.pdf.sizeSmall') },
+                  { value: 'm', label: 'M', title: t('tools.pdf.sizeMedium') },
+                  { value: 'l', label: 'L', title: t('tools.pdf.sizeLarge') },
+                ]}
+              />
             </div>
 
             <ol
+              ref={grid}
               role="listbox"
               aria-multiselectable
-              className="grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-4"
+              className={clsxm('grid gap-4', GRID_COLUMNS[tileSize])}
               aria-label={t('tools.pdf.pagesLabel')}
-              onDragOver={(event) => {
-                // Files from the desktop can be dropped anywhere on the grid.
-                if (!dragKeys && Array.from(event.dataTransfer.types).includes('Files')) event.preventDefault()
-              }}
+              onDragOver={onGridDragOver}
               onDrop={onGridDrop}
             >
               {pages.map((page, position) => {
                 const file = fileById.get(page.fileId)
                 const thumb = thumbs[thumbKey(page.fileId, page.index)]
                 const isSelected = selected.has(page.key)
-                const isDragged = dragKeys?.includes(page.key)
+                const isDragged = drag?.keys.includes(page.key)
+                const previewBroken = thumb === '' || previewFailed[page.fileId] !== undefined
                 const label = t('tools.pdf.pageLabel', { page: page.index + 1, file: file?.name ?? '' })
                 return (
                   <li
                     key={page.key}
+                    data-sort-key={page.key}
                     role="option"
-                    draggable
                     tabIndex={0}
                     aria-label={`${position + 1}. ${label}`}
                     aria-selected={isSelected}
                     data-page={`${file?.name}#${page.index + 1}`}
-                    onDragStart={(event) => onTileDragStart(event, page.key)}
-                    onDragOver={(event) => onTileDragOver(event, position)}
-                    onDragEnd={endDrag}
-                    onClick={(event) => toggleSelect(page.key, event)}
+                    onPointerDown={onPointerDown(page.key)}
+                    onClick={(event) => {
+                      if (consumeClick()) return
+                      toggleSelect(page.key, event)
+                    }}
                     onKeyDown={(event) => {
                       if (event.target !== event.currentTarget) return
                       if (event.key === ' ' || event.key === 'Enter') {
@@ -413,16 +452,17 @@ export const PdfMerger = () => {
                       }
                     }}
                     className={clsxm(
-                      'group relative flex cursor-grab flex-col gap-1.5 rounded-xl outline-none active:cursor-grabbing',
+                      'group relative flex touch-manipulation select-none flex-col gap-1.5 rounded-xl outline-none [-webkit-touch-callout:none]',
                       'focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-900',
-                      isDragged && 'opacity-40',
+                      drag ? 'cursor-grabbing' : 'cursor-grab',
+                      isDragged && 'opacity-30',
                     )}
                   >
                     {dropIndex === position && (
-                      <span className="absolute -left-2.5 top-0 bottom-6 w-1 rounded-full bg-accent" aria-hidden />
+                      <span className="absolute -left-2.5 top-0 bottom-7 z-10 w-1.5 rounded-full bg-accent shadow-[0_0_0_3px_rgba(51,166,184,0.25)]" aria-hidden />
                     )}
-                    {dropIndex === position + 1 && position === pages.length - 1 && (
-                      <span className="absolute -right-2.5 top-0 bottom-6 w-1 rounded-full bg-accent" aria-hidden />
+                    {dropIndex === pages.length && position === pages.length - 1 && (
+                      <span className="absolute -right-2.5 top-0 bottom-7 z-10 w-1.5 rounded-full bg-accent shadow-[0_0_0_3px_rgba(51,166,184,0.25)]" aria-hidden />
                     )}
                     <div
                       className={clsxm(
@@ -438,23 +478,38 @@ export const PdfMerger = () => {
                           src={thumb}
                           alt=""
                           draggable={false}
-                          className="absolute inset-3 h-[calc(100%-1.5rem)] w-[calc(100%-1.5rem)] object-contain drop-shadow transition-transform"
+                          className="pointer-events-none absolute inset-3 h-[calc(100%-1.5rem)] w-[calc(100%-1.5rem)] object-contain drop-shadow transition-transform select-none"
                           style={{ transform: `rotate(${page.rotation}deg)` }}
                         />
                       ) : (
-                        <span className="absolute inset-0 flex items-center justify-center text-gray-400">
-                          <Icon icon="mingcute:loading-line" className="animate-spin text-xl" aria-hidden />
+                        <span className="absolute inset-0 flex flex-col items-center justify-center gap-1 text-gray-400 dark:text-zinc-500">
+                          {previewBroken ? (
+                            <Icon icon="mingcute:file-line" className="text-3xl" aria-hidden />
+                          ) : (
+                            <Icon icon="mingcute:loading-line" className="animate-spin text-xl" aria-hidden />
+                          )}
+                          <span className="text-sm font-medium tabular-nums">{t('tools.pdf.pageShort', { page: page.index + 1 })}</span>
                         </span>
                       )}
-                      <span className="absolute left-2 top-2 rounded-md bg-black/70 px-1.5 py-0.5 text-[11px] font-semibold text-white tabular-nums">
-                        {position + 1}
+                      <span className="absolute left-2 top-2 flex items-center gap-1">
+                        <span className="rounded-md bg-black/70 px-1.5 py-0.5 text-[11px] font-semibold text-white tabular-nums">
+                          {position + 1}
+                        </span>
+                        {isSelected && (
+                          <span className="flex size-5 items-center justify-center rounded-full bg-accent text-white">
+                            <Icon icon="mingcute:check-line" className="text-xs" aria-hidden />
+                          </span>
+                        )}
                       </span>
-                      {isSelected && (
-                        <span className="absolute right-2 top-2 flex size-5 items-center justify-center rounded-full bg-accent text-white">
-                          <Icon icon="mingcute:check-line" className="text-xs" aria-hidden />
-                        </span>
-                      )}
-                      <div className="absolute inset-x-1.5 bottom-1.5 flex justify-center gap-0.5 opacity-0 transition group-hover:opacity-100 group-focus-within:opacity-100">
+                      {/* Drag handle: starts a drag at once, also on touch screens. */}
+                      <span
+                        data-drag-handle
+                        title={t('tools.pdf.dragHandle')}
+                        className="absolute right-1.5 top-1.5 flex size-7 cursor-grab touch-none items-center justify-center rounded-md bg-white/90 text-gray-500 shadow ring-1 ring-black/5 dark:bg-zinc-800/90 dark:text-gray-300"
+                      >
+                        <Icon icon="mingcute:dot-grid-line" className="text-sm" aria-hidden />
+                      </span>
+                      <div className="absolute inset-x-1.5 bottom-1.5 flex justify-center gap-0.5 opacity-0 transition group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100">
                         {tileButton(t('tools.pdf.moveEarlier'), 'mingcute:left-line', () => moveBy(page.key, -1), position === 0)}
                         {tileButton(t('tools.pdf.rotateLeft'), 'mingcute:anticlockwise-line', () => rotate([page.key], -90))}
                         {tileButton(t('tools.pdf.rotateRight'), 'mingcute:clockwise-line', () => rotate([page.key], 90))}
@@ -463,17 +518,50 @@ export const PdfMerger = () => {
                       </div>
                     </div>
                     <p className="flex items-center gap-1.5 px-0.5 text-xs text-gray-600 dark:text-gray-400">
+                      <span className="shrink-0 font-medium text-gray-800 tabular-nums dark:text-gray-200">
+                        {t('tools.pdf.pageShort', { page: page.index + 1 })}
+                      </span>
                       <span className="size-2 shrink-0 rounded-full" style={{ backgroundColor: file?.color }} aria-hidden />
                       <span className="truncate" title={file?.name}>
                         {file?.name}
                       </span>
-                      <span className="ml-auto shrink-0 tabular-nums">p.{page.index + 1}</span>
                     </p>
                   </li>
                 )
               })}
             </ol>
             <p className="mt-4 text-xs text-gray-500 dark:text-gray-400">{t('tools.pdf.gridHint')}</p>
+            {drag && (
+              // What is being dragged follows the pointer.
+              <div
+                className="pointer-events-none fixed z-[1000] -translate-x-1/2 -translate-y-1/2"
+                style={{ left: drag.x, top: drag.y }}
+                aria-hidden
+              >
+                <div className="relative size-24 rotate-3 rounded-xl border-2 border-accent bg-white p-1.5 shadow-2xl dark:bg-zinc-800">
+                  {(() => {
+                    const first = pages.find((page) => page.key === drag.keys[0])
+                    const src = first && thumbs[thumbKey(first.fileId, first.index)]
+                    return src ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={src}
+                        alt=""
+                        className="h-full w-full object-contain"
+                        style={{ transform: `rotate(${first.rotation}deg)` }}
+                      />
+                    ) : (
+                      <Icon icon="mingcute:file-line" className="h-full w-full p-4 text-gray-400" />
+                    )
+                  })()}
+                  {drag.keys.length > 1 && (
+                    <span className="absolute -right-2.5 -top-2.5 rounded-full bg-accent px-2 py-0.5 text-xs font-semibold text-white shadow">
+                      {drag.keys.length}
+                    </span>
+                  )}
+                </div>
+              </div>
+            )}
           </ToolPanel>
         )}
       </div>

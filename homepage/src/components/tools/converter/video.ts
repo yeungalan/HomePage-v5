@@ -4,7 +4,8 @@
  * - WebCodecs, the browser's own (usually hardware) decoders and encoders,
  *   driven by Mediabunny, which also reads and writes the containers. Used for
  *   MP4, WebM, MOV, MKV and M4A: fast, and streams that need no change (a MOV
- *   to MP4 remux, say) are copied as they are.
+ *   to MP4 remux, say) are copied as they are. Browsers without an AAC
+ *   encoder get Mediabunny's WebAssembly one.
  * - ffmpeg.wasm for animated GIF and WebP and MP3, and as the fallback for
  *   inputs WebCodecs can't decode (AVI, WMV, FLV, ProRes in most browsers…).
  *   Slower: software, single-threaded.
@@ -170,6 +171,33 @@ export interface VideoProbe {
 
 const loadMediabunny = () => import('mediabunny')
 
+let aacEncoder: Promise<boolean> | null = null
+
+/**
+ * Whether AAC can be encoded here: by the browser, or else (Firefox, Chrome
+ * on Linux) by FFmpeg's AAC encoder compiled to WebAssembly, which Mediabunny
+ * then uses. That is loaded the first time it's needed (about 300 kB gzipped).
+ * The browser is asked directly, not through Mediabunny's canEncodeAudio,
+ * which would remember its "no" after the encoder is registered.
+ */
+const ensureAacEncoder = () =>
+  (aacEncoder ??= (async () => {
+    try {
+      const config = { codec: 'mp4a.40.2', sampleRate: 48000, numberOfChannels: 2, bitrate: 128_000 }
+      if ((await AudioEncoder.isConfigSupported(config)).supported) return true
+    } catch {
+      // No AudioEncoder, or it rejects the config: use the extension.
+    }
+    try {
+      const { registerAacEncoder } = await import('@mediabunny/aac-encoder')
+      registerAacEncoder()
+      return true
+    } catch {
+      aacEncoder = null // Try again next time (a dropped connection, say).
+      return false
+    }
+  })())
+
 /** What's in the file, read by Mediabunny; null when it can't read the container (AVI…). */
 export const probeVideo = async (file: File): Promise<VideoProbe | null> => {
   const mb = await loadMediabunny()
@@ -297,10 +325,9 @@ export const convertWithWebCodecs = async (
     ? { ...(transcode ? { quality } : {}), ...(aac ? { codec: 'aac' as const } : {}) }
     : { discard: true }
   if (spec.kind === 'audio' && !probe.hasAudio) return { ok: false, reason: 'no audio' }
-  // AAC is copied when the audio already is; anything else needs this
-  // browser's AAC encoder (Firefox and Chrome on Linux have none), else
-  // ffmpeg, which has one, does the job.
-  if (aac && keepAudio && probe.hasAudio && (transcode || probe.audioCodec !== 'aac') && !(await mb.canEncodeAudio('aac'))) {
+  // AAC is copied when the audio already is; anything else needs an AAC
+  // encoder, else ffmpeg, which has one, does the job.
+  if (aac && keepAudio && probe.hasAudio && (transcode || probe.audioCodec !== 'aac') && !(await ensureAacEncoder())) {
     return { ok: false, reason: 'no aac encoder' }
   }
 

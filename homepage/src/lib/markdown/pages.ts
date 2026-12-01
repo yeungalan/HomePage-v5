@@ -163,6 +163,14 @@ const TOOL_DETAILS: Record<string, string[]> = {
     'Exports the track as GPX 1.1 (with speed and course), KML, GeoJSON or CSV.',
     'Keeps the screen awake while tracking (Screen Wake Lock API), since browsers stop location updates on a locked screen. The track stays in the browser and is restored on the next visit.',
   ],
+  'qr-code': [
+    "Makes QR codes for text and links, Wi-Fi networks (WIFI: format, WPA/WEP/open, hidden networks), contact cards (vCard 3.0), email (mailto: with subject and message), text messages (SMSTO:), phone numbers (tel:), places (a Google Maps or Apple Maps link, or a geo: URI, from typed coordinates or the device's location) and calendar events (VEVENT, timed or all day).",
+    'Style: error correction level L, M, Q or H; square, rounded or dot modules; square, rounded or circular corner squares; code, background and corner colours, or a transparent background; a margin of 0 to 8 modules.',
+    'An optional logo (PNG, JPEG, SVG or WebP) in the middle, 10 to 30 % of the width, with the modules behind it cleared; a logo switches error correction to H.',
+    'Warns about low contrast or light-on-dark colours, and where the browser has the Shape Detection API (BarcodeDetector) reads the result back to check that it scans.',
+    'Saves a PNG from 256 to 4096 pixels wide or an SVG (SVG logos stay vector), copies the image to the clipboard or shares it. The encoded text can be viewed.',
+    'Encoded in the browser with uqr; the style is remembered in the browser, the content is not stored.',
+  ],
 };
 
 export const toolMarkdown = (slug: string): MarkdownPage | null => {

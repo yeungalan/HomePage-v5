@@ -56,6 +56,8 @@ export const jaJP: Messages = {
   projects: {
     title: 'プロジェクト',
     subtitle: 'プロジェクトリンク',
+    metaDescription:
+      'Alan Yeung が作って運営しているプロジェクトと、ブラウザだけで使える小さなツール：画面録画、RAW 現像、画像・動画変換、PDF 結合、カウントダウンタイマー、GPS スピードメーター、QR コード作成、交通系ICカードリーダー。',
   },
   friends: {
     title: '友達',

@@ -15,9 +15,12 @@
  *  - The QR code generator encodes text and Wi-Fi details, and saves SVG and PNG.
  *  - The PDF tool shows the pages of dropped PDFs, reorders them and downloads
  *    the merged file.
+ *  - The IC card reader decodes its example card (stations, amounts,
+ *    purchases, the commuter pass) and saves the history as CSV.
  *
- * Decoding RAW files and running ffmpeg are left to manual testing: they need
- * a real GPU or download the 32 MB ffmpeg core.
+ * Decoding RAW files, running ffmpeg and reading a real IC card are left to
+ * manual testing: they need a real GPU, download the 32 MB ffmpeg core or
+ * need a USB card reader.
  */
 
 const TOOLS = [
@@ -28,6 +31,7 @@ const TOOLS = [
   { path: '/projects/tools/timer', title: 'Countdown Timer', control: 'Start' },
   { path: '/projects/tools/speedometer', title: 'GPS Speedometer', control: 'Start tracking' },
   { path: '/projects/tools/qr-code', title: 'QR Code Generator', control: 'Copy image' },
+  { path: '/projects/tools/ic-card-reader', title: 'Japan IC Card Reader', control: 'Read card' },
 ]
 
 const header = (headers: Record<string, string | string[]>, name: string) => [headers[name] ?? []].flat().join(', ')
@@ -302,5 +306,33 @@ describe('Small tools', () => {
     cy.contains('summary', 'Encoded text').click()
     cy.get('[data-testid=qr-payload]').should('have.text', 'WIFI:T:WPA;S:Cafe\\;Net;P:secret;;')
     cy.get('svg[aria-label="QR code"]').should('exist')
+  })
+
+  it('decodes the example IC card and saves its history as CSV', () => {
+    visitHydrated('/projects/tools/ic-card-reader')
+    cy.contains('button', 'Read card').should('be.enabled')
+    cy.contains('button', 'Show an example').click()
+    cy.contains('This is a made-up card').should('be.visible')
+    cy.get('[data-testid=ic-balance]').should('have.text', '¥2,250')
+    // Newest first: a Yamanote line trip, charges, purchases with their time, a bus ride.
+    cy.get('table tbody tr').should('have.length', 9)
+    cy.get('table tbody tr')
+      .first()
+      .should('contain.text', 'Train fare')
+      .and('contain.text', 'Ticket gate')
+      .and('contain.text', '池袋')
+      .and('contain.text', '品川')
+      .and('contain.text', '−¥210')
+    cy.get('table tbody tr').eq(1).should('contain.text', 'Charge').and('contain.text', '+¥1,000')
+    cy.get('table tbody tr').eq(2).should('contain.text', 'Vending machine').and('contain.text', '08:15')
+    cy.get('table tbody tr').eq(4).should('contain.text', 'Bus (PiTaPa)')
+    // The oldest use has no use before it to work its amount out from.
+    cy.get('table tbody tr').last().find('td').eq(4).should('have.text', '–')
+    cy.contains('li', 'Commuter pass').should('contain.text', '新宿').and('contain.text', '渋谷').and('contain.text', 'Valid')
+    cy.contains('button', 'Download CSV').click()
+    // Named after the newest use on the card.
+    cy.readFile('cypress/downloads/ic-card-history-2026-11-30.csv')
+      .should('contain', '2026-11-30,,Train fare,Ticket gate,池袋,品川,-210,2250')
+      .and('contain', '2026-11-28,08:15,Purchase,Vending machine,,,-160,1460')
   })
 })

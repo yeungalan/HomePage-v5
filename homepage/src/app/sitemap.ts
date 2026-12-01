@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 import { getAllTags, getPosts } from '@/lib/posts';
 import { tagHref } from '@/lib/tags';
 import { SITE_CONFIG } from '@/constants/site';
-import { TOOLS, toolHref } from '@/data/tools';
+import { TOOLS, toolHref, toolOgImage } from '@/data/tools';
 
 const BASE_URL = SITE_CONFIG.url;
 
@@ -39,11 +39,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
+  // The tools are pages people land on from search, so they rank above tags.
   const toolPages = TOOLS.map((tool) => ({
     url: `${BASE_URL}${toolHref(tool)}`,
     lastModified: new Date(),
     changeFrequency: 'monthly' as const,
-    priority: 0.5,
+    priority: 0.7,
+    images: [`${BASE_URL}${toolOgImage(tool)}`],
   }));
 
   return [

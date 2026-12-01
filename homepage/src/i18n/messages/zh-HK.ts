@@ -56,6 +56,8 @@ export const zhHK: Messages = {
   projects: {
     title: '項目',
     subtitle: '項目連結',
+    metaDescription:
+      'Alan Yeung 建立和營運的項目，以及直接在瀏覽器內使用的小工具：螢幕錄影、RAW 相片編輯、圖片及影片轉換、合併 PDF、倒數計時器、GPS 測速器、QR Code 產生器和日本交通 IC 卡讀取器。',
   },
   friends: {
     title: '朋友',

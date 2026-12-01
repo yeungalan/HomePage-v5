@@ -60,6 +60,8 @@ export const enUS = {
   projects: {
     title: 'Projects',
     subtitle: 'Project Links',
+    metaDescription:
+      'Projects Alan Yeung has built and runs, and small tools that work right in your browser: a screen recorder, a RAW photo editor, an image and video converter, a PDF merger, a countdown timer, a GPS speedometer, a QR code generator and a Japan IC card reader.',
   },
   friends: {
     title: 'Friends',

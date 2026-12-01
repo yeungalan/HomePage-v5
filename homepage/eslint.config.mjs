@@ -24,6 +24,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Third-party worker files copied by scripts/copy-vendor.mjs.
     "public/vendor/**",
+    // Sony's NFC Port Library (minified), used by the IC card reader.
+    "src/components/tools/ic/vendor/**",
   ]),
 ]);
 

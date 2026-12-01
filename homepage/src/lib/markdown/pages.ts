@@ -122,12 +122,12 @@ const TOOL_DETAILS: Record<string, string[]> = {
   ],
   'raw-editor': [
     'Opens camera RAW files (CR2, CR3, NEF, ARW, DNG, RAF, ORF, RW2, PEF and more), decoded by LibRaw compiled to WebAssembly (LibRaw-Wasm) to 16-bit linear RGB.',
-    'Develops the image live on the GPU (WebGL 2) with Camera Raw style controls: white balance (as shot, auto, presets, temperature and tint), exposure, contrast, highlights, shadows, whites, blacks, clarity, dehaze, vibrance, saturation, a point and parametric tone curve, an eight-band colour mixer (hue, saturation, luminance), post-crop vignette, and crop with straighten.',
+    'Develops the image live on the GPU (WebGL 2) with the usual RAW development controls: white balance (as shot, auto, presets, temperature and tint), exposure, contrast, highlights, shadows, whites, blacks, clarity, dehaze, vibrance, saturation, a point and parametric tone curve, an eight-band colour mixer (hue, saturation, luminance), post-crop vignette, and crop with straighten.',
     'Histogram with highlight and shadow clipping warnings, and a before view. Zoom with the scroll wheel, a pinch or the buttons (fit up to 1600 %), centred on the pointer; drag to look around, and double-click for 100 %.',
-    'Imports Adobe Lightroom / Camera Raw XMP presets and sidecars. They are kept in the browser (localStorage) as a preset library; settings the editor does not model are listed as ignored.',
-    "Applies the colour tables of Adobe profile and look XMPs (crs:LookTable / crs:RGBTable with their crs:Table_ data): HSV look tables before the tone curve and 1D/3D RGB tables after it, as Adobe's DNG SDK does, together with the profile's own settings and tone curve, with an amount from 0 to 200 %.",
-    'Imported profile XMPs form a profile library, chosen from the Profile menu. A sidecar or preset that only names a profile (crs:Look with a name, UUID and table fingerprint, as Camera Raw writes for its built-in profiles such as Adobe Landscape) uses the matching profile from the library, found by fingerprint, UUID or name; if it is not there yet, importing that profile later applies it.',
-    'Exports a JPEG, PNG or WebP at full size or a chosen long edge, and an XMP sidecar with the edits that Lightroom and Camera Raw can read.',
+    'Imports XMP presets and sidecars (their crs: develop settings). They are kept in the browser (localStorage) as a preset library; settings the editor does not model are listed as ignored.',
+    "Applies the colour tables of profile and look XMPs (crs:LookTable / crs:RGBTable with their crs:Table_ data): HSV look tables before the tone curve and 1D/3D RGB tables after it, as DNG processing does, together with the profile's own settings and tone curve, with an amount from 0 to 200 %.",
+    'Imported profile XMPs form a profile library, chosen from the Profile menu. A sidecar or preset that only names a profile (crs:Look with a name, UUID and table fingerprint, as sidecars refer to built-in profiles) uses the matching profile from the library, found by fingerprint, UUID or name; if it is not there yet, importing that profile later applies it.',
+    'Exports a JPEG, PNG or WebP at full size or a chosen long edge, and an XMP sidecar with the edits that other RAW editors can read.',
     'The page is served cross-origin isolated (COOP/COEP headers) because the WebAssembly build uses threads.',
   ],
   'image-converter': [
@@ -170,6 +170,14 @@ const TOOL_DETAILS: Record<string, string[]> = {
     'Warns about low contrast or light-on-dark colours, and where the browser has the Shape Detection API (BarcodeDetector) reads the result back to check that it scans.',
     'Saves a PNG from 256 to 4096 pixels wide or an SVG (SVG logos stay vector), copies the image to the clipboard or shares it. The encoded text can be viewed.',
     'Encoded in the browser with uqr; the style is remembered in the browser, the content is not stored.',
+  ],
+  'ic-card-reader': [
+    'Reads Japanese transit IC cards (Suica, PASMO, ICOCA, TOICA, manaca, Kitaca, SUGOCA, nimoca and the other cards of the nationwide interoperable group) through a Sony PaSoRi USB reader (RC-S300 or RC-S380) with WebUSB, using Sony\'s NFC Port Library. Needs a Chromium-based browser (Chrome, Edge) on a computer.',
+    'Shows the balance, the card ID (IDm) and the last 20 uses (FeliCa service 0x090F): date, what happened (train fare, charge, auto-charge, purchase, bus, Shinkansen and about 20 other kinds) and on which terminal (ticket gate, ticket machine, shop terminal, vending machine…), the entry and exit stations with their line and operator, the amount and the balance after it. Purchases also show the time.',
+    'Amounts are the change in balance from the use before, so the oldest record has none. Station names come from a list of about 6,000 stations, keyed by the area, line and station codes the card stores.',
+    'Shows any commuter pass on the card (service 0x108F): its type, the two stations, the period it is valid and whether it still is.',
+    'Saves the history as CSV (UTF-8 with a byte order mark, so spreadsheet apps read the Japanese names).',
+    'An example card shows what a read looks like without a reader. Nothing is uploaded; the card is read in the browser.',
   ],
 };
 

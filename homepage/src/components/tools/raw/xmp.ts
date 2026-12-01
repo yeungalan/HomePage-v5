@@ -380,7 +380,7 @@ export const parseXmp = (text: string): ParsedXmp => {
   const doc = new DOMParser().parseFromString(text, 'application/xml')
   if (doc.getElementsByTagName('parsererror').length) throw new Error('Not a valid XMP (XML) file')
   const { values, lists, structures, looks } = collectValues(doc)
-  if (!values.size && !lists.size) throw new Error('No Camera Raw settings (crs:) found in this file')
+  if (!values.size && !lists.size) throw new Error('No develop settings (crs:) found in this file')
 
   const top = readSettings(values, lists)
   let settings = top.settings

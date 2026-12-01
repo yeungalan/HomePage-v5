@@ -33,6 +33,7 @@ const ROUTES = [
   '/projects/tools/timer',
   '/projects/tools/speedometer',
   '/projects/tools/qr-code',
+  '/projects/tools/ic-card-reader',
   '/tags/homelab',
   '/world',
 ]

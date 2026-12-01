@@ -36,10 +36,13 @@ export const OUTPUT_ORDER: OutputFormat[] = ['png', 'jpg', 'webp', 'gif', 'bmp',
 
 /** What the file picker offers; anything else dropped is still tried. */
 export const INPUT_ACCEPT =
-  'image/*,.tif,.tiff,.tga,.qoi,.jp2,.j2k,.ico,.bmp,.pcx,.ppm,.pgm,.pbm,.pam,.sgi,.exr,.dpx,.xbm,.heic,.heif,.avif'
+  'image/*,.tif,.tiff,.tga,.qoi,.jp2,.j2k,.ico,.bmp,.pcx,.ppm,.pgm,.pbm,.pam,.sgi,.exr,.dpx,.xbm,.heic,.heif,.hif,.avif'
 
-/** Inputs that ffmpeg 5.1 can't decode; the browser decodes them first, where it can. */
-export const BROWSER_DECODED_INPUTS = new Set(['heic', 'heif', 'avif', 'svg'])
+/**
+ * Inputs that ffmpeg 5.1 can't decode. The browser decodes them first; HEIC
+ * and HEIF, which only Safari reads, fall back to libheif (heif.ts).
+ */
+export const BROWSER_DECODED_INPUTS = new Set(['heic', 'heif', 'hif', 'avif', 'svg'])
 
 /** Inputs that may be animated, whose frames can be kept for GIF and WebP output. */
 const ANIMATED_INPUTS = new Set(['gif', 'apng'])

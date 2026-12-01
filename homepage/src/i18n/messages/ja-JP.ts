@@ -252,7 +252,7 @@ export const jaJP: Messages = {
         'WebAssembly にコンパイルした ffmpeg で画像を JPG・PNG・WebP・GIF・TIFF・ICO などに、ブラウザ内蔵の動画エンコーダーで動画を MP4・WebM・MOV・MKV・アニメーション GIF・MP3 に変換します。何件でもまとめてドロップできます。',
       dropLabel: '変換する画像や動画を追加',
       dropTitle: '画像や動画をここにドロップ、またはクリックして選択',
-      dropHint: '画像の貼り付けもできます。画像：JPG・PNG・WebP・GIF・TIFF・HEIC（ブラウザが読める場合）など。動画：MP4・MOV・WebM・MKV・AVI など。',
+      dropHint: '画像の貼り付けもできます。画像：JPG・PNG・WebP・GIF・TIFF・HEIC（iPhone の写真）など。動画：MP4・MOV・WebM・MKV・AVI など。',
       loadingCore: 'ffmpeg を読み込み中（初回のみ）…',
       errorLoad: 'ffmpeg を読み込めませんでした：{{message}}',
       errorUnsupportedInput: 'このブラウザは {{ext}} 画像を読み込めません。',

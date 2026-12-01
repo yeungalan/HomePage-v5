@@ -3,6 +3,10 @@
 //
 //   public/vendor/libraw-wasm/   worker.js, libraw.js, libraw.wasm   (RAW editor)
 //   public/vendor/ffmpeg/        the @ffmpeg/ffmpeg worker modules   (image converter)
+//   public/vendor/libheif/       libheif-js's WebAssembly bundle and the
+//                                worker that runs it, heif.worker.js
+//                                from src/components/tools/converter
+//                                (image converter, HEIC)
 //   public/vendor/pdfjs/         pdf.js, its worker, CMaps, standard fonts and
 //                                image decoders                      (PDF tool)
 //
@@ -32,6 +36,16 @@ const BUNDLES = [
     to: 'ffmpeg',
     // worker.js and the modules it imports.
     files: (names) => names.filter((name) => name.endsWith('.js')),
+  },
+  {
+    from: 'node_modules/libheif-js/libheif-wasm',
+    to: 'libheif',
+    files: ['libheif-bundle.mjs'],
+  },
+  {
+    from: 'src/components/tools/converter',
+    to: 'libheif',
+    files: ['heif.worker.js'],
   },
   {
     // The legacy build includes polyfills, so the PDF tool works in browsers a

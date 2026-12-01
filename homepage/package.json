@@ -34,6 +34,7 @@
     "jotai": "^3.0.1",
     "katex": "^0.19.0",
     "leaflet": "1.9.4",
+    "libheif-js": "1.23.5",
     "libraw-wasm": "^1.6.0",
     "mediabunny": "1.66.5",
     "motion": "^14.0.0",

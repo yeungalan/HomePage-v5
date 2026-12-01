@@ -137,6 +137,19 @@ describe('Small tools', () => {
     cy.contains('button', 'Convert 1').should('be.enabled')
   })
 
+  it('reads HEIC photos, which the browser itself may not', () => {
+    visitHydrated('/projects/tools/image-converter')
+    cy.get('input[type=file]').selectFile('cypress/fixtures/photo.heic', { force: true })
+    cy.contains('Files (1)').should('be.visible')
+    // Chromium can't show HEIC: the thumbnail comes from libheif, decoded in a worker.
+    cy.contains('li', 'photo.heic')
+      .find('img', { timeout: 20000 })
+      .should(($img) => {
+        const img = $img[0] as HTMLImageElement
+        expect([img.naturalWidth, img.naturalHeight]).to.deep.equal([64, 48])
+      })
+  })
+
   it('queues dropped videos with their details and a trim editor', () => {
     visitHydrated('/projects/tools/image-converter')
     cy.get('input[type=file]').selectFile('cypress/fixtures/clip.webm', { force: true })

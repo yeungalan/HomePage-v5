@@ -10,6 +10,7 @@ import { downloadBlob, extensionOf, fileStamp, formatBytes, randomId } from '@/l
 import { createZip } from '@/lib/tools/zip'
 import { Checkbox, DropZone, Field, Notice, ProgressBar, Select, ToolButton, ToolPanel } from '../ui'
 import { loadFFmpeg, resetFFmpeg, type LoadProgress } from './ffmpeg'
+import { heifPreview, heifToPng, isHeif } from './heif'
 import {
   BROWSER_DECODED_INPUTS,
   DEFAULT_CONVERT_SETTINGS,
@@ -76,6 +77,8 @@ interface Item {
   kind: 'image' | 'video'
   /** Object URL of the source, for the thumbnail. */
   sourceUrl: string
+  /** A preview to show instead, for HEIC the browser can't show itself. */
+  thumbUrl?: string
   status: Status
   output?: Output
   error?: string
@@ -94,7 +97,7 @@ const SETTINGS_KEY = 'tools.converter.settings'
 const VIDEO_SETTINGS_KEY = 'tools.converter.video'
 const ACCEPT = `${INPUT_ACCEPT},${VIDEO_ACCEPT}`
 
-/** The browser's own decoder, for inputs ffmpeg can't read (HEIC on Safari, AVIF, SVG). */
+/** The browser's own decoder, for inputs ffmpeg can't read (AVIF, SVG, HEIC on Safari). */
 const decodeWithBrowser = async (file: File): Promise<Uint8Array | null> => {
   try {
     const bitmap = await createImageBitmap(file)
@@ -108,6 +111,21 @@ const decodeWithBrowser = async (file: File): Promise<Uint8Array | null> => {
   } catch {
     return null
   }
+}
+
+/**
+ * For inputs ffmpeg can't read: the browser's decoder, else, for HEIC and
+ * HEIF (which only Safari reads), libheif. PNG bytes, or null when neither
+ * applies; libheif's own errors are thrown, since they say more.
+ */
+const decodeOtherwise = async (file: File, ext: string): Promise<Uint8Array | null> =>
+  (await decodeWithBrowser(file)) ?? ((await isHeif(file, ext)) ? heifToPng(file) : null)
+
+/** Revoke an item's object URLs. */
+const release = (item: Item) => {
+  URL.revokeObjectURL(item.sourceUrl)
+  if (item.thumbUrl) URL.revokeObjectURL(item.thumbUrl)
+  if (item.output) URL.revokeObjectURL(item.output.url)
 }
 
 /** The last ffmpeg log line that explains a failure. */
@@ -227,6 +245,21 @@ export const ImageConverter = () => {
         setItems((list) => list.map((entry) => (entry.id === item.id ? { ...entry, probe } : entry)))
       }
     })()
+    // Thumbnails for HEIC photos the browser can't show (all but Safari's).
+    ;(async () => {
+      for (const item of added.filter((entry) => entry.kind === 'image')) {
+        if (!(await isHeif(item.file, item.ext).catch(() => false))) continue
+        const thumbUrl = await heifPreview(item.file).catch(() => null)
+        if (!thumbUrl) continue
+        // Removed meanwhile, or the page left.
+        if (unmounted.current || !itemsRef.current.some((entry) => entry.id === item.id)) {
+          URL.revokeObjectURL(thumbUrl)
+          if (unmounted.current) return
+          continue
+        }
+        setItems((list) => list.map((entry) => (entry.id === item.id ? { ...entry, thumbUrl } : entry)))
+      }
+    })()
   }, [])
 
   // Paste images from the clipboard anywhere on the page.
@@ -255,10 +288,7 @@ export const ImageConverter = () => {
       abortRef.current?.abort()
       ffmpegRef.current?.terminate()
       resetFFmpeg()
-      itemsRef.current.forEach((item) => {
-        URL.revokeObjectURL(item.sourceUrl)
-        if (item.output) URL.revokeObjectURL(item.output.url)
-      })
+      itemsRef.current.forEach(release)
     }
   }, [])
 
@@ -312,7 +342,7 @@ export const ImageConverter = () => {
     let ext = item.ext
     const browserDecoded = BROWSER_DECODED_INPUTS.has(ext)
     if (browserDecoded) {
-      const decoded = await decodeWithBrowser(item.file)
+      const decoded = await decodeOtherwise(item.file, ext)
       if (!decoded) throw new Error(t('tools.converter.errorUnsupportedInput', { ext: ext.toUpperCase() }))
       data = decoded
       ext = 'png'
@@ -333,8 +363,9 @@ export const ImageConverter = () => {
     try {
       result = await run(data, ext)
     } catch (err) {
-      // ffmpeg couldn't read it; the browser may (e.g. an odd JPEG variant).
-      const decoded = browserDecoded || stopRef.current ? null : await decodeWithBrowser(item.file)
+      // ffmpeg couldn't read it; the browser may (an odd JPEG variant), or
+      // libheif, for a HEIC photo under another name.
+      const decoded = browserDecoded || stopRef.current ? null : await decodeOtherwise(item.file, ext)
       if (!decoded) throw err
       result = await run(decoded, 'png')
     }
@@ -461,19 +492,13 @@ export const ImageConverter = () => {
   const remove = (id: string) => {
     setItems((list) => {
       const target = list.find((item) => item.id === id)
-      if (target) {
-        URL.revokeObjectURL(target.sourceUrl)
-        if (target.output) URL.revokeObjectURL(target.output.url)
-      }
+      if (target) release(target)
       return list.filter((item) => item.id !== id)
     })
   }
 
   const clear = () => {
-    items.forEach((item) => {
-      URL.revokeObjectURL(item.sourceUrl)
-      if (item.output) URL.revokeObjectURL(item.output.url)
-    })
+    items.forEach(release)
     setItems([])
   }
 
@@ -560,7 +585,7 @@ export const ImageConverter = () => {
                 const isVideo = item.kind === 'video'
                 const preview = item.output?.preview
                 const thumbIsVideo = preview ? preview === 'video' : isVideo
-                const thumbSrc = preview ? item.output!.url : item.sourceUrl
+                const thumbSrc = preview ? item.output!.url : (item.thumbUrl ?? item.sourceUrl)
                 const converting = item.status === 'converting'
                 return (
                   <li key={item.id} className="py-3 first:pt-0 last:pb-0">

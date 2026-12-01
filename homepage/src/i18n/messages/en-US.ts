@@ -256,7 +256,7 @@ export const enUS = {
         'Convert images between JPG, PNG, WebP, GIF, TIFF, ICO and more with ffmpeg compiled to WebAssembly, and videos to MP4, WebM, MOV, MKV, animated GIF or MP3 with the browser\'s own video encoders. Drop in as many as you like.',
       dropLabel: 'Add images or videos to convert',
       dropTitle: 'Drop images or videos here, or click to choose',
-      dropHint: 'You can also paste an image. Images: JPG, PNG, WebP, GIF, TIFF, HEIC (where the browser can read it) and more. Videos: MP4, MOV, WebM, MKV, AVI and more.',
+      dropHint: 'You can also paste an image. Images: JPG, PNG, WebP, GIF, TIFF, HEIC (iPhone photos) and more. Videos: MP4, MOV, WebM, MKV, AVI and more.',
       loadingCore: 'Loading ffmpeg (first time only)…',
       errorLoad: 'Couldn\'t load ffmpeg: {{message}}',
       errorUnsupportedInput: 'This browser can\'t read {{ext}} images.',

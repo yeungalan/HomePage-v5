@@ -252,7 +252,7 @@ export const zhHK: Messages = {
         '用編譯成 WebAssembly 的 ffmpeg 在 JPG、PNG、WebP、GIF、TIFF、ICO 等格式之間轉換圖片；影片則用瀏覽器內建的影片編碼器轉成 MP4、WebM、MOV、MKV、動態 GIF 或 MP3。一次放多少個都可以。',
       dropLabel: '加入要轉換的圖片或影片',
       dropTitle: '把圖片或影片拖放到這裏，或按此選擇',
-      dropHint: '也可以直接貼上圖片。圖片：JPG、PNG、WebP、GIF、TIFF、HEIC（視乎瀏覽器能否讀取）等；影片：MP4、MOV、WebM、MKV、AVI 等。',
+      dropHint: '也可以直接貼上圖片。圖片：JPG、PNG、WebP、GIF、TIFF、HEIC（iPhone 相片）等；影片：MP4、MOV、WebM、MKV、AVI 等。',
       loadingCore: '正在載入 ffmpeg（只限首次）…',
       errorLoad: '無法載入 ffmpeg：{{message}}',
       errorUnsupportedInput: '這個瀏覽器不能讀取 {{ext}} 圖片。',

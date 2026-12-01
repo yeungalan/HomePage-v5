@@ -41,14 +41,19 @@ jobs:
       # The build above runs in UTC, like Vercel's. Running the browser in Japan
       # time lets hydration.cy.ts catch pages whose pre-rendered HTML depends on
       # the timezone.
+      #
+      # wait-on uses 127.0.0.1, not localhost: on the runner localhost resolves
+      # to both ::1 and 127.0.0.1, and under Node 24 the action's first ping
+      # then fails with "Socket closed before the connection was established",
+      # which it does not retry, instead of ECONNREFUSED, which it does.
       - name: Run Cypress
-        uses: cypress-io/github-action@v6
+        uses: cypress-io/github-action@v7
         env:
           TZ: Asia/Tokyo
         with:
           working-directory: test
           start: npm run start:app
-          wait-on: 'http://localhost:3000'
+          wait-on: 'http://127.0.0.1:3000'
           wait-on-timeout: 180
           browser: chrome
 

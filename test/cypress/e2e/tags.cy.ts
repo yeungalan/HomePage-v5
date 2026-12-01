@@ -20,9 +20,18 @@ const tagPath = (tag: string) => `/tags/${encodeURIComponent(tag)}`
 /**
  * Visit a page and wait until it has hydrated. Post.tsx re-parses the markdown
  * on mount and remounts the sidebar, so a click that lands before that is lost.
+ *
+ * Post lists link to the variant in the reader's language (PostList.tsx), so an
+ * English browser would get /posts/cissp_en. Pinning the site language to
+ * Chinese keeps every link on the primary version (/posts/cissp), whatever the
+ * browser's language.
  */
 const visitReady = (path: string) => {
-  cy.visit(path)
+  cy.visit(path, {
+    onBeforeLoad(win) {
+      win.localStorage.setItem('locale', 'zh-HK')
+    },
+  })
   cy.get('html[data-keyboard-nav="ready"]')
 }
 

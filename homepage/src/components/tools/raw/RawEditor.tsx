@@ -68,7 +68,9 @@ type Status =
   | { kind: 'ready' }
   | { kind: 'error'; message: string }
 
-type Zoom = 'fit' | 0.5 | 1 | 2
+/** 'fit', or image pixels per canvas (device) pixel: 1 = 100 %. */
+type Zoom = 'fit' | number
+const MAX_ZOOM = 16
 type ExportFormat = 'jpeg' | 'png' | 'webp'
 
 const EXPORT_MIME: Record<ExportFormat, string> = { jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp' }
@@ -130,6 +132,29 @@ const analyze = (data: Uint16Array, width: number, height: number) => {
     ? [sum[0] / counted, sum[1] / counted, sum[2] / counted]
     : [1, 1, 1]
   return { baseline: clamp(Math.log2(65535 / Math.max(white, 64)), 0, 8), average }
+}
+
+/**
+ * Where a crop of cropW × cropH image pixels lands on the canvas at `scale`,
+ * centred on `center` (fractions of the crop) as far as its edges allow.
+ */
+const layoutView = (
+  cropW: number,
+  cropH: number,
+  canvasW: number,
+  canvasH: number,
+  scale: number,
+  center: [number, number],
+) => {
+  const shownW = cropW * scale
+  const shownH = cropH * scale
+  const cx = shownW <= canvasW ? 0.5 : clamp(center[0], canvasW / 2 / shownW, 1 - canvasW / 2 / shownW)
+  const cy = shownH <= canvasH ? 0.5 : clamp(center[1], canvasH / 2 / shownH, 1 - canvasH / 2 / shownH)
+  const mapping: ViewMapping = {
+    origin: [cx - canvasW / 2 / shownW, cy - canvasH / 2 / shownH],
+    scale: [1 / shownW, 1 / shownH],
+  }
+  return { center: [cx, cy] as [number, number], mapping, shownW, shownH }
 }
 
 interface LibraryProfile {
@@ -325,22 +350,117 @@ export const RawEditor = () => {
     const canvasH = Math.round(viewport.height * viewport.dpr)
     const fit = Math.min(canvasW / cropW, canvasH / cropH)
     const scale = zoom === 'fit' || cropMode ? fit : zoom
-    const shownW = cropW * scale
-    const shownH = cropH * scale
-    const cx = shownW <= canvasW ? 0.5 : clamp(center[0], canvasW / 2 / shownW, 1 - canvasW / 2 / shownW)
-    const cy = shownH <= canvasH ? 0.5 : clamp(center[1], canvasH / 2 / shownH, 1 - canvasH / 2 / shownH)
-    const mapping: ViewMapping = {
-      origin: [cx - (canvasW / 2) / shownW, cy - (canvasH / 2) / shownH],
-      scale: [1 / shownW, 1 / shownH],
-    }
+    const { mapping, shownW, shownH } = layoutView(cropW, cropH, canvasW, canvasH, scale, center)
     const rect = {
       left: (-mapping.origin[0] * shownW) / viewport.dpr,
       top: (-mapping.origin[1] * shownH) / viewport.dpr,
       width: shownW / viewport.dpr,
       height: shownH / viewport.dpr,
     }
-    return { mapping, rect, canvasW, canvasH, scale, fit, zoomable: shownW > canvasW || shownH > canvasH }
+    return { mapping, rect, canvasW, canvasH, cropW, cropH, scale, fit, zoomable: shownW > canvasW + 0.5 || shownH > canvasH + 0.5 }
   }, [info, viewport, cropMode, settings.crop, zoom, center])
+
+  // Zooming and panning work from refs, so several wheel or pinch events
+  // between two renders build on each other instead of on a stale view.
+  const zoomRef = useRef<Zoom>('fit')
+  const centerRef = useRef<[number, number]>([0.5, 0.5])
+  const viewRef = useRef(view)
+  const interactiveRef = useRef(false)
+  useEffect(() => {
+    viewRef.current = view
+    interactiveRef.current = ready && !cropMode
+  }, [view, ready, cropMode])
+
+  const applyView = (next: Zoom, nextCenter: [number, number]) => {
+    zoomRef.current = next
+    centerRef.current = nextCenter
+    setZoom(next)
+    setCenter(nextCenter)
+  }
+  const currentScale = () => {
+    const v = viewRef.current
+    return !v ? 1 : zoomRef.current === 'fit' ? v.fit : zoomRef.current
+  }
+  /** The crop point (fractions) under canvas pixel (x, y). */
+  const pointAt = (x: number, y: number): [number, number] | null => {
+    const v = viewRef.current
+    if (!v) return null
+    const { mapping } = layoutView(v.cropW, v.cropH, v.canvasW, v.canvasH, currentScale(), centerRef.current)
+    return [mapping.origin[0] + x * mapping.scale[0], mapping.origin[1] + y * mapping.scale[1]]
+  }
+  /** Zoom to `scale` with crop point `point` under canvas pixel (x, y); zooming out to the fitted size snaps to fit. */
+  const zoomTo = (scale: number, point: [number, number], x: number, y: number) => {
+    const v = viewRef.current
+    if (!v) return
+    if (scale <= v.fit * 1.001) return applyView('fit', [0.5, 0.5])
+    const s = Math.min(scale, Math.max(MAX_ZOOM, v.fit))
+    const wanted: [number, number] = [point[0] - (x - v.canvasW / 2) / (v.cropW * s), point[1] - (y - v.canvasH / 2) / (v.cropH * s)]
+    applyView(s, layoutView(v.cropW, v.cropH, v.canvasW, v.canvasH, s, wanted).center)
+  }
+  /** Zoom keeping what's under canvas pixel (x, y) where it is. */
+  const zoomAt = (scale: number, x: number, y: number) => {
+    const point = pointAt(x, y)
+    if (point) zoomTo(scale, point, x, y)
+  }
+  const zoomCentered = (scale: number | 'fit') => {
+    const v = viewRef.current
+    if (!v) return
+    if (scale === 'fit') return applyView('fit', [0.5, 0.5])
+    zoomAt(scale, v.canvasW / 2, v.canvasH / 2)
+  }
+
+  // The wheel (and a trackpad pinch, which arrives as a wheel with Ctrl)
+  // zooms at the pointer; Safari's trackpad pinch comes as gesture events.
+  // Listened to directly, since React's wheel listener is passive.
+  const pointers = useRef(new Map<number, { x: number; y: number }>())
+  useEffect(() => {
+    const element = containerRef.current
+    if (!element) return
+    const toCanvas = (clientX: number, clientY: number): [number, number] => {
+      const rect = element.getBoundingClientRect()
+      const dpr = window.devicePixelRatio || 1
+      return [(clientX - rect.left) * dpr, (clientY - rect.top) * dpr]
+    }
+    const onWheel = (event: WheelEvent) => {
+      if (!interactiveRef.current || !viewRef.current) return
+      event.preventDefault()
+      const lines = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? 400 : 1
+      const delta = clamp(event.deltaY * lines, -240, 240)
+      const [x, y] = toCanvas(event.clientX, event.clientY)
+      zoomAt(currentScale() * Math.exp(-delta * (event.ctrlKey ? 0.01 : 0.0025)), x, y)
+    }
+    type Gesture = Event & { clientX: number; clientY: number; scale: number }
+    let gesture: { scale: number; point: [number, number] } | null = null
+    const onGestureStart = (event: Event) => {
+      if (!interactiveRef.current) return
+      event.preventDefault()
+      // A touch pinch is handled through pointer events.
+      if (pointers.current.size) return
+      const { clientX, clientY } = event as Gesture
+      const point = pointAt(...toCanvas(clientX, clientY))
+      gesture = point ? { scale: currentScale(), point } : null
+    }
+    const onGestureChange = (event: Event) => {
+      if (!interactiveRef.current) return
+      event.preventDefault()
+      if (!gesture || pointers.current.size) return
+      const { clientX, clientY, scale } = event as Gesture
+      zoomTo(gesture.scale * scale, gesture.point, ...toCanvas(clientX, clientY))
+    }
+    const onGestureEnd = () => {
+      gesture = null
+    }
+    element.addEventListener('wheel', onWheel, { passive: false })
+    element.addEventListener('gesturestart', onGestureStart)
+    element.addEventListener('gesturechange', onGestureChange)
+    element.addEventListener('gestureend', onGestureEnd)
+    return () => {
+      element.removeEventListener('wheel', onWheel)
+      element.removeEventListener('gesturestart', onGestureStart)
+      element.removeEventListener('gesturechange', onGestureChange)
+      element.removeEventListener('gestureend', onGestureEnd)
+    }
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   // The profile's tables follow settings.look (decoded and cached by fingerprint).
   const [tablesVersion, setTablesVersion] = useState(0)
@@ -532,8 +652,7 @@ export const RawEditor = () => {
     setMessage(null)
     setCropMode(false)
     setBefore(false)
-    setZoom('fit')
-    setCenter([0.5, 0.5])
+    applyView('fit', [0.5, 0.5])
     setHistogram(null)
     setStatus({ kind: 'loading', step: 'reading' })
     setFileName(file.name)
@@ -787,36 +906,70 @@ export const RawEditor = () => {
   // ---------------------------------------------------------------------------
   // Viewer interaction
 
-  const onViewerPointerDown = (event: React.PointerEvent) => {
-    if (!view?.zoomable || cropMode || event.button !== 0) return
-    ;(event.currentTarget as HTMLElement).setPointerCapture(event.pointerId)
-    panRef.current = { x: event.clientX, y: event.clientY, center: [...center] as [number, number] }
+  /** Canvas pixels for a point on the screen. */
+  const canvasPoint = (clientX: number, clientY: number): [number, number] => {
+    const rect = containerRef.current!.getBoundingClientRect()
+    return [(clientX - rect.left) * viewport.dpr, (clientY - rect.top) * viewport.dpr]
+  }
+  const pinchRef = useRef<{ distance: number; scale: number; point: [number, number] } | null>(null)
+  const startPan = (x: number, y: number) => {
+    if (!viewRef.current?.zoomable) return
+    panRef.current = { x, y, center: centerRef.current }
     setPanning(true)
   }
-  const onViewerPointerUp = () => {
-    panRef.current = null
-    setPanning(false)
+
+  // One pointer drags the image around (when it's bigger than the viewer);
+  // two pinch to zoom, keeping the spot between the fingers under them.
+  const onViewerPointerDown = (event: React.PointerEvent) => {
+    if (!ready || cropMode || (event.pointerType === 'mouse' && event.button !== 0)) return
+    pointers.current.set(event.pointerId, { x: event.clientX, y: event.clientY })
+    try {
+      ;(event.currentTarget as HTMLElement).setPointerCapture(event.pointerId)
+    } catch {
+      // The pointer may already be gone.
+    }
+    if (pointers.current.size === 2) {
+      const [a, b] = [...pointers.current.values()]
+      const point = pointAt(...canvasPoint((a.x + b.x) / 2, (a.y + b.y) / 2))
+      if (point) pinchRef.current = { distance: Math.hypot(a.x - b.x, a.y - b.y) || 1, scale: currentScale(), point }
+      panRef.current = null
+    } else if (pointers.current.size === 1) {
+      startPan(event.clientX, event.clientY)
+    }
   }
   const onViewerPointerMove = (event: React.PointerEvent) => {
+    if (!pointers.current.has(event.pointerId)) return
+    pointers.current.set(event.pointerId, { x: event.clientX, y: event.clientY })
+    const pinch = pinchRef.current
+    if (pinch && pointers.current.size >= 2) {
+      const [a, b] = [...pointers.current.values()]
+      zoomTo(pinch.scale * (Math.hypot(a.x - b.x, a.y - b.y) / pinch.distance), pinch.point, ...canvasPoint((a.x + b.x) / 2, (a.y + b.y) / 2))
+      return
+    }
     const pan = panRef.current
-    if (!pan || !view) return
+    const v = viewRef.current
+    if (!pan || !v) return
+    const scale = currentScale()
     const dpr = viewport.dpr
-    setCenter([
-      pan.center[0] - (event.clientX - pan.x) * dpr * view.mapping.scale[0],
-      pan.center[1] - (event.clientY - pan.y) * dpr * view.mapping.scale[1],
-    ])
+    const wanted: [number, number] = [
+      pan.center[0] - ((event.clientX - pan.x) * dpr) / (v.cropW * scale),
+      pan.center[1] - ((event.clientY - pan.y) * dpr) / (v.cropH * scale),
+    ]
+    applyView(zoomRef.current, layoutView(v.cropW, v.cropH, v.canvasW, v.canvasH, scale, wanted).center)
+  }
+  const onViewerPointerUp = (event: React.PointerEvent) => {
+    pointers.current.delete(event.pointerId)
+    pinchRef.current = null
+    panRef.current = null
+    setPanning(false)
+    // Lifting one finger of a pinch carries on as a drag with the other.
+    const [rest] = [...pointers.current.values()]
+    if (rest) startPan(rest.x, rest.y)
   }
   const onViewerDoubleClick = (event: React.MouseEvent) => {
     if (!view || cropMode || !ready) return
-    if (zoom !== 'fit') {
-      setZoom('fit')
-      return
-    }
-    const rect = containerRef.current!.getBoundingClientRect()
-    const x = (event.clientX - rect.left) * viewport.dpr
-    const y = (event.clientY - rect.top) * viewport.dpr
-    setCenter([view.mapping.origin[0] + x * view.mapping.scale[0], view.mapping.origin[1] + y * view.mapping.scale[1]])
-    setZoom(1)
+    if (zoomRef.current !== 'fit') return zoomCentered('fit')
+    zoomAt(Math.max(1, view.fit * 2), ...canvasPoint(event.clientX, event.clientY))
   }
 
   // ---------------------------------------------------------------------------
@@ -887,18 +1040,37 @@ export const RawEditor = () => {
                 {info.halfSize ? ` (${t('tools.raw.halfSizeShort')})` : ''}
               </span>
               <div className="ml-auto flex flex-wrap items-center gap-2">
-                <Segmented
-                  size="sm"
-                  label={t('tools.raw.zoom')}
-                  value={String(zoom)}
-                  onChange={(value) => setZoom(value === 'fit' ? 'fit' : (Number(value) as Zoom))}
-                  options={[
-                    { value: 'fit', label: t('tools.raw.fit') },
-                    { value: '0.5', label: '50%' },
-                    { value: '1', label: '100%' },
-                    { value: '2', label: '200%' },
-                  ]}
-                />
+                <div className="flex items-center gap-0.5" role="group" aria-label={t('tools.raw.zoom')}>
+                  <ToolButton size="sm" variant={zoom === 'fit' ? 'primary' : 'secondary'} onClick={() => zoomCentered('fit')} aria-pressed={zoom === 'fit'}>
+                    {t('tools.raw.fit')}
+                  </ToolButton>
+                  <ToolButton
+                    size="sm"
+                    variant="ghost"
+                    icon="mingcute:zoom-out-line"
+                    onClick={() => zoomCentered(currentScale() / 1.5)}
+                    disabled={zoom === 'fit'}
+                    aria-label={t('tools.raw.zoomOut')}
+                    title={t('tools.raw.zoomOut')}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => zoomCentered(1)}
+                    title={t('tools.raw.actualPixels')}
+                    className="w-12 rounded-md py-1 text-center text-xs tabular-nums text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-zinc-800"
+                  >
+                    {view ? `${Math.round(view.scale * 100)}%` : '–'}
+                  </button>
+                  <ToolButton
+                    size="sm"
+                    variant="ghost"
+                    icon="mingcute:zoom-in-line"
+                    onClick={() => zoomCentered(currentScale() * 1.5)}
+                    disabled={!!view && view.scale >= Math.max(MAX_ZOOM, view.fit) - 1e-6}
+                    aria-label={t('tools.raw.zoomIn')}
+                    title={t('tools.raw.zoomIn')}
+                  />
+                </div>
                 <ToolButton
                   size="sm"
                   variant={before ? 'primary' : 'secondary'}
@@ -935,6 +1107,9 @@ export const RawEditor = () => {
           onPointerUp={onViewerPointerUp}
           onPointerCancel={onViewerPointerUp}
           onDoubleClick={onViewerDoubleClick}
+          // Our pinch and drag instead of the browser's page zoom and scroll
+          // (vertical page scrolling still works while the image fits).
+          style={ready && !cropMode ? { touchAction: zoom === 'fit' ? 'pan-y' : 'none' } : undefined}
           onDragOver={(event) => {
             if (ready && Array.from(event.dataTransfer.types).includes('Files')) event.preventDefault()
           }}
@@ -1030,6 +1205,7 @@ export const RawEditor = () => {
             {[`${meta.camera_make} ${meta.camera_model}`.trim(), meta.lens?.Lens, metaLine].filter(Boolean).join('  ·  ')}
           </p>
         )}
+        {ready && <p className="text-xs text-gray-500 dark:text-gray-400">{t('tools.raw.zoomHint')}</p>}
         <label className="flex items-center gap-2 text-xs text-gray-600 dark:text-gray-400">
           <input
             type="checkbox"

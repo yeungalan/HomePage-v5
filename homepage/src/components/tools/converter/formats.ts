@@ -122,6 +122,12 @@ export const buildArgs = (input: string, output: string, inputExt: string, setti
         // mjpeg's scale: 2 (best) … 31 (worst).
         '-q:v',
         String(Math.round(31 - ((Math.min(100, Math.max(1, quality)) - 1) / 99) * 29)),
+        // The standard Huffman tables, not ones fitted to the image (ffmpeg's
+        // default, about 10–20 % smaller): fitting them crashes ffmpeg.wasm's
+        // tab at 4:4:4 (quality 90 and up), at the top quality, and for most
+        // images over about 7 megapixels, such as 12-megapixel iPhone photos.
+        '-huffman',
+        'default',
       )
       break
     }

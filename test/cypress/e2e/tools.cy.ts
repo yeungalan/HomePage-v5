@@ -2,14 +2,16 @@
  * The "Small tools" section of /projects and the tool pages under
  * /projects/tools (homepage/src/components/tools/):
  *
- *  - /projects lists the three tools and links to them.
+ *  - /projects lists the tools and links to them.
  *  - Each tool page renders its UI, and the arrow keys don't navigate away
  *    (KeyboardNav opts tool pages out).
  *  - The RAW editor is served cross-origin isolated (COOP/COEP), and the
  *    WebAssembly worker files it and the converter load are served from
  *    /vendor.
  *  - XMP presets imported into the RAW editor are kept in localStorage.
- *  - The converter queues dropped files.
+ *  - The converter queues dropped images and videos.
+ *  - The countdown timer counts down, finishes and keeps its timers.
+ *  - The speedometer turns (stubbed) GPS fixes into a speed and a track.
  *  - The PDF tool shows the pages of dropped PDFs, reorders them and downloads
  *    the merged file.
  *
@@ -22,6 +24,8 @@ const TOOLS = [
   { path: '/projects/tools/raw-editor', title: 'RAW Editor', control: 'Import XMP' },
   { path: '/projects/tools/image-converter', title: 'Image & Video Converter', control: 'Convert 0' },
   { path: '/projects/tools/pdf-merge', title: 'PDF Merge & Reorder', control: 'Download PDF' },
+  { path: '/projects/tools/timer', title: 'Countdown Timer', control: 'Start' },
+  { path: '/projects/tools/speedometer', title: 'GPS Speedometer', control: 'Start tracking' },
 ]
 
 const header = (headers: Record<string, string | string[]>, name: string) => [headers[name] ?? []].flat().join(', ')
@@ -194,6 +198,59 @@ describe('Small tools', () => {
     cy.contains('Saved merged.pdf: 4 page(s)').should('be.visible')
     cy.readFile('cypress/downloads/merged.pdf', 'binary').should((pdf: string) => {
       expect(pdf.startsWith('%PDF-')).to.equal(true)
+    })
+  })
+
+  it('counts a timer down, rings and keeps it after a reload', () => {
+    visitHydrated('/projects/tools/timer', {
+      onBeforeLoad(win) {
+        win.localStorage.removeItem('tools.timer.v1')
+      },
+    })
+    cy.get('input[aria-label="Minutes"]').type('{selectall}0')
+    cy.get('input[aria-label="Seconds"]').type('{selectall}1')
+    cy.get('input[aria-label="Seconds"]').should('have.value', '1')
+    cy.get('input[aria-label="Name"]').type('Tea')
+    cy.contains('button', /^Start$/).click()
+    cy.get('li[data-status="running"]').should('contain.text', 'Tea')
+    cy.get('li[data-status="done"]', { timeout: 6000 }).should('contain.text', 'Finished at')
+    cy.title().should('eq', "Time's up: Tea")
+    cy.reload()
+    cy.get('li[data-status="done"]').should('contain.text', 'Tea')
+  })
+
+  it('shows the speed and records the track from GPS fixes', () => {
+    visitHydrated('/projects/tools/speedometer', {
+      onBeforeLoad(win) {
+        win.localStorage.removeItem('tools.speedometer.track.v1')
+        // A fix every 200 ms, heading east at 10 m/s (36 km/h).
+        let n = 0
+        cy.stub(win.navigator.geolocation, 'watchPosition').callsFake((success: PositionCallback) =>
+          win.setInterval(() => {
+            n += 1
+            success({
+              timestamp: Date.now(),
+              coords: { latitude: 22.28, longitude: 114.15 + n * 0.00002, accuracy: 5, altitude: 12, altitudeAccuracy: null, heading: 90, speed: 10 },
+            } as GeolocationPosition)
+          }, 200),
+        )
+        cy.stub(win.navigator.geolocation, 'clearWatch').callsFake((id: number) => win.clearInterval(id))
+      },
+    })
+    cy.contains('button', 'GPX').should('be.disabled')
+    cy.contains('button', 'Start tracking').click()
+    cy.get('svg[aria-label^="Speed:"]').should('have.attr', 'aria-label', 'Speed: 36 km/h')
+    cy.contains('dl > div', 'Heading').should('contain.text', 'E 90°')
+    cy.contains('dl > div', 'Points')
+      .find('dd')
+      .should(($dd) => expect(Number($dd.text())).to.be.gte(3))
+    cy.contains('button', 'Pause').click()
+    cy.contains('button', 'Resume').should('be.visible')
+    cy.contains('button', 'GPX').should('be.enabled')
+    cy.get('.leaflet-overlay-pane path').should('have.length.at.least', 1)
+    // The track is kept in this browser (saved a few seconds after the last change).
+    cy.window({ timeout: 8000 }).should((win) => {
+      expect(JSON.parse(win.localStorage.getItem('tools.speedometer.track.v1') ?? 'null')?.segments?.[0]?.length).to.be.gte(3)
     })
   })
 })

@@ -149,6 +149,20 @@ const TOOL_DETAILS: Record<string, string[]> = {
     'Downloads one PDF with the pages in the chosen order. Pages are copied as they are, so text, fonts and images keep their quality.',
     'Encrypted PDFs cannot be merged.',
   ],
+  timer: [
+    'Countdown timers: set hours, minutes and seconds (up to 99 hours) with an optional name, or use a quick start from 1 minute to 1 hour.',
+    'Run several at once; each can be paused, resumed, given another minute, restarted or deleted, and shows when it ends.',
+    'When one finishes it plays a short alarm (Web Audio), vibrates on phones, shows "Time\'s up" in the tab title and sends a notification, through a service worker where the browser requires one (Chrome on Android).',
+    'Each timer stores the moment it ends, so it stays accurate in a background tab and keeps running across reloads; one that ran out while the page was closed shows when it finished.',
+  ],
+  speedometer: [
+    'Reads your position with the Geolocation API (high accuracy, so GPS where the device has it) and shows your speed on a dial, in km/h, mph, knots or m/s.',
+    'Uses the device\'s own speed reading when it gives one, else works it out from successive fixes; movement within the fixes\' uncertainty reads as standing still.',
+    'Records the track: top and average speed (over the time spent moving), distance, total and moving time, altitude, heading and accuracy. Fixes less accurate than a chosen limit are shown but not recorded.',
+    'Draws the route on a Leaflet map with OpenStreetMap tiles, coloured from blue (slow) to red (fast), with your position and its accuracy circle; it follows you, or fits the whole track.',
+    'Exports the track as GPX 1.1 (with speed and course), KML, GeoJSON or CSV.',
+    'Keeps the screen awake while tracking (Screen Wake Lock API), since browsers stop location updates on a locked screen. The track stays in the browser and is restored on the next visit.',
+  ],
 };
 
 export const toolMarkdown = (slug: string): MarkdownPage | null => {

@@ -30,6 +30,8 @@ const PAGES: { path: string; heading: RegExp }[] = [
   { path: '/projects/tools/raw-editor', heading: /^# RAW Editor$/m },
   { path: '/projects/tools/image-converter', heading: /^# Image & Video Converter$/m },
   { path: '/projects/tools/pdf-merge', heading: /^# PDF Merge & Reorder$/m },
+  { path: '/projects/tools/timer', heading: /^# Countdown Timer$/m },
+  { path: '/projects/tools/speedometer', heading: /^# GPS Speedometer$/m },
   { path: '/friends', heading: /^# Friends$/m },
   { path: '/goals', heading: /^# \d{4} Goals$/m },
   { path: '/world', heading: /^# Places I visited$/m },

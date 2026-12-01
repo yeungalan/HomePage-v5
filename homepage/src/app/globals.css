@@ -684,3 +684,11 @@
   outline: 2px solid var(--color-accent);
   outline-offset: 1px;
 }
+
+/* Speedometer map (TrackMap.tsx): OpenStreetMap tiles inverted for dark mode. */
+.dark .track-map .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9);
+}
+.dark .track-map .leaflet-container {
+  background: #18181b;
+}

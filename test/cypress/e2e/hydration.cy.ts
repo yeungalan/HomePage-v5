@@ -26,6 +26,8 @@ const ROUTES = [
   '/projects/tools/raw-editor',
   '/projects/tools/image-converter',
   '/projects/tools/pdf-merge',
+  '/projects/tools/timer',
+  '/projects/tools/speedometer',
   '/tags/homelab',
   '/world',
 ]

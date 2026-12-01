@@ -684,8 +684,9 @@ export const ImageConverter = () => {
                     </div>
                     {isVideo && trimOpen === item.id && (
                       <TrimEditor
+                        file={item.file}
                         src={item.sourceUrl}
-                        duration={item.probe?.duration ?? null}
+                        probe={item.probe}
                         trim={item.trim ?? { start: 0, end: null }}
                         disabled={converting}
                         onChange={(trim) => patch(item.id, { trim })}

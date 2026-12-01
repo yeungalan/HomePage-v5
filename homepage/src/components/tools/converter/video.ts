@@ -135,11 +135,13 @@ export const videoOutputName = (inputName: string, format: VideoFormat): string 
 
 export const formatDuration = (seconds: number): string => {
   if (!Number.isFinite(seconds) || seconds < 0) return '–'
-  const whole = Math.floor(seconds)
+  // Counted in tenths, so 2.3 doesn't come out as 2.2999… and show as 2.2.
+  const totalTenths = Math.floor(seconds * 10 + 1e-6)
+  const whole = Math.floor(totalTenths / 10)
   const h = Math.floor(whole / 3600)
   const m = Math.floor((whole % 3600) / 60)
   const s = whole % 60
-  const tenths = seconds < 60 ? `.${Math.floor((seconds - whole) * 10)}` : ''
+  const tenths = seconds < 60 ? `.${totalTenths % 10}` : ''
   return h ? `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}` : `${m}:${String(s).padStart(2, '0')}${tenths}`
 }
 

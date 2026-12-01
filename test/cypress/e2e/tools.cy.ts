@@ -151,8 +151,11 @@ describe('Small tools', () => {
     cy.get('#conv-resolution').should('have.value', '480')
     cy.contains('button', 'Convert 1').should('be.enabled')
     cy.contains('li', 'clip.webm').contains('button', 'Trim').click()
-    cy.contains('label', 'Start (seconds)').find('input').clear().type('0.5')
-    cy.contains('Keeping 0:00.5 to').should('be.visible')
+    // A strip of frames with a handle at each end; arrow keys move a handle by 0.1 s.
+    cy.get('[role=slider][aria-label="Start of the trim"]').should('have.attr', 'aria-valuenow', '0')
+    cy.get('[role=slider][aria-label="Start of the trim"]').type('{rightArrow}{rightArrow}{rightArrow}{rightArrow}{rightArrow}')
+    cy.get('[role=slider][aria-label="Start of the trim"]').should('have.attr', 'aria-valuenow', '0.5')
+    cy.contains('Keeping 0:00.5 to 0:01.0').should('be.visible')
     cy.contains('li', 'clip.webm').should('contain.text', '0:00.5–')
   })
 

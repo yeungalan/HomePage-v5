@@ -343,7 +343,6 @@ describe('Small tools', () => {
   it('types Cantonese into the text through a candidate window, like an input method', () => {
     visitHydrated('/projects/tools/cantonese-input', {
       onBeforeLoad(win) {
-        win.localStorage.removeItem('tools.cantonese.settings.v2')
         win.localStorage.removeItem('tools.cantonese.learned.v1')
       },
     })
@@ -390,17 +389,14 @@ describe('Small tools', () => {
     cy.get('[data-testid=cantonese-mode]').should('contain.text', 'Chinese')
 
     // Yale with tone marks.
-    cy.get('#cantonese-scheme').select('yale')
     text().type('néihhóu')
     options().first().should('contain.text', '你好')
     options().first().click()
     text().should('have.value', '你好你食咗飯未？唔該我abc ok.你好')
+    // Picked words are remembered, to come first next time.
     cy.window().should((win) => {
-      expect(JSON.parse(win.localStorage.getItem('tools.cantonese.settings.v2') ?? '{}').scheme).to.eq('yale')
-      // Picked words are remembered, to come first next time.
       expect(JSON.parse(win.localStorage.getItem('tools.cantonese.learned.v1') ?? '{}')['你好']).to.be.gte(2)
     })
-    cy.get('#cantonese-scheme').select('auto')
 
     // Place names by their English name, and the next word guessed from the one before.
     text().type('mongkok')
@@ -415,8 +411,6 @@ describe('Small tools', () => {
     })
     cy.contains('button', 'Copy').click()
     cy.get('@writeText').should('have.been.calledWith', '你好你食咗飯未？唔該我abc ok.你好')
-    cy.contains('button', /^Forget picked words/).click()
-    cy.window().should((win) => expect(win.localStorage.getItem('tools.cantonese.learned.v1')).to.eq(null))
     cy.contains('button', 'Copied').should('be.visible')
   })
 })

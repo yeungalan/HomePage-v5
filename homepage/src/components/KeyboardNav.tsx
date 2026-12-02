@@ -13,6 +13,10 @@ import { HEADER_MENU_CONFIG } from '@/data/navigation';
  * - Any key press switches into "keyboard mode": every visible button and link
  *   gets a small hint badge on its right edge. Typing that hint clicks it.
  *   Section links always use their number (1–7); everything else gets letters.
+ * - Letters are handed out once per page, over every control on it in page
+ *   order, not just the ones on screen. So a control keeps its letter however
+ *   far you scroll, and coming back to the page gives the same letters again.
+ *   Controls that appear later (an opened menu) take letters nobody holds yet.
  * - Moving or clicking the mouse, touching the screen or pressing Esc leaves
  *   keyboard mode.
  * - Post pages opt out entirely: there ← / → mean previous / next post (see
@@ -42,6 +46,12 @@ const CLICKABLE_SELECTOR = [
 /** How far the mouse must travel before we assume the user went back to it. */
 const MOUSE_EXIT_DISTANCE = 8;
 
+/**
+ * Spare letters set aside when a page is labelled, so controls that show up
+ * later (an opened menu) can get one without moving anyone else's.
+ */
+const SPARE_LABELS = 10;
+
 interface Hint {
   el: HTMLElement;
   label: string;
@@ -67,16 +77,24 @@ const isTypingTarget = (target: EventTarget | null) => {
   return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target.isContentEditable;
 };
 
+/** Every label `length` letters long, in ALPHABET order. */
+const wordsOf = (length: number): string[] =>
+  length === 0 ? [''] : wordsOf(length - 1).flatMap((word) => [...ALPHABET].map((c) => word + c));
+
 /**
  * Prefix-free hint labels (Vimium style): as many single letters as possible,
- * the rest two letters long using the remaining letters as prefixes.
+ * the rest two letters long using the remaining letters as prefixes (three
+ * and two letters once a page needs more than two-letter labels can give).
  */
 const makeLabels = (count: number): string[] => {
   const k = ALPHABET.length;
   if (count <= k) return ALPHABET.slice(0, count).split('');
-  const singles = Math.max(0, Math.floor((k * k - count) / (k - 1)));
-  const labels = ALPHABET.slice(0, singles).split('');
-  for (const prefix of ALPHABET.slice(singles)) {
+  let length = 1;
+  while (k ** (length + 1) < count) length++;
+  const short = wordsOf(length);
+  const singles = Math.min(short.length, Math.floor((k ** (length + 1) - count) / (k - 1)));
+  const labels = short.slice(0, singles);
+  for (const prefix of short.slice(singles)) {
     for (const c of ALPHABET) {
       if (labels.length >= count) return labels;
       labels.push(prefix + c);
@@ -93,11 +111,14 @@ const sectionPathOf = (el: HTMLElement): string | undefined => {
   return SECTIONS.includes(url.pathname) ? url.pathname : undefined;
 };
 
-const isVisible = (el: HTMLElement, rect: DOMRect) => {
-  if (rect.width === 0 || rect.height === 0) return false;
+/** Laid out and reachable, wherever it is on the page (decides who gets a letter). */
+const isRendered = (el: HTMLElement, rect: DOMRect) =>
+  rect.width > 0 && rect.height > 0 && !el.closest('[aria-hidden="true"], [inert]');
+
+/** On screen right now and not covered (decides whose badge is shown). */
+const isOnScreen = (el: HTMLElement, rect: DOMRect) => {
   if (rect.bottom <= 0 || rect.right <= 0) return false;
   if (rect.top >= window.innerHeight || rect.left >= window.innerWidth) return false;
-  if (el.closest('[aria-hidden="true"], [inert]')) return false;
   // Skip elements covered by something else (e.g. content under the header).
   const x = Math.min(Math.max(rect.left + rect.width / 2, 0), window.innerWidth - 1);
   const y = Math.min(Math.max(rect.top + rect.height / 2, 0), window.innerHeight - 1);
@@ -127,7 +148,40 @@ const opacityOf = (el: HTMLElement) => {
 const wrapsLink = (el: HTMLElement) =>
   !(el instanceof HTMLAnchorElement) && !!el.querySelector('a[href]');
 
-const collectHints = (): Hint[] => {
+/** The letters handed out on one page; kept until the page changes. */
+interface Labels {
+  pathname: string;
+  /** Every label this page may use; all of them are prefix-free together. */
+  pool: string[];
+  byElement: Map<HTMLElement, string>;
+}
+
+const emptyLabels = (pathname: string): Labels => ({ pathname, pool: [], byElement: new Map() });
+
+/**
+ * Give every lettered control on the page a label that stays put. The first
+ * pass labels them all in page order; later passes keep those labels and give
+ * newcomers spare ones, relabelling from scratch only when the spares run out.
+ */
+const assignLetters = (labels: Labels, controls: HTMLElement[]) => {
+  for (const el of labels.byElement.keys()) {
+    if (!el.isConnected) labels.byElement.delete(el);
+  }
+  const newcomers = controls.filter((el) => !labels.byElement.has(el));
+  if (newcomers.length === 0) return;
+
+  const taken = new Set(labels.byElement.values());
+  const spare = labels.pool.filter((label) => !taken.has(label));
+  if (newcomers.length <= spare.length) {
+    newcomers.forEach((el, i) => labels.byElement.set(el, spare[i]));
+    return;
+  }
+
+  labels.pool = makeLabels(controls.length + SPARE_LABELS);
+  labels.byElement = new Map(controls.map((el, i) => [el, labels.pool[i]]));
+};
+
+const collectHints = (labels: Labels): Hint[] => {
   const found: { el: HTMLElement; rect: DOMRect; section?: string }[] = [];
   document.querySelectorAll<HTMLElement>(CLICKABLE_SELECTOR).forEach((el) => {
     if (el.closest('[data-keyboard-nav-overlay]')) return;
@@ -138,17 +192,17 @@ const collectHints = (): Hint[] => {
     const outer = el.parentElement?.closest<HTMLElement>(CLICKABLE_SELECTOR);
     if (outer && !wrapsLink(outer)) return;
     const rect = el.getBoundingClientRect();
-    if (!isVisible(el, rect)) return;
+    if (!isRendered(el, rect)) return;
     found.push({ el, rect, section: sectionPathOf(el) });
   });
 
-  const letters = makeLabels(found.filter((f) => !f.section).length);
-  let next = 0;
-  return found.map(({ el, rect, section }) => ({
-    el,
-    label: section ? String(SECTIONS.indexOf(section) + 1) : letters[next++],
-    ...anchorOf(rect),
-  }));
+  assignLetters(labels, found.filter((f) => !f.section).map((f) => f.el));
+
+  return found.flatMap(({ el, rect, section }) => {
+    const label = section ? String(SECTIONS.indexOf(section) + 1) : labels.byElement.get(el);
+    if (!label || !isOnScreen(el, rect)) return [];
+    return [{ el, label, ...anchorOf(rect) }];
+  });
 };
 
 export function KeyboardNav() {
@@ -164,6 +218,7 @@ export function KeyboardNav() {
   state.current = { active, typed, hints, pathname };
   const mouseOrigin = useRef<{ x: number; y: number } | null>(null);
   const badges = useRef<(HTMLElement | null)[]>([]);
+  const labels = useRef<Labels>(emptyLabels(pathname));
 
   const exit = useCallback(() => {
     setActive(false);
@@ -270,11 +325,13 @@ export function KeyboardNav() {
       return;
     }
 
+    if (labels.current.pathname !== pathname) labels.current = emptyLabels(pathname);
+
     let frame = 0;
     let timer: ReturnType<typeof setTimeout> | undefined;
     const refresh = () => {
       cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => setHints(collectHints()));
+      frame = requestAnimationFrame(() => setHints(collectHints(labels.current)));
     };
     const refreshSoon = () => {
       clearTimeout(timer);

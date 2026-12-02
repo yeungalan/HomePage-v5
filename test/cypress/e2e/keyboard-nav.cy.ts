@@ -5,6 +5,7 @@
  *    pages where they keep meaning previous / next post.
  *  - Any key press shows hotkey hint badges on the right edge of every visible
  *    button and link; typing a hint clicks that control.
+ *  - A control keeps its letter however far the page is scrolled.
  *  - The badges stay attached to their element, and mouse / Esc hide them.
  *  - The hero social icons are real links across the whole circle, so both a
  *    mouse click and their hotkey open the profile.
@@ -54,6 +55,20 @@ const hintFor = ($el: JQuery<HTMLElement>) =>
       expect(badgesOn($el[0], [...$badges]), 'hint badge on the element').to.have.length(1)
     })
     .then(($badges) => Cypress.$(badgesOn($el[0], [...$badges])))
+
+/** The hint label on each post link that has a badge, by the link's href. */
+const postHints = (badges: HTMLElement[]) => {
+  const hints: Record<string, string> = {}
+  badges.forEach((badge) => {
+    const under = badge.ownerDocument.elementFromPoint(
+      parseFloat(badge.style.left) - 4,
+      parseFloat(badge.style.top)
+    )
+    const link = under?.closest('a[href^="/posts/"]')
+    if (link) hints[link.getAttribute('href')!] = badge.textContent ?? ''
+  })
+  return hints
+}
 
 describe('Keyboard navigation', () => {
   beforeEach(() => {
@@ -128,6 +143,29 @@ describe('Keyboard navigation', () => {
       const under = doc.elementFromPoint(x - 4, y)
       expect(under?.closest('a[href], button, [role="button"], [role="tab"], [role="menuitem"], summary'),
         `control under badge "${$badge.text()}"`).to.exist
+    })
+  })
+
+  it('keeps each control on the same letter while scrolling', () => {
+    visitReady('/posts')
+    showHints()
+    // Let the hints settle after the page's entry animations.
+    cy.wait(800)
+    cy.get(HINTS).then(($badges) => {
+      const before = postHints([...$badges])
+      expect(Object.keys(before).length, 'post hints before scrolling').to.be.greaterThan(1)
+
+      cy.window().then((win) => win.scrollTo(0, 300))
+      cy.get(HINTS).should(($scrolled) => {
+        const after = postHints([...$scrolled])
+        const kept = Object.keys(after).filter((href) => href in before)
+        // Letters used to be handed out over what was on screen, so one post
+        // leaving the top moved every letter below it.
+        expect(Object.keys(before).length - kept.length, 'posts scrolled out of view').to.be.greaterThan(0)
+        expect(Object.keys(after).length - kept.length, 'posts scrolled into view').to.be.greaterThan(0)
+        expect(kept.length, 'posts on screen before and after').to.be.greaterThan(0)
+        kept.forEach((href) => expect(after[href], `hint of ${href}`).to.equal(before[href]))
+      })
     })
   })
 

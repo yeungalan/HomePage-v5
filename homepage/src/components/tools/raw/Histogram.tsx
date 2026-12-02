@@ -35,7 +35,7 @@ export const computeHistogram = (pixels: Uint8Array): HistogramData => {
 }
 
 /**
- * Camera Raw style histogram: the three channels drawn additively, so their
+ * RGB histogram: the three channels drawn additively, so their
  * overlap reads as white, with clipping-warning toggles in the corners.
  */
 export const Histogram = ({

@@ -1,19 +1,19 @@
 /**
  * The RAW editor's develop settings: what each slider holds, its range and
- * default, modelled on Adobe Camera Raw (Process Version 2012 and later) so
- * that XMP sidecars and presets map onto them one to one (see xmp.ts).
+ * default, modelled on the XMP develop settings (crs:, process version 2012
+ * and later) so that XMP sidecars and presets map onto them one to one (see xmp.ts).
  */
 
 export const HSL_BANDS = ['Red', 'Orange', 'Yellow', 'Green', 'Aqua', 'Blue', 'Purple', 'Magenta'] as const
 export type HslBand = (typeof HSL_BANDS)[number]
 
-/** Hue (degrees) at the centre of each band, as in Camera Raw's colour mixer. */
+/** Hue (degrees) at the centre of each band of the XMP colour mixer. */
 export const HSL_CENTERS = [0, 30, 60, 120, 180, 240, 270, 300]
 
 /** Swatch colour of each band in the UI. */
 export const HSL_SWATCHES = ['#e5484d', '#f76b15', '#ffc53d', '#46a758', '#12a594', '#3e63dd', '#8e4ec6', '#d6409f']
 
-/** A tone-curve point in Camera Raw's 0–255 input/output scale. */
+/** A tone-curve point in the XMP 0–255 input/output scale. */
 export type CurvePoint = [number, number]
 
 export type CurveChannel = 'master' | 'red' | 'green' | 'blue'
@@ -34,7 +34,7 @@ export type WhiteBalanceMode =
   | 'flash'
   | 'custom'
 
-/** Camera Raw's white-balance presets. */
+/** The XMP white-balance presets. */
 export const WB_PRESETS: Partial<Record<WhiteBalanceMode, { temperature: number; tint: number }>> = {
   daylight: { temperature: 5500, tint: 10 },
   cloudy: { temperature: 6500, tint: 10 },
@@ -57,13 +57,13 @@ export interface Crop {
 export const FULL_CROP: Crop = { left: 0, top: 0, right: 1, bottom: 1, angle: 0 }
 
 /**
- * A profile look from an Adobe XMP: its colour tables (decoded and cached by
- * fingerprint in adobeTables.ts), its own parameters, and how strongly to
+ * A profile look from an XMP: its colour tables (decoded and cached by
+ * fingerprint in lookTables.ts), its own parameters, and how strongly to
  * apply them.
  */
 export interface Look {
   name: string
-  /** Camera Raw's profile UUID, to find the profile's own XMP in the library. */
+  /** The profile's UUID, to find the profile's own XMP in the library. */
   uuid?: string
   /** Table fingerprints and the crs property that referenced each (LookTable, RGBTable, …). */
   tables: { hash: string; property: string }[]
@@ -169,7 +169,7 @@ export interface SliderSpec {
   step: number
   /** Digits after the decimal point in the value box. */
   digits: number
-  /** CSS gradient for the track, Camera Raw style; neutral when absent. */
+  /** CSS gradient for the track (a colour scale); neutral when absent. */
   track?: string
 }
 
@@ -222,8 +222,8 @@ const ADDITIVE_KEYS = ['contrast', 'highlights', 'shadows', 'whites', 'blacks', 
 
 /**
  * The settings the photo renders with: its own plus the look's parameters,
- * added and scaled by the look's amount, as Camera Raw stacks a profile's
- * settings under the sliders. (The look's tone curve is composed in
+ * added and scaled by the look's amount, so a profile's settings sit under
+ * the sliders. (The look's tone curve is composed in
  * buildCurveLut.)
  */
 export const withLook = (s: DevelopSettings): DevelopSettings => {

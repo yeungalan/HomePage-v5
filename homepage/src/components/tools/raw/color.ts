@@ -5,7 +5,7 @@
  * White balance model. LibRaw renders the image in linear sRGB with the
  * camera's as-shot multipliers. A temperature/tint pair names an illuminant:
  * a point on the Planckian locus (Kim et al. cubic fit) moved off it by
- * Duv = tint / 3000, as in Adobe's DNG SDK (positive tint = a greener light,
+ * Duv = tint / 3000, as in the DNG reference code (positive tint = a greener light,
  * so the photo turns more magenta to compensate). Changing the white balance
  * multiplies each channel by illuminant(as shot) / illuminant(target).
  */
@@ -173,7 +173,7 @@ export const LUT_SIZE = 1024
 
 /**
  * A natural cubic spline through the points (x ascending, 0–255), sampled into
- * LUT_SIZE values in 0–1. Camera Raw draws its point curves the same way.
+ * LUT_SIZE values in 0–1, the usual way RAW editors draw point curves.
  */
 const splineLut = (points: CurvePoint[]): Float32Array => {
   const pts = [...points]
@@ -233,7 +233,7 @@ const splineLut = (points: CurvePoint[]): Float32Array => {
 }
 
 /**
- * Camera Raw's parametric curve, approximated: each region (split at 25, 50
+ * The XMP parametric curve, approximated: each region (split at 25, 50
  * and 75 %) bends the curve up or down with a smooth bump.
  */
 const parametricLut = (p: DevelopSettings['parametric']): Float32Array => {

@@ -11,8 +11,8 @@
  *     clarity) on luminance → profile RGB table → vibrance/saturation/HSL
  *   → curves → vignette → sRGB
  *
- * The two profile tables come from Adobe XMP looks (adobeTables.ts) and sit
- * where Adobe's DNG SDK applies them: the HSV look table after exposure and
+ * The two profile tables come from XMP looks (lookTables.ts) and sit
+ * where DNG processing applies them: the HSV look table after exposure and
  * before the tone curve, the RGB table after it.
  *
  * Tone is applied to luminance and carried to the colour as a ratio, so hues
@@ -202,7 +202,7 @@ vec3 lookEntry(int s, int h, int v) {
   return texelFetch(uLookTable, ivec3(s, h, v), 0).xyz;
 }
 
-// Adobe look table: interpolate the deltas at the pixel's hue (wrapping),
+// Profile look table: interpolate the deltas at the pixel's hue (wrapping),
 // saturation and value, then shift and scale it in HSV.
 vec3 applyLook(vec3 linear) {
   vec3 hsv = rgbToHsv6(max(uToProPhoto * max(linear, 0.0), 0.0));
@@ -269,7 +269,7 @@ vec3 rgbEntry(ivec3 i) {
   return texelFetch(uRgbTable, ivec3(i.z, i.y, i.x), 0).rgb;
 }
 
-// Adobe RGB table: tetrahedral interpolation in the table's own colour space.
+// Profile RGB table: tetrahedral interpolation in the table's own colour space.
 vec3 applyRgbTable(vec3 linear) {
   vec3 t = uRgbToTable * linear;
   vec3 clipped = clamp(t, 0.0, 1.0);

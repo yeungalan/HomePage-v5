@@ -1,9 +1,9 @@
 /**
- * Adobe "big tables": the colour lookup tables that Camera Raw / Lightroom
- * profiles and looks carry in XMP as `crs:Table_<fingerprint>`, referenced by
+ * Profile "big tables": the colour lookup tables that camera profiles and
+ * looks carry in XMP as `crs:Table_<fingerprint>`, referenced by
  * fingerprint from properties such as `crs:LookTable`.
  *
- * Encoding, as in Adobe's DNG SDK (dng_big_table): a little-endian binary
+ * Encoding, as in the DNG reference code (dng_big_table): a little-endian binary
  * stream, zlib-compressed after a 4-byte uncompressed size, then turned into
  * text with a Z85-like base-85 alphabet (little-endian 32-bit words, least
  * significant digit first; a final group of n characters holds n − 1 bytes).
@@ -31,7 +31,7 @@ export interface LookTable {
   srgbValue: boolean
 }
 
-export type TablePrimaries = 'sRGB' | 'Adobe' | 'ProPhoto' | 'P3' | 'Rec2020'
+export type TablePrimaries = 'sRGB' | 'opRGB' | 'ProPhoto' | 'P3' | 'Rec2020'
 export type TableGamma = 'linear' | 'sRGB' | '1.8' | '2.2' | 'Rec2020'
 
 export interface RgbTable {
@@ -46,9 +46,9 @@ export interface RgbTable {
   gamutExtend: boolean
 }
 
-export type AdobeTable = LookTable | RgbTable
+export type ProfileTable = LookTable | RgbTable
 
-const PRIMARIES: TablePrimaries[] = ['sRGB', 'Adobe', 'ProPhoto', 'P3', 'Rec2020']
+const PRIMARIES: TablePrimaries[] = ['sRGB', 'opRGB', 'ProPhoto', 'P3', 'Rec2020']
 const GAMMAS: TableGamma[] = ['linear', 'sRGB', '1.8', '2.2', 'Rec2020']
 
 /** Base-85 text → bytes. Characters outside the alphabet (whitespace) are skipped. */
@@ -179,7 +179,7 @@ const parseRgbTable = (view: DataView): RgbTable => {
 }
 
 /** Decode a `crs:Table_…` value. */
-export const decodeAdobeTable = async (encoded: string): Promise<AdobeTable> => {
+export const decodeProfileTable = async (encoded: string): Promise<ProfileTable> => {
   const packed = decodeBase85(encoded)
   if (packed.length < 6) throw new Error('table data is too short')
   const expected = (packed[0] | (packed[1] << 8) | (packed[2] << 16) | (packed[3] << 24)) >>> 0
@@ -195,20 +195,20 @@ export const decodeAdobeTable = async (encoded: string): Promise<AdobeTable> => 
 // ---------------------------------------------------------------------------
 // Cache: decoded tables by fingerprint, with their text for writing XMP again.
 
-const cache = new Map<string, { encoded: string; table: Promise<AdobeTable> }>()
+const cache = new Map<string, { encoded: string; table: Promise<ProfileTable> }>()
 
-export const loadAdobeTable = (hash: string, encoded: string): Promise<AdobeTable> => {
+export const loadProfileTable = (hash: string, encoded: string): Promise<ProfileTable> => {
   const hit = cache.get(hash)
   if (hit) return hit.table
-  const table = decodeAdobeTable(encoded)
+  const table = decodeProfileTable(encoded)
   cache.set(hash, { encoded, table })
   table.catch(() => cache.delete(hash))
   return table
 }
 
-export const encodedAdobeTable = (hash: string) => cache.get(hash)?.encoded
+export const encodedProfileTable = (hash: string) => cache.get(hash)?.encoded
 
-export const cachedAdobeTable = (hash: string) => cache.get(hash)?.table
+export const cachedProfileTable = (hash: string) => cache.get(hash)?.table
 
 // ---------------------------------------------------------------------------
 // Colour spaces of the tables, relative to the editor's linear sRGB.
@@ -221,7 +221,8 @@ const RGB_TO_XYZ: Record<TablePrimaries, Mat3> = {
     [0.2126729, 0.7151522, 0.072175],
     [0.0193339, 0.119192, 0.9503041],
   ],
-  Adobe: [
+  // opRGB (IEC 61966-2-5).
+  opRGB: [
     [0.5767309, 0.185554, 0.1881852],
     [0.2973769, 0.6273491, 0.0752741],
     [0.0270343, 0.0706872, 0.9911085],

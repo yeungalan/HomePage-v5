@@ -35,12 +35,12 @@ import { LibRawClient, as16Bit } from './libraw'
 import { PresetStorageError, createPreset, loadPresets, savePresets, type StoredPreset } from './presets'
 import { RawRenderer, WebGLUnavailableError, type DevelopUniforms, type ViewMapping } from './renderer'
 import { applyXmp, parseXmp, toLook, writeXmp, type ParsedLook, type ParsedXmp } from './xmp'
-import { cachedAdobeTable, encodedAdobeTable, loadAdobeTable } from './adobeTables'
+import { cachedProfileTable, encodedProfileTable, loadProfileTable } from './lookTables'
 
 /**
  * RAW viewer and editor: LibRaw (WebAssembly) decodes the file to 16-bit
  * linear RGB, a WebGL 2 shader develops it live, and the result exports as
- * JPEG/PNG/WebP plus an Adobe-compatible XMP sidecar. XMP files can be
+ * JPEG/PNG/WebP plus a standard XMP sidecar. XMP files can be
  * imported as presets, which stay in this browser's localStorage.
  */
 
@@ -170,8 +170,8 @@ const lookIsMissing = (look: ParsedLook) =>
 
 /**
  * Fill in a look's missing tables from the profiles in the library: by table
- * fingerprint, else the same profile by UUID, else by name. (Camera Raw
- * sidecars only reference the profile; the tables are in its own XMP.)
+ * fingerprint, else the same profile by UUID, else by name. (Sidecars
+ * only reference the profile; the tables are in its own XMP.)
  */
 const resolveLook = (look: ParsedLook, library: LibraryProfile[]): ParsedLook => {
   if (!lookIsMissing(look)) return look
@@ -247,7 +247,7 @@ export const RawEditor = () => {
 
   useEffect(() => setPresets(loadPresets()), [])
 
-  /** Imported profile/look XMPs (such as Adobe Vivid), usable as the photo's profile. */
+  /** Imported profile/look XMPs, usable as the photo's profile. */
   const libraryProfiles = useMemo<LibraryProfile[]>(
     () =>
       presets.flatMap((preset) => {
@@ -469,7 +469,7 @@ export const RawEditor = () => {
     if (!ready) return
     let cancelled = false
     const hashes = lookKey ? lookKey.split(',') : []
-    Promise.all(hashes.map((hash) => cachedAdobeTable(hash) ?? Promise.reject(new Error('missing table'))))
+    Promise.all(hashes.map((hash) => cachedProfileTable(hash) ?? Promise.reject(new Error('missing table'))))
       .then((tables) => {
         const renderer = rendererRef.current
         if (cancelled || !renderer) return
@@ -563,7 +563,7 @@ export const RawEditor = () => {
   /** Decode and cache a look's tables (those whose data is known). */
   const loadLookTables = async (look: ParsedLook) => {
     const known = look.tables.filter((table) => table.encoded)
-    await Promise.all(known.map((table) => loadAdobeTable(table.hash, table.encoded!)))
+    await Promise.all(known.map((table) => loadProfileTable(table.hash, table.encoded!)))
     if (known.length) setLoadedTables((set) => new Set([...set, ...known.map((table) => table.hash)]))
   }
 
@@ -620,7 +620,7 @@ export const RawEditor = () => {
     const parsed: ParsedLook = {
       ...look,
       amount: look.amount / 100,
-      tables: look.tables.map((table) => ({ ...table, encoded: encodedAdobeTable(table.hash) })),
+      tables: look.tables.map((table) => ({ ...table, encoded: encodedProfileTable(table.hash) })),
     }
     if (!lookIsMissing(parsed)) return
     const resolved = resolveLook(parsed, libraryProfiles)

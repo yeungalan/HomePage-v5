@@ -16,7 +16,7 @@ const CHANNEL_COLORS: Record<CurveChannel, string> = {
 }
 
 /**
- * Point curve editor in Camera Raw's 0–255 scale. Click to add a point, drag
+ * Point curve editor in the XMP 0–255 scale. Click to add a point, drag
  * to move it, double-click a point (or drag it off the side) to remove it.
  */
 export const CurveEditor = ({

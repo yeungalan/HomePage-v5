@@ -7,7 +7,7 @@
  */
 
 import type { Crop } from './develop'
-import { GAMMA_CODES, tableSpaceMatrices, type LookTable, type RgbTable } from './adobeTables'
+import { GAMMA_CODES, tableSpaceMatrices, type LookTable, type RgbTable } from './lookTables'
 import { LUT_SIZE } from './color'
 import { CONVERT_FRAGMENT, DEVELOP_FRAGMENT, FULLSCREEN_VERTEX } from './shaders'
 

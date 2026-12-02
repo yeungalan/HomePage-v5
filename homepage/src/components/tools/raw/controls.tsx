@@ -7,7 +7,7 @@ import { clsxm } from '@/lib/helper'
 import { clamp } from './develop'
 
 /**
- * A Camera Raw style slider: label and value on one line, the track below.
+ * A develop slider: label and value on one line, the track below.
  * Double-click the label or the track to reset it. `toPosition`/`fromPosition`
  * let the track move non-linearly (the temperature slider moves in mireds).
  */

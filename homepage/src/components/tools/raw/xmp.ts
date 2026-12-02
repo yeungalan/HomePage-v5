@@ -1,6 +1,6 @@
 /**
- * Adobe Camera Raw / Lightroom XMP: reading the develop settings out of a
- * sidecar or preset, and writing the editor's settings back as one.
+ * XMP develop settings: reading them out of a sidecar or preset, and writing
+ * the editor's settings back as one.
  *
  * Settings live in the `crs:` namespace, either as attributes of an
  * rdf:Description or as child elements (tone curves are rdf:Seq lists of
@@ -12,7 +12,7 @@
  * crops are turned with LibRaw's `flip` on the way in and out.
  */
 
-import { encodedAdobeTable } from './adobeTables'
+import { encodedProfileTable } from './lookTables'
 import {
   FULL_CROP,
   HSL_BANDS,
@@ -28,6 +28,8 @@ import {
   type WhiteBalanceMode,
 } from './develop'
 
+// The namespace URI is the format's identifier: it has to stay as it is for
+// other editors to read the files.
 const CRS = 'http://ns.adobe.com/camera-raw-settings/1.0/'
 
 const WB_NAMES: Record<string, WhiteBalanceMode> = {
@@ -138,7 +140,7 @@ const METADATA_KEYS = new Set([
   'HDREditMode',
 ])
 
-/** Camera Raw's defaults for settings this editor doesn't model: at these values they change nothing. */
+/** Defaults of the XMP settings this editor doesn't model: at these values they change nothing. */
 const UNMODELLED_DEFAULTS: Record<string, number> = {
   Sharpness: 40,
   SharpenRadius: 1,
@@ -166,7 +168,7 @@ export interface ParsedXmp {
   sensorCrop?: Crop | null
   /**
    * A profile look: its own parameters and colour tables. A table's data may
-   * be missing (Camera Raw sidecars only reference built-in profiles); it can
+   * be missing (sidecars only reference built-in profiles); it can
    * then come from that profile's own XMP in the library.
    */
   look?: ParsedLook
@@ -427,10 +429,10 @@ export const parseXmp = (text: string): ParsedXmp => {
   }
   CROP_KEYS.forEach((key) => handled.add(key))
 
-  // A profile look. In a profile/look file (Camera Raw's own profiles, such as
-  // Adobe Vivid) the whole file is the look: its settings are the look's
-  // parameters and its tables are at the top level. In a sidecar or preset the
-  // look is a crs:Look structure, with parameters and table references inside.
+  // A profile look. In a profile/look file (a profile's own XMP) the whole
+  // file is the look: its settings are the look's parameters and its tables
+  // are at the top level. In a sidecar or preset the look is a crs:Look
+  // structure, with parameters and table references inside.
   let look: ParsedLook | undefined
   const topTables = tableReferences(values)
   const isProfile = values.get('PresetType') === 'Look' || topTables.some((table) => table.encoded)
@@ -477,7 +479,7 @@ export const parseXmp = (text: string): ParsedXmp => {
     ignored.push(key)
   }
 
-  // A Lightroom preset's display name (crs:Name, an rdf:Alt list).
+  // A preset's display name (crs:Name, an rdf:Alt list).
   const name = lists.get('Name')?.find(Boolean) ?? values.get('Name') ?? undefined
   return { settings, whiteBalance, sensorCrop, look, isProfile, name, applied, ignored: [...new Set(ignored)] }
 }
@@ -567,7 +569,7 @@ const writeLook = (look: Look, pad: string) => {
   if (p.vignette?.amount) attrs.push(['PostCropVignetteAmount', signed(p.vignette.amount)])
   for (const table of look.tables) attrs.push([table.property, table.hash])
   for (const table of look.tables) {
-    const encoded = encodedAdobeTable(table.hash)
+    const encoded = encodedProfileTable(table.hash)
     if (encoded) attrs.push([`Table_${table.hash}`, encoded])
   }
   const inner = `${pad}  `
@@ -666,7 +668,7 @@ export const writeXmp = (settings: DevelopSettings, options: WriteXmpOptions = {
   const nameText = options.name
     ? `\n${pad}<crs:Name>\n${pad} <rdf:Alt>\n${pad}  <rdf:li xml:lang="x-default">${escapeXml(options.name)}</rdf:li>\n${pad} </rdf:Alt>\n${pad}</crs:Name>`
     : ''
-  // The profile look, as Camera Raw writes it in sidecars: a crs:Look
+  // The profile look, as sidecars carry it: a crs:Look
   // structure whose parameters carry the look's own settings, the table
   // references and, when known, the tables themselves.
   const lookText = settings.look ? writeLook(settings.look, pad) : ''
@@ -690,7 +692,7 @@ export const toLook = (parsed: ParsedLook): Look => ({
 
 /**
  * Apply a parsed XMP on top of the current settings. Only what the file sets
- * changes, as when applying a preset in Camera Raw.
+ * changes, as when applying a preset in any RAW editor.
  */
 export const applyXmp = (
   current: DevelopSettings,

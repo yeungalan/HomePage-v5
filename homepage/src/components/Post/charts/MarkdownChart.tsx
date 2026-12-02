@@ -9,11 +9,20 @@ interface MarkdownChartProps {
   source: string
 }
 
-function ChartError({ message, source }: { message: string; source: string }) {
+/** Shown in place of a chart or graph whose source can't be drawn, so one typo never blanks a post. */
+export function ChartError({
+  title = 'Chart could not be rendered',
+  message,
+  source,
+}: {
+  title?: string
+  message: string
+  source: string
+}) {
   return (
     <div className="not-prose my-6 rounded-xl border border-red-300 bg-red-50 p-4 text-sm dark:border-red-900/60 dark:bg-red-950/30">
       <p className="font-semibold text-red-700 dark:text-red-300">
-        Chart could not be rendered
+        {title}
       </p>
       <p className="mt-1 text-red-600 dark:text-red-400">{message}</p>
       <pre className="mt-2 max-w-full overflow-x-auto rounded-lg bg-red-100/70 p-2 text-xs text-red-800 dark:bg-red-900/30 dark:text-red-200">

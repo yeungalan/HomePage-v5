@@ -7,7 +7,7 @@ EDITED_DATE=2025-01-22T15:30:00Z
 TAG=React, JavaScript, Frontend, Tutorial
 CATEGORY=Web Development
 CATEGORY_CAPTION=Building modern web applications with React
-AI_SUMMARY=A test post that demonstrates the rich content the blog's Markdown renderer supports. The first half covers interactive charts written as fenced chart blocks with a JSON body: line charts built from shared labels or x/y points with optional smoothing and area fill, pie and donut charts built from labelled slices, and a draggable 3D globe that draws routes between named points. The second half covers LaTeX math rendered with KaTeX at build time: inline formulas in single dollar signs, centred display blocks, and fenced math blocks for aligned equations, piecewise functions and matrices, plus a Japanese grammar table built from an array with a one-sided brace and struck-out kana. It also shows math inside lists, tables and headings, escaping dollar signs, and red errors for invalid formulas. A quotes section covers blockquotes, icon callouts and nesting, and the post ends with an embedded photo.
+AI_SUMMARY=A test post that demonstrates the rich content the blog's Markdown renderer supports. It opens with interactive charts written as fenced chart blocks with a JSON body: line charts with optional smoothing and area fill, pie and donut charts, and a draggable 3D globe that draws routes between named points. Next come arrow graphs: sentences such as "A -> B -[label]-> C" in a fenced graph block become diagrams with labelled, thick, dotted or two-way arrows, rounded start and end boxes, decision diamonds and fan-out with "&", and inline code starting with "graph:" draws the arrows inside a sentence. The math section covers LaTeX rendered with KaTeX at build time: inline and display formulas, fenced math blocks, a Japanese grammar table, math inside lists, tables and headings, escaped dollar signs and errors for invalid formulas. It ends with blockquotes, icon callouts and an embedded photo.
 ### AUTOMATE FIELD END
 
 # Testing Post 2
@@ -106,6 +106,71 @@ toggle rotation. The route line itself stays fixed.
     { "from": "Taipei", "to": "Tokyo", "label": "Move to Japan" }
   ]
 }
+```
+
+## Graphs
+
+Draw a diagram by writing sentences with arrows. Put them in a fenced code
+block tagged `graph`, one sentence per line. A name that comes up again is the
+same box, so a later line can branch off an earlier one. Hover a box to light up
+its links.
+
+```graph
+title: Getting a student visa
+(Apply for the COE) -> Visa interview -[about 2 weeks]-> {Visa issued?}
+{Visa issued?} -[yes]-> (Fly to Tokyo)
+{Visa issued?} -[no]-> Apply for the COE
+```
+
+The arrow says which way a link points, and the sentence's order says what
+comes first, so `Tokyo <- Osaka` keeps Tokyo on the left with the arrowhead on
+it.
+
+| Write | Draws |
+| --- | --- |
+| `A -> B` or `A → B` | an arrow to B |
+| `A <- B` or `A ← B` | an arrow to A |
+| `A <-> B` or `A ↔ B` | arrows both ways |
+| `A -- B` | a plain line |
+| `A ==> B` or `A ⇒ B` | a thick arrow |
+| `A ..> B` or `A -.-> B` | a dotted arrow |
+| `A -[text]-> B` or `A -->\|text\| B` | an arrow with a label |
+
+Names can carry a shape: `Name` is a box, `(Name)` is a rounded start or end,
+and `{Name?}` is a diamond for a decision. `A -> B & C` links A to both B and C.
+Wrap a name in "double quotes" when it contains an arrow, and write `\n` for a
+line break inside a box.
+
+Graphs read left to right, and turn to top to bottom when the column is too
+narrow for that, as on a phone. A `direction:` line fixes the direction: `LR`,
+`RL`, `TB` or `BT`. Lines starting with `%%` are comments.
+
+```graph
+title: Home network
+direction: TB
+%% One sentence per link; "&" fans out.
+Internet <-> Router
+Router -> Switch
+Switch -> NAS & Server & Wi-Fi AP
+Server ==> Backup drive
+NAS ..> Backup drive
+```
+
+Chinese and Japanese names wrap on their own:
+
+```graph
+羽田空港 -[京急線]-> 品川 -[山手線]-> 澀谷 -> (新居)
+```
+
+### Inside a sentence
+
+Inline code that starts with `graph:` draws the arrows right in the paragraph.
+On arrival day the route was `graph: (Haneda) -[Keikyu]-> Shinagawa -[Yamanote]-> (Shibuya)`,
+and the paperwork after it went `graph: Residence card -> Ward office -> Bank & Phone`.
+The same arrows work here: `graph: Tokyo <-> Osaka`, `graph: Plan ==> Do ..> Review`.
+
+```markdown
+On arrival day the route was `graph: (Haneda) -[Keikyu]-> Shinagawa -[Yamanote]-> (Shibuya)`.
 ```
 
 ## Math (LaTeX)

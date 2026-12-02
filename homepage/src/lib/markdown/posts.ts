@@ -4,6 +4,7 @@
  * `postBody`, with its AUTOMATE FIELD block turned into front matter.
  */
 
+import { parseSentence, sentenceText } from '@/components/Post/graph/parse';
 import { parseMarkdownWithMetadata } from '@/components/Post/utils/markdownParser';
 import { SITE_CONFIG } from '@/constants/site';
 import { getPostBySlug, getPosts, getPostsByTag, type Post } from '@/lib/posts';
@@ -105,6 +106,8 @@ const splitCodeFences = (markdown: string) => {
 /** `<span data-icon="mingcute:…"></span>`, the posts' stand-in for emoji (see CLAUDE.md). */
 const ICON_SPAN = /[ \t]*<span\s+data-icon="[^"]*"\s*>\s*<\/span>[ \t]*/g;
 const IFRAME = /<iframe\b([^>]*)>[\s\S]*?<\/iframe>/gi;
+/** Inline graphs, `graph: A -> B` in backticks, drawn as arrows inside a sentence on the page. */
+const INLINE_GRAPH = /`graph\s*:\s*([^`\n]+)`/gi;
 
 const attribute = (attributes: string, name: string) =>
   new RegExp(`(?:^|\\s)${name}\\s*=\\s*"([^"]*)"`, 'i').exec(attributes)?.[1].replace(/&amp;/g, '&');
@@ -127,6 +130,9 @@ const cleanUpProse = (text: string) =>
       const src = attribute(attributes, 'src');
       return src ? link(attribute(attributes, 'title') || embedLabel(src), src) : '';
     })
+    // Inline graphs read as plain text with arrows: `Apply → Review —2 weeks→ Done`.
+    // (```graph blocks stay code blocks: their arrow sentences read fine as they are.)
+    .replace(INLINE_GRAPH, (_match, source: string) => sentenceText(parseSentence(source)))
     // Icons are decoration. Keep one space where one stood between words.
     .replace(ICON_SPAN, (match, offset: number, whole: string) => {
       const before = whole[offset - 1];

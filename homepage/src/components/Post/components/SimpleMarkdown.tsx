@@ -12,6 +12,7 @@ import rehypeAutolinkHeadings from 'rehype-autolink-headings'
 import rehypeRaw from 'rehype-raw'
 import rehypeKatex from 'rehype-katex'
 import { MarkdownChart } from '../charts'
+import { GraphBlock, InlineGraph, INLINE_GRAPH_PREFIX } from '../graph'
 
 // KaTeX ships its own stylesheet (and web fonts); without it the rendered
 // math is unstyled and the hidden MathML fallback shows up as duplicate text.
@@ -21,10 +22,10 @@ interface SimpleMarkdownProps {
   content: string
 }
 
-// Detects a ```chart fenced block by inspecting the <pre>'s child <code> node.
-// Used to strip the surrounding <pre> so the rendered chart isn't wrapped in
-// monospace/preformatted styling.
-function isChartNode(node: unknown): boolean {
+// Detects a ```chart or ```graph fenced block by inspecting the <pre>'s child
+// <code> node. Used to strip the surrounding <pre> so the rendered figure isn't
+// wrapped in monospace/preformatted styling.
+function isFigureNode(node: unknown): boolean {
   if (!node || typeof node !== 'object') return false
   const children = (node as { children?: unknown }).children
   if (!Array.isArray(children)) return false
@@ -32,7 +33,10 @@ function isChartNode(node: unknown): boolean {
     (child) => (child as { tagName?: string })?.tagName === 'code',
   ) as { properties?: { className?: unknown } } | undefined
   const className = codeNode?.properties?.className
-  return Array.isArray(className) && className.includes('language-chart')
+  return (
+    Array.isArray(className) &&
+    (className.includes('language-chart') || className.includes('language-graph'))
+  )
 }
 
 interface CodeProps {
@@ -188,6 +192,18 @@ export const SimpleMarkdown: React.FC<SimpleMarkdownProps> = ({ content }) => {
             if (!inline && match && match[1] === 'chart') {
               return <MarkdownChart source={String(children)} />
             }
+            // ```graph blocks hold arrow sentences (`A -> B -[label]-> C`).
+            if (!inline && match && match[1] === 'graph') {
+              return <GraphBlock source={String(children)} />
+            }
+            // Inline code starting with `graph:` draws the arrows inside the
+            // sentence. Fenced code always ends in a newline; inline code never
+            // has one, which keeps a plain ``` block that starts "graph:" as code.
+            const text = String(children)
+            const graphSource = text.replace(INLINE_GRAPH_PREFIX, '')
+            if (!match && !text.includes('\n') && graphSource !== text && graphSource.trim()) {
+              return <InlineGraph source={graphSource} />
+            }
             return !inline && match ? (
               <div className="relative max-w-full overflow-x-auto">
                 <SyntaxHighlighter
@@ -211,8 +227,8 @@ export const SimpleMarkdown: React.FC<SimpleMarkdownProps> = ({ content }) => {
           pre: (allProps) => {
             const node = (allProps as { node?: unknown }).node
             const { children, ...props } = stripNode(allProps)
-            // Charts are block elements already; don't wrap them in <pre>.
-            if (isChartNode(node)) {
+            // Charts and graphs are block elements already; don't wrap them in <pre>.
+            if (isFigureNode(node)) {
               return <>{children}</>
             }
             return (

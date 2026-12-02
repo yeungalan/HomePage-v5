@@ -650,7 +650,7 @@ export const zhHKTools: ToolMessages = {
     previousPage: '上一頁候選字詞',
     nextPage: '下一頁候選字詞',
     keysHint:
-      "在文字框輸入廣東話。空白鍵選取反白的字詞，1–9 按編號選字；← → 切換，- = 翻頁，Enter 保留輸入的字母，Esc 刪除字母。Shift 切換中英文。需要分隔音節時用 '。",
+      "在文字框輸入廣東話。空白鍵或 Enter 選取反白的字詞，1–9 按編號選字；← → 切換，- = 翻頁，Shift+Enter 保留輸入的字母，Esc 刪除字母。Shift 切換中英文。需要分隔音節時用 '。",
     copy: '複製',
     copied: '已複製',
     copyFailed: '無法複製，請自行選取文字再複製。',

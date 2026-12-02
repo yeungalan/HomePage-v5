@@ -376,14 +376,15 @@ describe('Small tools', () => {
     box().find('span.font-mono').should('have.text', 'deiheoi')
     // Esc drops the letters still being typed.
     text().type('{esc}').should('have.value', '你好你食咗飯未？唔該我')
-    // Enter keeps the letters as typed.
-    text().type('abc{enter}').should('have.value', '你好你食咗飯未？唔該我abc')
+    // Enter picks the highlighted candidate, as Space does; Shift+Enter keeps the letters as typed.
+    text().type('sikfaan{enter}').should('have.value', '你好你食咗飯未？唔該我食飯')
+    text().type('abc{shift}{enter}').should('have.value', '你好你食咗飯未？唔該我食飯abc')
     box().should('not.exist')
 
     // A tap of Shift switches to English and back.
     text().type('{shift}')
     cy.get('[data-testid=cantonese-mode]').should('contain.text', 'English')
-    text().type(' ok.').should('have.value', '你好你食咗飯未？唔該我abc ok.')
+    text().type(' ok.').should('have.value', '你好你食咗飯未？唔該我食飯abc ok.')
     box().should('not.exist')
     text().type('{shift}')
     cy.get('[data-testid=cantonese-mode]').should('contain.text', 'Chinese')
@@ -392,7 +393,7 @@ describe('Small tools', () => {
     text().type('néihhóu')
     options().first().should('contain.text', '你好')
     options().first().click()
-    text().should('have.value', '你好你食咗飯未？唔該我abc ok.你好')
+    text().should('have.value', '你好你食咗飯未？唔該我食飯abc ok.你好')
     // Picked words are remembered, to come first next time.
     cy.window().should((win) => {
       expect(JSON.parse(win.localStorage.getItem('tools.cantonese.learned.v1') ?? '{}')['你好']).to.be.gte(2)
@@ -410,7 +411,7 @@ describe('Small tools', () => {
       cy.stub(win.navigator.clipboard, 'writeText').as('writeText').resolves()
     })
     cy.contains('button', 'Copy').click()
-    cy.get('@writeText').should('have.been.calledWith', '你好你食咗飯未？唔該我abc ok.你好')
+    cy.get('@writeText').should('have.been.calledWith', '你好你食咗飯未？唔該我食飯abc ok.你好')
     cy.contains('button', 'Copied').should('be.visible')
   })
 })

@@ -648,7 +648,7 @@ export const enUSTools = {
     previousPage: 'Previous candidates',
     nextPage: 'More candidates',
     keysHint:
-      "Type Cantonese into the box. Space picks the highlighted candidate and 1–9 pick by number; ← → move, - = turn the page, Enter keeps the letters as typed, Esc drops them. Shift switches between Chinese and English. Separate syllables with ' where needed.",
+      "Type Cantonese into the box. Space or Enter picks the highlighted candidate and 1–9 pick by number; ← → move, - = turn the page, Shift+Enter keeps the letters as typed, Esc drops them. Shift switches between Chinese and English. Separate syllables with ' where needed.",
     copy: 'Copy',
     copied: 'Copied',
     copyFailed: "Couldn't copy: select the text and copy it yourself.",

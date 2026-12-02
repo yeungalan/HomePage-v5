@@ -13,9 +13,9 @@ import { ALL_FUZZY } from './romanization'
  * Cantonese input, as an input method in a text box: type romanized Cantonese
  * (Jyutping, Yale, Cantonese Pinyin, Sidney Lau or Hong Kong spelling) straight
  * into the text, and a candidate window pops up at the letters, like the input
- * methods of Windows and macOS: Space or a number picks, the arrows move,
- * - and = turn the page, Enter keeps the letters, Esc drops them, and a tap of
- * Shift switches between Chinese and English.
+ * methods of Windows and macOS: Space, Enter or a number picks, the arrows
+ * move, - and = turn the page, Shift+Enter keeps the letters, Esc drops them,
+ * and a tap of Shift switches between Chinese and English.
  *
  * The letters being typed (the composition) are ordinary text in the textarea,
  * so phone keyboards work as they do anywhere; a copy of the text behind it
@@ -251,9 +251,13 @@ export const CantoneseInput = () => {
 
   const punctuation = (char: string) => PUNCTUATION[char] ?? char
 
-  /** Keys handled while composing; true when the key was used up. */
+  /**
+   * Keys handled while composing; true when the key was used up. Space and
+   * Enter (a phone's return key, which may arrive as a line break) pick the
+   * highlighted candidate.
+   */
   const composingKey = (key: string): boolean => {
-    if (key === ' ') {
+    if (key === ' ' || key === 'Enter' || key === '\n') {
       if (!choices.length) {
         setStart(null)
         return false
@@ -283,9 +287,9 @@ export const CantoneseInput = () => {
       }
       switch (event.key) {
         case 'Enter':
-          // Keep the letters as they are.
           event.preventDefault()
-          setStart(null)
+          // Shift+Enter keeps the letters as they are; Enter picks.
+          if (event.shiftKey || !composingKey('Enter')) setStart(null)
           return
         case 'Escape':
           event.preventDefault()

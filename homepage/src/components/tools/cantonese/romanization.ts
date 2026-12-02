@@ -76,24 +76,39 @@ const SPELLINGS: Record<Scheme, { initials: Table; finals: Table }> = {
       yut: 'uet',
     },
   },
-  // The Hong Kong government's spelling of places and family names (Tsim Sha
-  // Tsui, Cheung, Kowloon): no tones, b/d/g written p/t/k, and several
-  // spellings for many sounds.
+  // Hong Kong spelling: the government's romanisation of places and family
+  // names (Tsim Sha Tsui, Cheung, Kowloon), which has no tones, writes b/d/g
+  // as p/t/k and long aa like short a, and has several spellings for many
+  // sounds, plus the way people write Cantonese in chat (mar, gum, jor).
   hk: {
-    initials: { b: 'p|b', d: 't|d', g: 'k|g', gw: 'kw', z: 'ch|ts|j', c: 'ch|ts', s: 's|sh', j: 'y' },
+    initials: { b: 'p|b', d: 't|d', g: 'k|g', gw: 'kw', z: 'ts|ch|j', c: 'ch|ts', s: 's|sh', j: 'y' },
     finals: {
-      aa: 'a|ah',
+      aa: 'a|ah|ar|aa',
       aai: 'ai|aai',
       aau: 'au|ow|aau',
+      aam: 'am|aam',
+      aan: 'an|aan',
+      aang: 'ang|aang',
+      aap: 'ap|aap',
+      aat: 'at|aat',
+      aak: 'ak|aak',
       au: 'au|ow',
-      ei: 'ei|ee|i',
-      o: 'o|oh|aw',
+      // Chat: gum (咁), sun (新), sup (十), mut (乜).
+      am: 'am|um',
+      an: 'an|un',
+      ap: 'ap|up',
+      at: 'at|ut',
+      e: 'e|eh',
+      ei: 'ei|ee|i|ay|ey',
+      i: 'i|ee',
+      ik: 'ik|ick|ek',
+      o: 'o|oh|or',
       oi: 'oi|oy',
       ou: 'o|ou',
-      oe: 'eu|oe',
-      // ong as in Hong Kong (香港).
-      oeng: 'eung|ong',
-      oek: 'euk',
+      oe: 'eu|oe|ur',
+      // ong as in Hong Kong (香港), eong as in Nam Cheong (南昌).
+      oeng: 'eung|eong|ong',
+      oek: 'euk|eok',
       oet: 'eut|ut',
       eoi: 'ui|eui',
       eon: 'un|eun',
@@ -105,15 +120,27 @@ const SPELLINGS: Record<Scheme, { initials: Table; finals: Table }> = {
       yu: 'u|ue|yu',
       yun: 'uen|un|yun',
       yut: 'uet|ut|yut',
+      // 唔 as m, mm or ng.
+      m: 'm|mm|ng',
     },
   },
 }
 
-/** Extra Hong Kong spellings of `si`, `zi`, `ci`: Sze, Tsz, Chi. */
-const hkExtraFinals = (initial: string, final: string) =>
-  final === 'i' && (initial === 'z' || initial === 'c' || initial === 's') ? ['z', 'ze'] : []
-
 const alternatives = (table: Table, key: string) => (table[key] ?? key).split('|')
+
+/**
+ * Hong Kong spellings that depend on the initial and final together: Sze,
+ * Tsz for si, zi, ci; Kwu for gu (古洞 Kwu Tung); and no y before i and yu
+ * (葉 Ip, 元 Un).
+ */
+const hkSpecial = (initial: string, final: string): string[] => {
+  const out: string[] = []
+  if (final === 'i' && initial === 's') out.push('sz', 'sze')
+  if (final === 'i' && (initial === 'z' || initial === 'c')) out.push('tsz', 'tsze')
+  if (final === 'u' && (initial === 'g' || initial === 'k')) out.push('kwu')
+  if (initial === 'j' && (final.startsWith('i') || final.startsWith('yu'))) out.push(...alternatives(SPELLINGS.hk.finals, final))
+  return out
+}
 
 /** Yale low tone: an h after the vowels, before any final consonant (néih, sihk, leuhng, ngh). */
 const yaleLow = (spelling: string) => {
@@ -134,42 +161,18 @@ export const spellSyllable = (syllable: string, scheme: Scheme): Spelling[] => {
   if (scheme === 'jyutping') return [{ text: syllable, low: false }]
   const [initial, final] = splitSyllable(syllable)
   const { initials, finals } = SPELLINGS[scheme]
-  const finalSpellings = [...alternatives(finals, final), ...(scheme === 'hk' ? hkExtraFinals(initial, final) : [])]
   const out: Spelling[] = []
   for (const i of alternatives(initials, initial)) {
-    for (const f of finalSpellings) {
+    for (const f of alternatives(finals, final)) {
       // Initial y before a final that starts with y (Jyutping jyu → Yale yu).
       const text = (i + f).replace(/^yy/, 'y')
       out.push({ text, low: false })
       if (scheme === 'yale') out.push({ text: yaleLow(text), low: true })
     }
   }
+  if (scheme === 'hk') for (const text of hkSpecial(initial, final)) out.push({ text, low: false })
   return out
 }
-
-const SUPERSCRIPT = '⁰¹²³⁴⁵⁶⁷⁸⁹'
-
-/**
- * A Jyutping reading (`nei5 hou2`) written in `scheme`, for showing under a
- * candidate: the first spelling of each syllable with its tone number (Sidney
- * Lau's as superscripts, Cantonese Pinyin's entering tones as 7, 8, 9), and no
- * tones in the Hong Kong spelling.
- */
-export const romanize = (jyutping: string, scheme: Scheme): string =>
-  jyutping
-    .split(' ')
-    .map((syllable) => {
-      const tone = Number(syllable.at(-1))
-      const base = syllable.slice(0, -1)
-      if (scheme === 'jyutping') return syllable
-      const spelling = spellSyllable(base, scheme)[0].text
-      if (scheme === 'hk') return spelling
-      if (scheme === 'lau') return spelling + SUPERSCRIPT[tone]
-      if (scheme === 'cpa' && /[ptk]$/.test(base)) return spelling + (tone === 1 ? 7 : tone === 3 ? 8 : tone === 6 ? 9 : tone)
-      if (scheme === 'yale') return (tone >= 4 ? yaleLow(spelling) : spelling) + tone
-      return spelling + tone
-    })
-    .join(' ')
 
 // ---------------------------------------------------------------------------
 // Fuzzy pronunciations
@@ -195,8 +198,9 @@ const RULES: Record<Exclude<FuzzyKind, 'tones' | 'typos'>, (initial: string, fin
     const out: Variant[] = []
     if (initial === 'ng') out.push(['', final, 0.3])
     if (initial === '' && VOWEL_START.test(final) && final !== 'ng') out.push(['ng', final, 0.5])
+    // 五 said m; 唔 typed ng (very common).
     if (initial === '' && final === 'ng') out.push(['', 'm', 0.3])
-    if (initial === '' && final === 'm') out.push(['', 'ng', 0.5])
+    if (initial === '' && final === 'm') out.push(['', 'ng', 0.15])
     return out
   },
   gw: (initial, final) => {
@@ -276,7 +280,7 @@ export interface Reading {
 }
 
 /** Cost of a spelling from another system when typing in `auto`, so Jyutping wins ties. */
-const AUTO_COST: Record<Scheme, number> = { jyutping: 0, yale: 0.3, cpa: 0.3, lau: 0.3, hk: 0.5 }
+const AUTO_COST: Record<Scheme, number> = { jyutping: 0, yale: 0.3, cpa: 0.3, lau: 0.3, hk: 0.4 }
 
 export type SpellingMap = Map<string, Reading[]>
 

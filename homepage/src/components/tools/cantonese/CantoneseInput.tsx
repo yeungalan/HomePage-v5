@@ -7,14 +7,7 @@ import { useTranslation } from '@/i18n'
 import { clsxm } from '@/lib/helper'
 import { Checkbox, Field, Notice, ProgressBar, Segmented, Select, ToolButton, ToolPanel } from '../ui'
 import { CantoneseEngine, parseDictionary, type Candidate } from './engine'
-import {
-  ALL_FUZZY,
-  FUZZY_KINDS,
-  SCHEME_CHOICES,
-  romanize,
-  type FuzzyOptions,
-  type SchemeChoice,
-} from './romanization'
+import { ALL_FUZZY, FUZZY_KINDS, SCHEME_CHOICES, type FuzzyOptions, type SchemeChoice } from './romanization'
 
 /**
  * Cantonese input, as an input method in a text box: type romanized Cantonese
@@ -28,11 +21,17 @@ import {
  * so phone keyboards work as they do anywhere; a copy of the text behind it
  * underlines them and gives the candidate window its position. The dictionary
  * (public/cantonese-dict.txt, from Rime Cantonese) is fetched when the page
- * opens; everything runs in the browser.
+ * opens, Hong Kong's street names (public/cantonese-streets.txt) after it.
+ * Words picked are remembered in this browser and come first next time.
+ * Everything runs in the browser.
  */
 
 const SETTINGS_KEY = 'tools.cantonese.settings.v2'
+const LEARNED_KEY = 'tools.cantonese.learned.v1'
 const DICTIONARY_URL = '/cantonese-dict.txt'
+const STREETS_URL = '/cantonese-streets.txt'
+/** Words remembered at most (the most picked are kept). */
+const MAX_LEARNED = 3000
 /** Candidates on a page of the candidate window (picked with 1–9). */
 const PAGE = 9
 
@@ -43,11 +42,9 @@ interface Settings {
   numberKeys: 'pick' | 'tones'
   /** , . ? ! and the like go in as ，。？！. */
   fullWidth: boolean
-  /** Show each candidate's pronunciation under it. */
-  readings: boolean
 }
 
-const DEFAULT_SETTINGS: Settings = { scheme: 'auto', fuzzy: ALL_FUZZY, numberKeys: 'pick', fullWidth: true, readings: true }
+const DEFAULT_SETTINGS: Settings = { scheme: 'auto', fuzzy: ALL_FUZZY, numberKeys: 'pick', fullWidth: true }
 
 const loadSettings = (): Settings => {
   try {
@@ -55,17 +52,24 @@ const loadSettings = (): Settings => {
     if (!saved || typeof saved !== 'object') return DEFAULT_SETTINGS
     const fuzzy = { ...ALL_FUZZY }
     for (const kind of FUZZY_KINDS) if (typeof saved.fuzzy?.[kind] === 'boolean') fuzzy[kind] = saved.fuzzy[kind]
-    const flag = (key: 'fullWidth' | 'readings') =>
-      typeof saved[key] === 'boolean' ? (saved[key] as boolean) : DEFAULT_SETTINGS[key]
     return {
       scheme: SCHEME_CHOICES.includes(saved.scheme) ? saved.scheme : DEFAULT_SETTINGS.scheme,
       fuzzy,
       numberKeys: saved.numberKeys === 'tones' ? 'tones' : 'pick',
-      fullWidth: flag('fullWidth'),
-      readings: flag('readings'),
+      fullWidth: typeof saved.fullWidth === 'boolean' ? saved.fullWidth : DEFAULT_SETTINGS.fullWidth,
     }
   } catch {
     return DEFAULT_SETTINGS
+  }
+}
+
+/** Words picked before (word → times), from this browser. */
+const loadLearned = (): Map<string, number> => {
+  try {
+    const saved = JSON.parse(localStorage.getItem(LEARNED_KEY) ?? '{}')
+    return new Map(Object.entries(saved ?? {}).filter((entry): entry is [string, number] => typeof entry[1] === 'number'))
+  } catch {
+    return new Map()
   }
 }
 
@@ -108,13 +112,26 @@ const readComposition = (text: string, caret: number, start: number | null) => {
   return letters
 }
 
-/** All of `text` converted: the sentence reading, or the first candidate again and again. */
-const convertAll = (engine: CantoneseEngine, text: string, { scheme, fuzzy }: Settings) => {
+/**
+ * All of `text` converted: a typed name, the sentence reading, or the first
+ * candidate again and again. `context` is the text before it.
+ */
+const convertAll = (
+  engine: CantoneseEngine,
+  text: string,
+  { scheme, fuzzy }: Settings,
+  context: string,
+  learned: ReadonlyMap<string, number>,
+) => {
   let out = ''
   let rest = text
   for (let guard = 0; rest.replace(/'/g, '').trim() && guard < 200; guard++) {
-    const { sentence, candidates } = engine.convert(rest, scheme, fuzzy, 1)
-    const pick = sentence ?? candidates[0]
+    const { names, sentence, candidates } = engine.convert(rest, scheme, fuzzy, {
+      limit: 1,
+      context: context + out,
+      learned,
+    })
+    const pick = names[0] ?? sentence ?? candidates[0]
     if (!pick) return out + rest
     out += pick.text
     rest = rest.slice(pick.consumed)
@@ -131,6 +148,9 @@ export const CantoneseInput = () => {
   const [loaded, setLoaded] = useState(false)
   const [status, setStatus] = useState<Status>('loading')
   const [engine, setEngine] = useState<CantoneseEngine | null>(null)
+  // Set once the street names are in the dictionary too, so candidates are redone.
+  const [streets, setStreets] = useState(false)
+  const [learned, setLearned] = useState<ReadonlyMap<string, number>>(() => new Map())
   const [attempt, setAttempt] = useState(0)
   const [text, setText] = useState('')
   const [caret, setCaret] = useState(0)
@@ -152,6 +172,7 @@ export const CantoneseInput = () => {
 
   useEffect(() => {
     setSettings(loadSettings())
+    setLearned(loadLearned())
     setLoaded(true)
   }, [])
 
@@ -161,6 +182,14 @@ export const CantoneseInput = () => {
       localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings))
     } catch {}
   }, [settings, loaded])
+
+  useEffect(() => {
+    if (!loaded) return
+    try {
+      if (learned.size) localStorage.setItem(LEARNED_KEY, JSON.stringify(Object.fromEntries(learned)))
+      else localStorage.removeItem(LEARNED_KEY)
+    } catch {}
+  }, [learned, loaded])
 
   // Fetch and read the dictionary.
   useEffect(() => {
@@ -172,8 +201,17 @@ export const CantoneseInput = () => {
       })
       .then((body) => {
         if (controller.signal.aborted) return
-        setEngine(new CantoneseEngine(parseDictionary(body)))
+        const dictionary = parseDictionary(body)
+        setEngine(new CantoneseEngine(dictionary))
         setStatus('ready')
+        // Street names next; the tool works without them.
+        fetch(STREETS_URL, { signal: controller.signal })
+          .then((response) => (response.ok ? response.text() : Promise.reject(new Error(`HTTP ${response.status}`))))
+          .then((streetText) => {
+            parseDictionary(streetText, dictionary)
+            setStreets(true)
+          })
+          .catch(() => {})
       })
       .catch(() => {
         if (!controller.signal.aborted) setStatus('error')
@@ -188,14 +226,25 @@ export const CantoneseInput = () => {
   }, [copyState])
 
   const composition = chinese ? readComposition(text, caret, start) : ''
+  // The text just before the composition: its last word helps guess the next.
+  const context = start !== null && composition ? text.slice(Math.max(0, start - 8), start) : ''
   const conversion = useMemo(
-    () => (engine && composition ? engine.convert(composition, settings.scheme, settings.fuzzy) : null),
-    [engine, composition, settings.scheme, settings.fuzzy],
+    () =>
+      engine && composition
+        ? engine.convert(composition, settings.scheme, settings.fuzzy, { context, learned })
+        : null,
+    // `streets` stands for the street names joining the dictionary.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [engine, composition, settings.scheme, settings.fuzzy, context, learned, streets],
   )
   const choices: Choice[] = useMemo(
     () =>
       conversion
-        ? [...(conversion.sentence ? [{ ...conversion.sentence, sentence: true }] : []), ...conversion.candidates]
+        ? [
+            ...conversion.names,
+            ...(conversion.sentence ? [{ ...conversion.sentence, sentence: true }] : []),
+            ...conversion.candidates,
+          ]
         : [],
     [conversion],
   )
@@ -216,8 +265,18 @@ export const CantoneseInput = () => {
     pendingCaret.current = nextCaret
   }
 
+  /** Remember the words picked, so they come first next time. */
+  const learn = (words: string[]) =>
+    setLearned((current) => {
+      const next = new Map(current)
+      for (const word of words) next.set(word, (next.get(word) ?? 0) + 1)
+      if (next.size <= MAX_LEARNED) return next
+      return new Map([...next].sort((a, b) => b[1] - a[1]).slice(0, MAX_LEARNED))
+    })
+
   const pick = (choice: Choice | undefined) => {
     if (!choice || start === null) return
+    learn(choice.words)
     // What the candidate didn't use stays as the composition (less any ').
     const rest = composition.slice(choice.consumed).replace(/^'+/, '')
     replace(start, start + composition.length, choice.text, rest)
@@ -226,7 +285,7 @@ export const CantoneseInput = () => {
   /** Commit the whole composition (its best reading), then `after`. */
   const commitAll = (after: string) => {
     if (start === null) return
-    const converted = engine ? convertAll(engine, composition, settings) : composition
+    const converted = engine ? convertAll(engine, composition, settings, context, learned) : composition
     replace(start, start + composition.length, converted + after)
   }
 
@@ -385,7 +444,6 @@ export const CantoneseInput = () => {
   const setFuzzy = (kind: (typeof FUZZY_KINDS)[number]) => (value: boolean) =>
     setSettings((current) => ({ ...current, fuzzy: { ...current.fuzzy, [kind]: value } }))
 
-  const displayScheme = settings.scheme === 'auto' ? 'jyutping' : settings.scheme
   const credit = t('tools.cantonese.credit').split('{{source}}')
   const markStart = composition && start !== null ? start : caret
   const textClass = 'px-4 py-3 text-lg leading-relaxed'
@@ -569,41 +627,28 @@ export const CantoneseInput = () => {
                         onMouseDown={(event) => event.preventDefault()}
                         onClick={() => pick(choice)}
                         className={clsxm(
-                          'flex flex-col items-start rounded-lg px-2 py-1 text-left',
+                          'flex items-baseline gap-1 rounded-lg px-2 py-1 text-left',
                           number === active
                             ? 'bg-accent text-white dark:text-zinc-900'
                             : 'text-gray-900 hover:bg-gray-100 dark:text-gray-100 dark:hover:bg-zinc-800',
                         )}
                       >
-                        <span className="flex items-baseline gap-1">
-                          <span
-                            className={clsxm('text-xs tabular-nums', number === active ? 'opacity-80' : 'text-gray-400')}
-                          >
-                            {index + 1}
-                          </span>
-                          <span lang="zh-HK" className="text-xl leading-snug">
-                            {choice.text}
-                          </span>
-                          {choice.sentence && (
-                            <span
-                              className={clsxm(
-                                'rounded px-1 text-[0.65rem] font-medium',
-                                number === active ? 'bg-white/25' : 'bg-accent/15 text-accent',
-                              )}
-                            >
-                              {t('tools.cantonese.sentence')}
-                            </span>
-                          )}
+                        <span
+                          className={clsxm('text-xs tabular-nums', number === active ? 'opacity-80' : 'text-gray-400')}
+                        >
+                          {index + 1}
                         </span>
-                        {settings.readings && choice.reading && (
+                        <span lang="zh-HK" className="text-xl leading-snug">
+                          {choice.text}
+                        </span>
+                        {choice.sentence && (
                           <span
                             className={clsxm(
-                              'max-w-[16rem] truncate pr-1 pl-3 text-[0.7rem]',
-                              number === active ? 'opacity-85' : 'text-gray-500 dark:text-gray-400',
-                              choice.fuzzy && 'italic',
+                              'rounded px-1 text-[0.65rem] font-medium',
+                              number === active ? 'bg-white/25' : 'bg-accent/15 text-accent',
                             )}
                           >
-                            {romanize(choice.reading, displayScheme)}
+                            {t('tools.cantonese.sentence')}
                           </span>
                         )}
                       </button>
@@ -712,11 +757,20 @@ export const CantoneseInput = () => {
                 label={t('tools.cantonese.fullWidth')}
                 description={t('tools.cantonese.fullWidthHint')}
               />
-              <Checkbox
-                checked={settings.readings}
-                onChange={(readings) => setSettings((current) => ({ ...current, readings }))}
-                label={t('tools.cantonese.readings')}
-              />
+            </div>
+
+            <div className="flex flex-col gap-1.5">
+              <p className="text-xs text-gray-500 dark:text-gray-400">{t('tools.cantonese.learnedHint')}</p>
+              <div>
+                <ToolButton
+                  size="sm"
+                  icon="mingcute:delete-2-line"
+                  disabled={!learned.size}
+                  onClick={() => setLearned(new Map())}
+                >
+                  {t('tools.cantonese.forget', { count: learned.size })}
+                </ToolButton>
+              </div>
             </div>
           </div>
         </ToolPanel>

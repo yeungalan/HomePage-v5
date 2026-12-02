@@ -633,9 +633,9 @@ export const jaJPTools: ToolMessages = {
     title: '広東語入力',
     metaTitle: 'オンライン広東語入力：粵拼（Jyutping）やイェール式で漢字を入力',
     keywords: '広東語入力, 広東語 IME, 粵拼, Jyutping, イェール式, 広東語 ローマ字, 広東語 漢字 変換, Cantonese input',
-    summary: '粵拼やイェール式などのローマ字で広東語を入力し、漢字をコピーできます。',
+    summary: '粵拼、イェール式、香港式のつづりで広東語を入力し、漢字をコピーできます。',
     description:
-      'テキストボックスに粵拼（Jyutping）、イェール式、教育学院式、シドニー・ラウ式、香港政府式（地名・姓）のローマ字で広東語を直接入力し、Windows や macOS の IME のように候補ウィンドウから漢字を選んでコピーできます。声調は省略でき、「懶音」（nei を lei、ngo を o、gwok を gok と発音）や小さな打ち間違いでも目的の語が見つかります。',
+      'テキストボックスに粵拼（Jyutping）、イェール式、教育学院式、シドニー・ラウ式、香港式（地名・人名・チャットのつづり）で広東語を直接入力し、Windows や macOS の IME のように候補ウィンドウから漢字を選んでコピーできます。声調は省略でき、懶音や小さな打ち間違いでも目的の語が見つかります。次の語は直前の語から予測され、地名・国名・都市名は英語名でも入力できます。',
     editorTitle: '広東語を入力',
     placeholder: 'ここに広東語を入力します（例：neihou、ngodeiheoisikfaan）。スペースで候補を確定します。',
     modeChinese: '中国語',
@@ -665,7 +665,7 @@ export const jaJPTools: ToolMessages = {
       yale: 'イェール式',
       cpa: '教育学院式（教院式）',
       lau: 'シドニー・ラウ式',
-      hk: '香港政府式（地名・姓）',
+      hk: '香港式（地名・人名・チャット）',
     },
     schemeExamples: {
       auto: '下のすべての方式を受け付けます。食い違うときは粵拼を優先します。',
@@ -673,7 +673,7 @@ export const jaJPTools: ToolMessages = {
       yale: 'néih hóu または neih5 hou2、jóu sàhn',
       cpa: 'nei5 hou2、dzou2 san4、sik9 faan6',
       lau: 'nei5 ho2、jo2 san4、sik6 faan6',
-      hk: 'Tsim Sha Tsui、Sham Shui Po、Cheung、Hong Kong（声調なし）',
+      hk: 'Tsim Sha Tsui、Cheung、nei gum yat dim ar、m goi（声調なし）',
     },
     fuzzy: 'あいまい検索',
     fuzzyHint: '近いつづりでも語が見つかります。完全に一致する候補が先に並びます。',
@@ -688,7 +688,7 @@ export const jaJPTools: ToolMessages = {
     },
     fuzzyExamples: {
       nl: 'lei hou → 你好',
-      ng: 'o → 我、m → 五',
+      ng: 'o → 我、ng → 唔',
       gw: 'gok gaa → 國家',
       coda: 'hoeng gon → 香港、bat → 北',
       vowels: 'fan → 飯、ho → 好、soei → 水',
@@ -704,7 +704,9 @@ export const jaJPTools: ToolMessages = {
     },
     fullWidth: '全角の句読点',
     fullWidthHint: '中国語モードでは , . ? ! が ，。？！ になります',
-    readings: '候補の下に読みを表示',
-    credit: '辞書と語の頻度は CanCLID の {{source}}（CC BY 4.0）によります。処理はすべてブラウザ内で行われ、入力内容はどこにも送信されません。',
+    learnedHint: '選んだ語は次から上位に表示されます。このブラウザ内にだけ記録されます。',
+    forget: '選んだ語を忘れる（{{count}}）',
+    credit:
+      '辞書は CanCLID の {{source}}（CC BY 4.0）によります。語の頻度には HKCanCor（CC BY 4.0）と CTCPC（CC0）、駅名には MTR のオープンデータ、通り名には OpenStreetMap（© OpenStreetMap contributors、ODbL）を使っています。処理はすべてブラウザ内で行われ、入力内容はどこにも送信されません。',
   },
 }

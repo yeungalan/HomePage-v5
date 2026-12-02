@@ -633,9 +633,9 @@ export const zhHKTools: ToolMessages = {
     title: '粵拼輸入法',
     metaTitle: '網上粵拼輸入法：用粵拼、耶魯拼音輸入廣東話中文字',
     keywords: '粵拼輸入法, 廣東話輸入法, 粵語拼音, 網上輸入法, 耶魯拼音, 劉錫祥拼音, 教院式拼音, 懶音, Cantonese input, Jyutping',
-    summary: '用粵拼、耶魯拼音等拼法輸入廣東話，再複製中文字。',
+    summary: '用粵拼、耶魯拼音或港式拼法輸入廣東話，再複製中文字。',
     description:
-      '在文字框直接用粵拼、耶魯拼音、教院式拼音、劉錫祥拼音或香港政府（地名、姓氏）拼法輸入廣東話，像 Windows 和 macOS 的輸入法一樣從候選視窗選字，然後複製文字。聲調可以省略；懶音（nei 讀成 lei、ngo 讀成 o、gwok 讀成 gok）和輕微的打錯字，一樣能找到想要的字詞。',
+      '在文字框直接用粵拼、耶魯拼音、教院式拼音、劉錫祥拼音或港式拼法（地名、姓名、聊天）輸入廣東話，像 Windows 和 macOS 的輸入法一樣從候選視窗選字，然後複製文字。聲調可以省略；懶音和輕微的打錯字一樣能找到想要的字詞，下一個字詞會按前一個字詞推測，地方、國家和城市也可以用英文名稱輸入。',
     editorTitle: '輸入廣東話',
     placeholder: '在這裏輸入廣東話，例如 neihou 或 ngodeiheoisikfaan，按空白鍵選字。',
     modeChinese: '中文',
@@ -665,7 +665,7 @@ export const zhHKTools: ToolMessages = {
       yale: '耶魯拼音',
       cpa: '教院式拼音',
       lau: '劉錫祥拼音（Sidney Lau）',
-      hk: '香港政府拼法（地名、姓氏）',
+      hk: '港式拼法（地名、姓名、聊天）',
     },
     schemeExamples: {
       auto: '接受以下所有拼法；兩者有衝突時以粵拼為準。',
@@ -673,7 +673,7 @@ export const zhHKTools: ToolMessages = {
       yale: 'néih hóu 或 neih5 hou2、jóu sàhn',
       cpa: 'nei5 hou2、dzou2 san4、sik9 faan6',
       lau: 'nei5 ho2、jo2 san4、sik6 faan6',
-      hk: 'Tsim Sha Tsui、Sham Shui Po、Cheung、Hong Kong（不標聲調）',
+      hk: 'Tsim Sha Tsui、Cheung、nei gum yat dim ar、m goi（不標聲調）',
     },
     fuzzy: '模糊配對',
     fuzzyHint: '相近的拼法也能找到字詞；完全相符的排在前面。',
@@ -688,7 +688,7 @@ export const zhHKTools: ToolMessages = {
     },
     fuzzyExamples: {
       nl: 'lei hou → 你好',
-      ng: 'o → 我、m → 五',
+      ng: 'o → 我、ng → 唔',
       gw: 'gok gaa → 國家',
       coda: 'hoeng gon → 香港、bat → 北',
       vowels: 'fan → 飯、ho → 好、soei → 水',
@@ -704,7 +704,9 @@ export const zhHKTools: ToolMessages = {
     },
     fullWidth: '全形標點',
     fullWidthHint: '中文模式下 , . ? ! 會輸入為 ，。？！',
-    readings: '在候選字詞下顯示讀音',
-    credit: '詞庫及字詞頻率來自 CanCLID 的 {{source}}（CC BY 4.0）。所有處理都在你的瀏覽器內進行，輸入的內容不會傳送到任何地方。',
+    learnedHint: '選過的字詞下次會排在前面，只會記在這個瀏覽器內。',
+    forget: '忘記選過的字詞（{{count}}）',
+    credit:
+      '詞庫來自 CanCLID 的 {{source}}（CC BY 4.0），字詞頻率另參考 HKCanCor（CC BY 4.0）及 CTCPC（CC0），港鐵站名來自港鐵開放數據，街道名稱來自 OpenStreetMap（© OpenStreetMap 貢獻者，ODbL）。所有處理都在你的瀏覽器內進行，輸入的內容不會傳送到任何地方。',
   },
 }

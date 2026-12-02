@@ -631,9 +631,9 @@ export const enUSTools = {
     title: 'Cantonese Input',
     metaTitle: 'Cantonese Input Online: Type Jyutping or Yale into Chinese Characters',
     keywords: 'Cantonese input, Cantonese input method, Jyutping input, Cantonese pinyin, type Cantonese online, Yale romanization, Sidney Lau, Cantonese keyboard, 粵拼輸入法, 廣東話輸入法',
-    summary: 'Type Cantonese in Jyutping, Yale or another romanization and copy the Chinese characters.',
+    summary: 'Type Cantonese in Jyutping, Yale or Hong Kong spelling and copy the Chinese characters.',
     description:
-      'Type Cantonese straight into the text box in Jyutping, Yale, Cantonese Pinyin, Sidney Lau or Hong Kong place-name spelling, pick the characters from a candidate window as in the input methods of Windows and macOS, then copy the text. Tones are optional, and lazy pronunciations (lei for nei, o for ngo, gok for gwok) and small typos still find the right words.',
+      'Type Cantonese straight into the text box in Jyutping, Yale, Cantonese Pinyin, Sidney Lau or the Hong Kong spelling of place names and chat, pick the characters from a candidate window as in the input methods of Windows and macOS, then copy the text. Tones are optional; lazy pronunciations and small typos still find the right words, the next word is guessed from the one before, and places, countries and cities can be typed by their English names.',
     editorTitle: 'Type Cantonese',
     placeholder: 'Type Cantonese here, e.g. neihou or ngodeiheoisikfaan, and press Space to pick.',
     modeChinese: 'Chinese',
@@ -663,7 +663,7 @@ export const enUSTools = {
       yale: 'Yale',
       cpa: 'Cantonese Pinyin (教院式)',
       lau: 'Sidney Lau',
-      hk: 'Hong Kong spelling (places, family names)',
+      hk: 'Hong Kong spelling (places, names, chat)',
     },
     schemeExamples: {
       auto: 'Reads every system below; Jyutping wins where two disagree.',
@@ -671,7 +671,7 @@ export const enUSTools = {
       yale: 'néih hóu or neih5 hou2, jóu sàhn',
       cpa: 'nei5 hou2, dzou2 san4, sik9 faan6',
       lau: 'nei5 ho2, jo2 san4, sik6 faan6',
-      hk: 'Tsim Sha Tsui, Sham Shui Po, Cheung, Hong Kong (no tones)',
+      hk: 'Tsim Sha Tsui, Cheung, nei gum yat dim ar, m goi (no tones)',
     },
     fuzzy: 'Fuzzy matching',
     fuzzyHint: 'Close spellings still find the word; exact matches come first.',
@@ -686,7 +686,7 @@ export const enUSTools = {
     },
     fuzzyExamples: {
       nl: 'lei hou → 你好',
-      ng: 'o → 我, m → 五',
+      ng: 'o → 我, ng → 唔',
       gw: 'gok gaa → 國家',
       coda: 'hoeng gon → 香港, bat → 北',
       vowels: 'fan → 飯, ho → 好, soei → 水',
@@ -702,9 +702,10 @@ export const enUSTools = {
     },
     fullWidth: 'Full-width punctuation',
     fullWidthHint: ', . ? ! become ，。？！ in Chinese mode',
-    readings: 'Show the pronunciation under candidates',
+    learnedHint: 'Words you pick come first next time. They are remembered in this browser only.',
+    forget: 'Forget picked words ({{count}})',
     credit:
-      'Dictionary and word frequencies from {{source}} by CanCLID (CC BY 4.0). Everything runs in your browser; nothing you type is sent anywhere.',
+      'Dictionary from {{source}} by CanCLID (CC BY 4.0), with word frequencies from HKCanCor (CC BY 4.0) and CTCPC (CC0), MTR station names (MTR open data) and street names (© OpenStreetMap contributors, ODbL). Everything runs in your browser; nothing you type is sent anywhere.',
   },
 }
 

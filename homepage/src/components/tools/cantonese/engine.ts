@@ -7,7 +7,9 @@
  * several syllables), then the dictionary is walked along it as a trie keyed
  * by toneless Jyutping. That gives the candidates for the start of the input
  * (words and characters to pick from), and the most likely reading of all of
- * it as a sentence (words chained by frequency, a unigram model).
+ * it as a sentence: words chained by how common each is and how likely it is
+ * after the word before it (a bigram model, starting from the word already
+ * before the input).
  */
 
 import {
@@ -42,15 +44,44 @@ export interface Dictionary {
   nodes: Map<string, TrieNode>
   /** Every toneless syllable in the dictionary. */
   syllables: Set<string>
+  /** A name in letters (an English place name: `mongkok`) → the words it stands for. */
+  names: Map<string, string[]>
+  /** word → the words likely to follow it → how much likelier (ln). */
+  followers: Map<string, Map<string, number>>
 }
 
 const DIGITS = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'
 const SCORE = new Map([...DIGITS].map((digit, index) => [digit, index]))
 
-/** Reads public/cantonese-dict.txt (format in scripts/jyutping-dict.mjs). */
-export const parseDictionary = (text: string): Dictionary => {
-  const nodes = new Map<string, TrieNode>()
-  const syllables = new Set<string>()
+export const emptyDictionary = (): Dictionary => ({
+  nodes: new Map(),
+  syllables: new Set(),
+  names: new Map(),
+  followers: new Map(),
+})
+
+/** Words, each followed by one digit (a score), as [word, value][]. */
+const scoredWords = (text: string): [string, number][] => {
+  const out: [string, number][] = []
+  let word = ''
+  for (const char of text) {
+    const value = SCORE.get(char)
+    if (value === undefined) word += char
+    else {
+      out.push([word, value])
+      word = ''
+    }
+  }
+  return out
+}
+
+/**
+ * Reads public/cantonese-dict.txt or public/cantonese-streets.txt (format in
+ * scripts/jyutping-dict.mjs) into `dictionary`.
+ */
+export const parseDictionary = (text: string, dictionary = emptyDictionary()): Dictionary => {
+  const { nodes, syllables, names, followers } = dictionary
+  const touched = new Set<TrieNode>()
   const node = (key: string) => {
     let found = nodes.get(key)
     if (!found) nodes.set(key, (found = { entries: null, more: false }))
@@ -60,6 +91,16 @@ export const parseDictionary = (text: string): Dictionary => {
     if (!line || line.startsWith('#')) continue
     const tab = line.indexOf('\t')
     if (tab < 0) continue
+    if (line.startsWith('@')) {
+      names.set(line.slice(1, tab), line.slice(tab + 1).split(' '))
+      continue
+    }
+    if (line.startsWith('>')) {
+      const next = new Map<string, number>()
+      for (const [word, bonus] of scoredWords(line.slice(tab + 1))) next.set(word, bonus / 4)
+      followers.set(line.slice(1, tab), next)
+      continue
+    }
     const reading = line.slice(0, tab)
     const parts = reading.split(' ')
     const bare = parts.map((part) => part.slice(0, -1))
@@ -68,18 +109,11 @@ export const parseDictionary = (text: string): Dictionary => {
     for (let length = 1; length < bare.length; length++) node(bare.slice(0, length).join(' ')).more = true
     const target = node(bare.join(' '))
     const entries = (target.entries ??= [])
-    let word = ''
-    for (const char of line.slice(tab + 1)) {
-      const score = SCORE.get(char)
-      if (score === undefined) word += char
-      else {
-        entries.push({ word, reading, tones, score })
-        word = ''
-      }
-    }
+    for (const [word, score] of scoredWords(line.slice(tab + 1))) entries.push({ word, reading, tones, score })
+    touched.add(target)
   }
-  for (const { entries } of nodes.values()) entries?.sort((a, b) => b.score - a.score)
-  return { nodes, syllables }
+  for (const target of touched) target.entries?.sort((a, b) => b.score - a.score)
+  return dictionary
 }
 
 // ---------------------------------------------------------------------------
@@ -162,7 +196,9 @@ const VOWELS = new Set('aeiouy')
 /**
  * Spellings one slip away from `text` (a letter left out, typed twice, swapped
  * with the next or wrong) with costs: a doubled letter is the cheapest slip,
- * and a vowel for another vowel is more likely than a random letter.
+ * and a vowel for another vowel is more likely than a random letter. A slip
+ * costs more than a common word's edge over a rarer one, so splitting
+ * what was typed oddly to reach common words doesn't beat reading it as typed.
  */
 const typoNeighbours = (text: string): Map<string, number> => {
   const out = new Map<string, number>()
@@ -172,17 +208,17 @@ const typoNeighbours = (text: string): Map<string, number> => {
   const n = text.length
   if (n < 2) return out
   // Insertions: a letter was left out.
-  for (let i = 0; i <= n; i++) for (const c of LETTERS) add(text.slice(0, i) + c + text.slice(i), 0.9)
+  for (let i = 0; i <= n; i++) for (const c of LETTERS) add(text.slice(0, i) + c + text.slice(i), 1.5)
   if (n < 3) return out
   for (let i = 0; i < n; i++) {
     // Deletions: a letter too many (cheap when it doubles its neighbour).
-    add(text.slice(0, i) + text.slice(i + 1), text[i] === text[i - 1] || text[i] === text[i + 1] ? 0.5 : 1)
+    add(text.slice(0, i) + text.slice(i + 1), text[i] === text[i - 1] || text[i] === text[i + 1] ? 0.8 : 1.6)
     // Substitutions: a wrong letter.
     for (const c of LETTERS) {
-      if (c !== text[i]) add(text.slice(0, i) + c + text.slice(i + 1), VOWELS.has(c) && VOWELS.has(text[i]) ? 0.8 : 1)
+      if (c !== text[i]) add(text.slice(0, i) + c + text.slice(i + 1), VOWELS.has(c) && VOWELS.has(text[i]) ? 1.3 : 1.6)
     }
     // Transpositions: two letters swapped.
-    if (i < n - 1 && text[i] !== text[i + 1]) add(text.slice(0, i) + text[i + 1] + text[i] + text.slice(i + 2), 0.7)
+    if (i < n - 1 && text[i] !== text[i + 1]) add(text.slice(0, i) + text[i + 1] + text[i] + text.slice(i + 2), 1.2)
   }
   return out
 }
@@ -192,19 +228,32 @@ const typoNeighbours = (text: string): Map<string, number> => {
 
 export interface Candidate {
   text: string
-  /** Jyutping of the words, with tones (`nei5 hou2`). */
+  /** Jyutping of the words, with tones (`nei5 hou2`); empty for a name typed in letters. */
   reading: string
   /** How much of the input it uses up: picking it removes `input.slice(0, consumed)`. */
   consumed: number
   /** It needed fuzzy matching (a lazy sound, another tone, a typo). */
   fuzzy: boolean
+  /** The words it's made of (a sentence has several). */
+  words: string[]
 }
 
 export interface Conversion {
-  /** Words and characters for the start of the input, best first. */
-  candidates: Candidate[]
+  /** Places whose name in letters is what was typed (mongkok → 旺角). */
+  names: Candidate[]
   /** The most likely reading of the whole input, when it's more than the first candidate. */
   sentence: Candidate | null
+  /** Words and characters for the start of the input, best first. */
+  candidates: Candidate[]
+}
+
+export interface ConvertOptions {
+  /** Most candidates to return. */
+  limit?: number
+  /** Text just before the input: its last word makes the words likely after it come first. */
+  context?: string
+  /** Words picked before, and how many times: they come first. */
+  learned?: ReadonlyMap<string, number>
 }
 
 interface Match {
@@ -216,7 +265,7 @@ interface Match {
 
 const MAX_WORD_SYLLABLES = 8
 /** Most fuzziness one word may have (costs add up over its syllables). */
-const MAX_COST = 2.6
+const MAX_COST = 3
 const NEAR_TONES = new Set(['25', '52', '36', '63', '46', '64'])
 /** ln of the dictionary's total uses: a word's probability is uses / total. */
 const LN_TOTAL = 19.8
@@ -228,6 +277,14 @@ const FUZZY_WEIGHT = 3
 const LITERAL_COST = 30
 /** Letters read at once. */
 const MAX_LETTERS = 72
+/** Sentences kept at each point of the input while they are built (beam search). */
+const BEAM = 8
+/** Words tried at each point of a sentence, per place they end. */
+const WORDS_PER_STEP = 24
+/** How far a word picked before moves up (ln), at most. */
+const MAX_LEARNED = 4
+/** Shortest typed name that brings up the places it begins (sing → Singapore). */
+const MIN_NAME_PREFIX = 4
 
 export class CantoneseEngine {
   private spellings: SpellingMap = new Map()
@@ -360,12 +417,40 @@ export class CantoneseEngine {
     return matches
   }
 
+  /** The last word of `context` that the dictionary knows as a word with followers. */
+  private lastWord(context: string | undefined): string | null {
+    if (!context) return null
+    const chars = [...context]
+    for (let length = Math.min(6, chars.length); length >= 1; length--) {
+      const word = chars.slice(chars.length - length).join('')
+      if (this.dictionary.followers.has(word)) return word
+    }
+    return null
+  }
+
+  /** Places whose name in letters is `letters`, or starts with it. */
+  private namesFor(letters: string, consumed: number): { exact: Candidate[]; partial: Candidate[] } {
+    const exact: Candidate[] = []
+    const partial: Candidate[] = []
+    if (letters.length < 3) return { exact, partial }
+    const make = (word: string): Candidate => ({ text: word, reading: '', consumed, fuzzy: false, words: [word] })
+    for (const word of this.dictionary.names.get(letters) ?? []) exact.push(make(word))
+    if (letters.length >= MIN_NAME_PREFIX) {
+      for (const [name, words] of this.dictionary.names) {
+        if (name.length > letters.length && name.startsWith(letters)) partial.push(...words.map(make))
+        if (partial.length >= 3) break
+      }
+    }
+    return { exact, partial: partial.slice(0, 3) }
+  }
+
   /** `input` read in romanization `choice` with the `fuzzy` matching kinds on. */
-  convert(input: string, choice: SchemeChoice, fuzzy: FuzzyOptions, limit = 200): Conversion {
+  convert(input: string, choice: SchemeChoice, fuzzy: FuzzyOptions, options: ConvertOptions = {}): Conversion {
+    const { limit = 200, context, learned } = options
     this.configure(choice, fuzzy)
     let letters = readLetters(input)
     const first = letters.findIndex((letter) => letter.char)
-    if (first < 0) return { candidates: [], sentence: null }
+    if (first < 0) return { names: [], candidates: [], sentence: null }
     // A long paste is read a part at a time (cut after a syllable where one
     // can be told apart), so typing stays quick.
     let cutoff = input.length
@@ -385,46 +470,46 @@ export class CantoneseEngine {
     // Characters before the first letter (punctuation, a character typed some
     // other way) go out with whatever is picked first.
     const lead = input.slice(0, letters[first].start).replace(new RegExp(SEPARATOR.source, 'g'), '')
+    const previous = this.lastWord(context)
+    const followers = this.dictionary.followers
+    const pairBonus = (before: string | null, word: string) => (before ? (followers.get(before)?.get(word) ?? 0) : 0)
+    const learnedBonus = (word: string) => {
+      const times = learned?.get(word)
+      return times ? Math.min(MAX_LEARNED, 1.2 * Math.log(1 + times)) : 0
+    }
 
     // How much each word costs in a sentence: −ln of its probability, less a
-    // bonus per extra syllable, plus its fuzziness.
+    // bonus per extra syllable and for words picked before, plus its fuzziness.
     const step = (match: Match) =>
       LN_TOTAL -
       match.entry.score / 3.5 -
       WORD_BONUS * (match.entry.tones.length - 1) +
-      FUZZY_WEIGHT * match.cost
+      FUZZY_WEIGHT * match.cost -
+      learnedBonus(match.entry.word)
 
-    // Best cost of reading everything from each letter to the end, from the
-    // back: the cheapest chain of words.
+    // The words starting at each letter, and the best cost of reading
+    // everything from each letter to the end (from the back, words on their
+    // own): how well a candidate fits the rest of the input.
     const matches: Match[][] = []
     const rest = new Array<number>(letters.length + 1).fill(Infinity)
-    const next: (Match | null)[] = []
     rest[letters.length] = 0
     for (let position = letters.length - 1; position >= first; position--) {
       matches[position] = this.matchesFrom(lattice, position)
       // Characters that aren't letters pass through for free; letters that no
       // syllable covers, at a price.
       rest[position] = rest[position + 1] + (letters[position].char ? LITERAL_COST : 0)
-      next[position] = null
-      for (const match of matches[position]) {
-        const total = step(match) + rest[match.to]
-        if (total < rest[position]) {
-          rest[position] = total
-          next[position] = match
-        }
-      }
+      for (const match of matches[position]) rest[position] = Math.min(rest[position], step(match) + rest[match.to])
     }
 
-    // Candidates for the start, by the best sentence each one begins (so a
-    // word that fits the rest of the input well comes first). One per word,
-    // with its best reading.
+    // Candidates for the start, by the best sentence each one begins and how
+    // likely it is after the text before it. One per word, with its best reading.
     const best = new Map<string, { match: Match; total: number }>()
     for (const match of matches[first]) {
-      const total = step(match) + rest[match.to]
+      const total = step(match) - pairBonus(previous, match.entry.word) + rest[match.to]
       const current = best.get(match.entry.word)
       if (!current || current.total > total) best.set(match.entry.word, { match, total })
     }
-    const candidates = [...best.values()]
+    const candidates: Candidate[] = [...best.values()]
       .sort((a, b) => a.total - b.total)
       .slice(0, limit)
       .map(({ match }) => ({
@@ -432,18 +517,68 @@ export class CantoneseEngine {
         reading: match.entry.reading,
         consumed: consumedAt(match.to),
         fuzzy: match.cost > 0,
+        words: [match.entry.word],
       }))
 
-    const words: Candidate[] = []
-    for (let position = first; position < letters.length; ) {
-      const match = next[position]
-      if (match) {
-        words.push({ text: match.entry.word, reading: match.entry.reading, consumed: 0, fuzzy: match.cost > 0 })
-        position = match.to
+    // The sentence: a beam search from the start, each word costing less
+    // when it's likely after the one before.
+    interface State {
+      cost: number
+      word: string | null
+      match: Match | null
+      /** Letter index the last step started at. */
+      from: number
+      back: State | null
+    }
+    const beams: Map<string, State>[] = letters.map(() => new Map())
+    beams.push(new Map())
+    beams[first].set(previous ?? '', { cost: 0, word: previous, match: null, from: -1, back: null })
+    const offer = (position: number, state: State) => {
+      const key = state.word ?? ''
+      const current = beams[position].get(key)
+      if (!current || current.cost > state.cost) beams[position].set(key, state)
+    }
+    for (let position = first; position < letters.length; position++) {
+      const states = [...beams[position].values()].sort((a, b) => a.cost - b.cost).slice(0, BEAM)
+      if (!states.length) continue
+      // The cheapest few words for each place they end.
+      const byEnd = new Map<number, { match: Match; cost: number }[]>()
+      for (const match of matches[position]) {
+        let list = byEnd.get(match.to)
+        if (!list) byEnd.set(match.to, (list = []))
+        list.push({ match, cost: step(match) })
+      }
+      const tried: { match: Match; cost: number }[] = []
+      for (const list of byEnd.values()) tried.push(...list.sort((a, b) => a.cost - b.cost).slice(0, WORDS_PER_STEP))
+      for (const state of states) {
+        for (const { match, cost } of tried) {
+          const word = match.entry.word
+          offer(match.to, {
+            cost: state.cost + cost - pairBonus(state.word, word),
+            word,
+            match,
+            from: position,
+            back: state,
+          })
+        }
+        offer(position + 1, {
+          cost: state.cost + (letters[position].char ? LITERAL_COST : 0),
+          word: null,
+          match: null,
+          from: position,
+          back: state,
+        })
+      }
+    }
+    const end = [...beams[letters.length].values()].sort((a, b) => a.cost - b.cost)[0]
+    const words: { text: string; reading: string; fuzzy: boolean; literal: boolean }[] = []
+    for (let state: State | null = end ?? null; state && state.from >= 0; state = state.back) {
+      if (state.match) {
+        const { entry, cost } = state.match
+        words.unshift({ text: entry.word, reading: entry.reading, fuzzy: cost > 0, literal: false })
       } else {
-        const letter = letters[position]
-        words.push({ text: input.slice(letter.start, letter.end), reading: '', consumed: 0, fuzzy: Boolean(letter.char) })
-        position++
+        const letter = letters[state.from]
+        words.unshift({ text: input.slice(letter.start, letter.end), reading: '', fuzzy: true, literal: Boolean(letter.char) })
       }
     }
     const sentence: Candidate = {
@@ -454,12 +589,28 @@ export class CantoneseEngine {
         .join(' '),
       consumed: cutoff,
       fuzzy: words.some((word) => word.fuzzy),
+      words: words.filter((word) => word.reading).map((word) => word.text),
     }
-    // Only offer the sentence when it reads every letter, and says more than
-    // the first candidate.
-    const unread = words.some((word) => !word.reading && /[a-z]/i.test(word.text))
-    const top = candidates[0]
-    const redundant = top && top.text === sentence.text && top.consumed === sentence.consumed
-    return { candidates, sentence: unread || redundant ? null : sentence }
+
+    // Names typed in letters (Mong Kok, Tokyo): what was typed, letters only.
+    const typed = input
+      .slice(letters[first].start, cutoff)
+      .normalize('NFD')
+      .toLowerCase()
+      .replace(/[^a-z]/g, '')
+    const names = this.namesFor(typed, cutoff)
+    // Names that begin with what was typed go after the first two candidates.
+    const shown = new Set([...names.exact.map((name) => name.text)])
+    const partial = names.partial.filter((name) => !shown.has(name.text))
+    const list = candidates.filter((candidate) => !shown.has(candidate.text) || candidate.consumed !== cutoff)
+    list.splice(2, 0, ...partial.filter((name) => !list.some((candidate) => candidate.text === name.text)))
+
+    // Only offer the sentence when it reads every letter. When it's one of the
+    // candidates (a single word), that candidate goes first instead.
+    const unread = words.some((word) => word.literal)
+    const same = list.findIndex((candidate) => candidate.text === sentence.text && candidate.consumed === sentence.consumed)
+    if (same > 0 && !unread) list.unshift(...list.splice(same, 1))
+    const offered = words.length > 0 && !unread && same < 0 && !shown.has(sentence.text)
+    return { names: names.exact, candidates: list, sentence: offered ? sentence : null }
   }
 }

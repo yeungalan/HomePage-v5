@@ -1,0 +1,5377 @@
+# Hong Kong street names for the Cantonese input tool, written by scripts/jyutping-dict.mjs from the street list
+# of Rime Cantonese (jyut6ping3.maps), readings from its characters. Data © OpenStreetMap contributors,
+# licensed under the Open Database License (ODbL) 1.0: https://opendatacommons.org/licenses/odbl/
+aa1 daa1 gaai1	鴉打街a
+aa1 daa2 gaai1	鴉打街k
+aa1 laan4 gaai1	鴉蘭街k
+aa3 bat1 nok6 dou6	亞畢諾道k
+aa3 gaai1 lou5 gaai1	亞皆老街k
+aa3 gaai1 lou5 gaai1 tin1 kiu4	亞皆老街天橋k
+aa3 gung1 gok2 gaai1	亞公角街a
+aa3 gung1 gok2 saan1 lou6	亞公角山路a
+aa3 gung1 gok3 gaai1	亞公角街k
+aa3 gung1 gok3 saan1 lou6	亞公角山路k
+aa3 gung1 ngaam4 cyun1 dou6	阿公岩村道a
+aa3 gung1 ngaam4 cyun1 lei5	阿公岩村里a
+aa3 gung1 ngaam4 dou6	阿公岩道a
+aa3 gung1 waan1 lou6	亞公灣路k
+aa3 lei4 bat1 ging3	亞厘畢徑k
+aa3 si6 lei4 dou6	亞士厘道k
+aan3 deon6 gaai1	晏頓街k
+aan3 gaa3 gaai1	晏架街k
+aap2 baa1 din1 gaai1	鴨巴甸街a
+aap2 lei6 zau1 daai6 gaai1	鴨脷洲大街a
+aap2 lei6 zau1 daai6 kiu4	鴨脷洲大橋a
+aap2 lei6 zau1 ging3	鴨脷洲徑a
+aap2 lei6 zau1 hoi2 pong4 dou6	鴨脷洲海旁道a
+aap2 lei6 zau1 kiu4 dou6	鴨脷洲橋道a
+aap2 zau1 dei6 zat1 bou6 dou6	鴨洲地質步道a
+aap3 baa1 din1 gaai1	鴨巴甸街k
+aap3 baa1 din6 gaai1	鴨巴甸街a
+aap3 lei6 zau1 daai6 gaai1	鴨脷洲大街k
+aap3 lei6 zau1 daai6 kiu4	鴨脷洲大橋k
+aap3 lei6 zau1 ging3	鴨脷洲徑k
+aap3 lei6 zau1 hoi2 pong4 dou6	鴨脷洲海旁道k
+aap3 lei6 zau1 kiu4 dou6	鴨脷洲橋道k
+aap3 zau1 dei6 zat1 bou6 dou6	鴨洲地質步道k
+aau1 bui3 waan1 gaai1	㘭背灣街k
+aau1 bui6 waan1 gaai1	㘭背灣街a
+aau2 bui3 waan1 gaai1	㘭背灣街a
+aau3 bui3 waan1 gaai1	坳背灣街k㘭背灣街a
+aau3 bui6 waan1 gaai1	坳背灣街a
+baa1 bing2 deon6 dou6	巴丙頓道k
+baa1 daan1 naa4 ging3	芭丹娜徑k
+baa1 daan1 no5 ging3	芭丹娜徑a
+baa1 fan1 dou6	巴芬道k
+baa1 fu3 gaai1	巴富街k
+baa1 kwik1 gaai1	巴掝街k
+baa1 lou6 si6 gaai1	巴路士街k
+baa1 sik1 dou6	巴色道k
+baa1 waak6 gaai1	巴掝街a
+baa1 wik6 gaai1	巴域街k
+baa3 mei5 lou6	壩尾路k
+baai2 faa1 gaai1	擺花街k
+baak3 dak1 gaai1	百得街k
+baak3 dak1 san1 gaai1	百德新街k
+baak3 faa1 lam4 lou6	百花林路k
+baak3 faa1 lou6	百花路k
+baak3 fuk1 dou6	百福道k
+baak3 jan1 daai6 dou6	伯恩大道k栢欣大道k
+baak3 lei6 gaai1	百利街k
+baak3 lok6 ging3	百樂徑k
+baak3 lou5 wui6 gaai1	百老匯街k
+baak3 luk6 ging3	百祿徑k
+baak3 ngok6 ging3	百樂徑a
+baak3 sing1 gok3 lou6	百勝角路a
+baak3 sing3 gok2 lou6	百勝角路a
+baak3 sing3 gok3 lou6	百勝角路k
+baak3 wo4 lou6	百和路k
+baak3 wo6 lou6	百和路a
+baak3 zi2 lei5	百子里k
+baak3 zoek3 gaai1	伯爵街k
+baak6 bat1 saan1 dou6	白筆山道k
+baak6 bou3 gaai1	白布街k
+baak6 gaa1 dou6	白加道k
+baak6 gaa1 lik6 gaai1	白加力街k
+baak6 gaa1 si6 gaai1	白加士街k
+baak6 gin3 si4 dou6	白建時道k
+baak6 hok6 ding1 gaai1	白鶴汀街k
+baak6 joeng4 gaai1	白楊街k
+baak6 joeng4 ging3	白楊徑k
+baak6 laan4 hin1 dou6	白蘭軒道k
+baak6 ngok6 haa5 zaan6 dou6	白顎下棧道a
+baak6 ngok6 haa6 zaan2 dou6	白顎下棧道a
+baak6 ngok6 haa6 zaan6 dou6	白顎下棧道k
+baak6 saa1 dou6	白沙道k
+baak6 saa1 saan1 lou6	白沙山路k
+baak6 saa1 waan1 gaai1	白沙灣街k
+baak6 sek6 toi4 lou6	白石臺路k
+baak6 sek6 wo1 san1 cyun1 lou6	白石窩新村路k
+baak6 tin4 baa3 gaai1	白田壩街k
+baak6 tin4 gaai1	白田街k
+baak6 wan4 gaai1	白雲街k
+baat3 daat6 gaai1	八達街k
+baat3 hoeng1 lou6	八鄉路k
+baat3 sin1 ling5 zi6 jin4 gaau3 juk6 ging3	八仙嶺自然教育徑k
+baau1 waa4 si6 dou6	包華士道k
+bak1 dai3 gaai1	北帝街k
+bak1 gaai1	北街k
+bak1 ging1 dou6	北京道k
+bak1 ging2 gaai1	北景街k
+bak1 gok2 cyun1 lei5	北角邨里a
+bak1 gok2 dou6	北角道a
+bak1 gok2 zeoi2 lou6	北角咀路a
+bak1 gok3 cyun1 lei5	北角邨里k
+bak1 gok3 dou6	北角道k
+bak1 gok3 zeoi2 lou6	北角咀路k
+bak1 gong2 aau1 lou6	北港㘭路k
+bak1 gong2 aau2 lou6	北港㘭路a
+bak1 gong2 aau3 lou6	北港㘭路a
+bak1 gong2 lou6	北港路k
+bak1 gung2 gaai1	北拱街k
+bak1 ho4 gaai1	北河街k
+bak1 hoi2 gaai1	北海街k
+bak1 hoi2 pong4 lou6	北海傍路k
+bak1 keoi1 daan1 ce1 zyu2 gon3 sin3	北區單車主幹綫k
+bak1 ngaam4 zaan2 dou6	北巖棧道a
+bak1 ngaam4 zaan6 dou6	北巖棧道k
+bak1 saan1 ging3	北山徑k
+bak1 se5 cat1 lei5	北社七里k
+bak1 se5 gaai1	北社街k
+bak1 se5 hau6 gaai1	北社後街k
+bak1 se5 hoi2 pong4 lou6	北社海傍路k
+bak1 se5 jat1 lei5	北社壹里k
+bak1 se5 ji6 lei5	北社二里k
+bak1 se5 luk6 lei5	北社六里k
+bak1 se5 ng5 lei5	北社五里k
+bak1 se5 saam1 lei5	北社三里k
+bak1 se5 sei3 lei5	北社四里k
+bak1 sing6 gaai1	北盛街k
+bak1 taam4 cung1 zi6 jin4 gaau3 juk6 ging3	北潭涌自然教育徑k
+bak1 taam4 lou6	北潭路k
+bak1 uk1 lou6	北屋路k
+ban1 gat1 dou6	賓吉道k
+ban1 hoi2 gaai1	濱海街k
+ban1 long4 waan1 lou6	檳榔灣路k
+ban2 laan4 gaai1	品蘭街k
+bat1 daa1 gaai1	畢打街a
+bat1 daa2 gaai1	畢打街k
+bat1 daa2 gaai1 haang4 ce1 seoi6 dou6	畢打街行車隧道a
+bat1 daa2 gaai1 hang4 ce1 seoi6 dou6	畢打街行車隧道a
+bat1 daa2 gaai1 hang6 ce1 seoi6 dou6	畢打街行車隧道a
+bat1 daa2 gaai1 hong4 ce1 seoi6 dou6	畢打街行車隧道a
+bat1 gaa3 saan1 dou6	筆架山道k
+bat1 gaai1	畢街k
+bat1 laai1 saan1 dou6	畢拉山道k
+bat1 laai1 saan1 ging3	畢拉山徑k
+bat1 si1 lou6	畢斯路k
+bat6 gaai1	弼街k
+bat6 zi2 wo1 gaai1	拔子窩街k
+bei1 lei6 gaai1	卑利街k
+bei1 lei6 si6 dou6	卑利士道k
+bei1 lou6 zaa3 gaai1	卑路乍街k
+bei2 ngaa1 dou6	比雅道a
+bei2 ngaa5 dou6	比雅道k
+bei3 lei6 gaai1	庇利街k
+bei3 lei6 gam1 gaai1	庇利金街k
+bik1 ceoi3 lou6	碧翠路k
+bik1 fung1 lou6	璧峰路k
+bik1 gaai1	碧街k
+bik1 ging2 lam4 lou6	碧景林路k
+bik1 hou4 jyun2 dai6 cat1 gaai1	碧豪苑第七街k
+bik1 hou4 jyun2 dai6 jat1 gaai1	碧豪苑第一街k
+bik1 hou4 jyun2 dai6 ji6 gaai1	碧豪苑第二街k
+bik1 hou4 jyun2 dai6 luk6 gaai1	碧豪苑第六街k
+bik1 hou4 jyun2 dai6 ng5 gaai1	碧豪苑第五街k
+bik1 hou4 jyun2 dai6 saam1 gaai1	碧豪苑第三街k
+bik1 hou4 jyun2 dai6 sei3 gaai1	碧豪苑第四街k
+bik1 jyu4 ging3	璧如徑k
+bik1 lai6 dou6	碧荔道k
+bik1 saa1 lou6	碧沙路k
+bik1 saan1 ging3	碧珊徑k
+bik1 seoi2 san1 cyun1 lou6	碧水新村路k
+bik1 sin1 tou4 lou6	碧仙桃路k
+bik1 tin4 gaai1	碧田街k
+bik1 uk1 cyun1 lou6	壁屋村路k碧屋村路k
+bik1 wan4 dou6	碧雲道k
+bin1 gaai3 dou6 lou6	邊界道路k
+bin1 ging2 dou6 lou6	邊境道路k
+bin1 ging2 lou6	邊境路k
+bin1 ning4 deon6 gaai1	邊寧頓街k
+bin3 aat3 hei3 lou6	變壓器路k
+bin6 mou5 kiu4	便母橋k
+bing1 cong2 lou6	冰廠路k
+bing2 gong1 lou6	丙岡路k
+bit1 faat3 dou6	必發道k
+bit1 gaa1 gaai1	必嘉街k
+bit1 gaa1 wai4	必嘉圍k
+bit1 lit6 ze2 si6 gaai1	必列者士街k
+bo1 dei6 lou6	波地路k
+bo1 ji5 do1 ging3	波爾多徑k
+bo1 lau2 lou6	波樓路a
+bo1 lau4 lou6	波樓路k
+bo1 lei4 gaai1	玻璃街k
+bo1 lo4 baa3 zi6 jin4 gaau3 juk6 ging3	菠蘿壩自然教育徑k
+bo1 lo4 ce4 ging3	菠蘿輋徑k
+bo1 lo4 ce4 lou6	菠蘿輋路k
+bo1 lou5 dou6	波老道k
+bo1 min2 ging3	坡面徑a
+bo1 min6 ging3	坡面徑k
+bo1 si1 fu3 gaai1	波斯富街k
+bok3 cyun4 gaai1	博泉街k
+bok3 cyun4 ging3	博泉徑k
+bok3 hok6 lei5	博學里k
+bok3 jin4 lou6	博研路k
+bok3 laam5 dou6	博覽道k
+bok3 laam5 dou6 dung1	博覽道東k
+bok3 laam5 dou6 zung1	博覽道中k
+bok3 laam5 dou6 zung3	博覽道中a
+bok3 laam5 sai1 lou6	博覽西路k
+bok3 man2 gaai1	博文街a
+bok3 man4 gaai1	博文街k
+bok3 mat6 gun2 dou6	博物館道k
+bok3 oi3 gaau1 wui6 cyu3	博愛交匯處k
+bok3 oi3 gaau1 wui6 cyu5	博愛交匯處a
+bok3 wai4 lou6	壆圍路k
+bok3 wai4 naam4 lou6	壆圍南路k
+bok3 wai4 sai1 lou6	壆圍西路k
+bok6 fu4 lam4 dou6	薄扶林道k
+bok6 fu4 lam4 seoi2 tong4 dou6	薄扶林水塘道k
+bong6 hong6	磅巷k
+bou2 dak1 gaai1	保德街k
+bou2 fai1 ging3	保輝徑k
+bou2 fung1 ging3	寶峰徑k
+bou2 fung1 lou6	寶豐路k
+bou2 fung1 toi4	寶豐台k
+bou2 gin6 lou6	保健路k
+bou2 haang1 ging3	寶坑徑k
+bou2 hoeng1 fong1	寶鄉坊k
+bou2 hoeng1 gaai1	寶鄉街k
+bou2 hoeng1 kiu4	寶鄉橋k
+bou2 hoeng1 lei5	寶鄉里k
+bou2 hong1 lou6	寶康路k
+bou2 jap1 lou6	寶邑路k
+bou2 jip6 gaai1	寶業街k
+bou2 kei4 lei6 gaai1	寶其利街k
+bou2 laak6 hong6	寶勒巷k
+bou2 lak6 hong6	寶勒巷a
+bou2 lam4 bak1 lou6	寶琳北路k
+bou2 lam4 lei5	寶琳里k
+bou2 lam4 lou6	寶琳路k
+bou2 lam4 naam4 lou6	寶琳南路k
+bou2 lei4 gaai1	寶梨街k
+bou2 leoi5 gaai1	堡壘街k
+bou2 leon4 gaai1	寶輪街k
+bou2 ling4 deon6 dou6	寶靈頓道k
+bou2 ling4 gaai1	寶靈街k
+bou2 loi4 gaai1	寶來街k
+bou2 lok6 fong1	寶樂坊k
+bou2 lyun4 ging3	寶聯徑k
+bou2 maa5 saan1 dou6	寶馬山道k
+bou2 man2 gaai1	寶文街a
+bou2 man4 gaai1	寶文街k
+bou2 ngaa1 lou6	寶雅路a
+bou2 ngaa5 lou6	寶雅路k
+bou2 ngok6 fong1	寶樂坊a
+bou2 ngong4 lou6	寶昂路k
+bou2 ning4 lei5	寶寧里k
+bou2 ning4 lou6	寶寧路k
+bou2 on1 dou6	保安道k
+bou2 on1 kiu4	寶安橋k
+bou2 peng4 lou6	保平路a
+bou2 ping4 lou6	保平路k寶坪路k
+bou2 pui3 gaai1	寶珮街k
+bou2 saan1 dou6	寶珊道k
+bou2 sek6 ging3	寶石徑k
+bou2 sek6 wu4 lou6	寶石湖路k
+bou2 seon6 lou6	寶順路k
+bou2 si6 ging3	保仕徑k
+bou2 sing4 gaai1	寶城街k
+bou2 syu6 lei5	寶樹里k
+bou2 taai3 gaai1	保泰街k
+bou2 wan4 dou6	寶雲道k
+bou2 wan4 ging3	寶雲徑k
+bou2 wan6 lou6	寶運路k
+bou2 wik6 lou6	寶域路k
+bou2 wing4 lou6	保榮路k
+bou2 wu4 dou6	寶湖道k
+bou2 wu4 lei5	寶湖里k
+bou3 doi6 ou3 cyun1 lou6	布袋澳村路k
+bou3 gaak3 zai2 lou6	布格仔路k
+bou3 gaak3 zi2 lou6	布格仔路a
+bou3 lik6 gaa3 gaai1	布力架街k
+bou3 lik6 ging3	布力徑k
+bou3 long5 gaai1	布朗街k
+bou3 si1 dou6	布思道k
+bui1 dou6 lou6	杯渡路k
+bui3 lou6 dou6	貝璐道k
+bui3 saa1 saan1 dou6	貝沙山道k
+bui3 saa1 saan1 ging3	貝沙山徑k
+bui3 saa1 waan1 dou6	貝沙灣道k
+buk6 bou3 waan1 dou6	瀑布灣道k
+bun1 haam4 dou6	般咸道k
+bun3 ceon1 jyun4 lou6	半春園路k
+bun3 saan1 gaai1	半山街k
+bun3 saan1 ging3	半山徑k
+bun6 saan1 ging3	畔山徑k
+bun6 tong4 ging3	畔塘徑k
+but3 din1 zaa3 saan1 gaau1 jau4 ging3	砵甸乍山郊遊徑k
+but3 din2 zaa3 gaai1	砵典乍街k
+but3 din6 zaa3 saan1 gaau1 jau4 ging3	砵甸乍山郊遊徑a
+but3 laan4 gaai1	砵蘭街k
+caa1 gun2 lei5	差館里k
+caa1 gun2 soeng5 gaai1	差館上街a
+caa1 gun2 soeng6 gaai1	差館上街a
+caa4 gwo2 ling5 daai6 gaai1	茶果嶺大街k
+caa4 gwo2 ling5 dou6	茶果嶺道k
+caai1 gun2 lei5	差館里a
+caai4 waan1 dou6	柴灣道k
+caai4 waan1 gok2 gaai1	柴灣角街a
+caai4 waan1 gok3 gaai1	柴灣角街k
+caak3 maa5 dak6 daai6 dou6	策馬特大道k
+caak6 jyu2 cung1 gaai1	鰂魚涌街k
+caak6 jyu2 cung1 syu6 muk6 jin4 zaap6 ging3	鰂魚涌樹木研習徑k
+caak6 jyu4 cung1 gaai1	鰂魚涌街a
+caak6 jyu4 cung1 syu6 muk6 jin4 zaap6 ging3	鰂魚涌樹木研習徑a
+caam3 syu6 gaai1	杉樹街k
+caang2 faa1 lou6	橙花路k
+caap3 ngai4 gon1 gaai1	插桅杆街k
+can1 jan4 gaai1	親仁街k
+can1 man4 gaai1	親民街k
+can4 dung1 lei5	陳東里k
+can4 kiu4	陳橋k
+can4 seoi6 kau4 lam4 mun5 zan1 kong3 lai6 gwong2 coeng4	陳瑞球林滿珍伉儷廣場k
+cang4 zeoi2 lou6	曾嘴路k
+cat1 bou2 gaai1	七寶街k
+cat1 haam4 dou6 bak1	漆咸道北k
+cat1 haam4 dou6 naam4	漆咸道南k
+cat1 haam4 ging3	漆咸徑k
+cat1 haam4 wai4	漆咸圍k
+cat1 zi2 mui1 dou6	七姊妹道a
+cat1 zi2 mui2 dou6	七姊妹道a
+cat1 zi2 mui6 dou6	七姊妹道a
+ce1 cong2 zyu2 lou6	車廠主路k
+ce1 gung1 miu2 lou6	車公廟路k
+ce1 ping4 gaai1	車坪街k
+ce1 zaam6 lou6	車站路k
+ce1 zaam6 waan4 wui4 lou6 bak1	車站環迴路北k
+ce1 zaam6 waan4 wui4 lou6 dung1	車站環迴路東k
+ce1 zaam6 waan4 wui4 lou6 naam4	車站環迴路南k
+ce4 ging3 duk1 lou6	輋徑篤路k
+cek3 cyu5 cyun1 dou6	赤柱村道k
+cek3 cyu5 daai6 gaai1	赤柱大街k
+cek3 cyu5 gong1 dou6	赤柱崗道k
+cek3 cyu5 hap6 dou6	赤柱峽道k
+cek3 cyu5 lin4 hap6 dou6	赤柱連合道k
+cek3 cyu5 san1 gaai1	赤柱新街k
+cek3 cyu5 si5 coeng4 dou6	赤柱市場道k
+cek3 cyu5 taan1 dou6	赤柱灘道k
+cek3 laap6 gok2 lou6	赤鱲角路a
+cek3 laap6 gok2 naam4 lou6	赤鱲角南路a
+cek3 laap6 gok3 lou6	赤鱲角路k
+cek3 laap6 gok3 naam4 lou6	赤鱲角南路k
+ceng1 bik1 gaai1	青碧街a
+ceng1 ceoi3 ging3	青翠徑a
+ceng1 cin1 gaai1	青芊街a
+ceng1 cung4 ging3	青松徑a
+ceng1 cung4 gun1 lou6	青松觀路a
+ceng1 cyun4 lou6	青荃路a
+ceng1 faat3 gaai1	青發街a
+ceng1 faat3 lei5	青發里a
+ceng1 fuk1 lei5	青福里a
+ceng1 ging3 lou6	青敬路a
+ceng1 gou1 lou6	青高路a
+ceng1 haa4 lei5	青霞里a
+ceng1 hang6 ging3	青杏徑a
+ceng1 ho4 fong1	青河坊a
+ceng1 hoi2 wai4	青海圍a
+ceng1 hong1 lou6	青康路a
+ceng1 hung4 lou6	青鴻路a
+ceng1 jan1 gaai1	青茵街a
+ceng1 ji1 bak1 ngon6 gung1 lou6	青衣北岸公路a
+ceng1 ji1 gaau1 wui6 cyu3	青衣交匯處a
+ceng1 ji1 hong4 wan6 lou6	青衣航運路a
+ceng1 ji1 lou6	青衣路a
+ceng1 ji1 sai1 bak1 gaau1 wui6 cyu3	青衣西北交匯處a
+ceng1 ji1 sai1 lou6	青衣西路a
+ceng1 ji1 sai3 saan1 ging3	青衣細山徑a
+ceng1 jik6 lou6	青亦路a
+ceng1 jin4 gaai1	青賢街a
+ceng1 jing4 lou6	青盈路a
+ceng1 jip6 gaai1	青葉街a
+ceng1 joeng4 gaai1	青楊街a
+ceng1 joeng4 lou6	青楊路a
+ceng1 jung4 gaai1	青榕街a
+ceng1 jung4 ging3	青榕徑a
+ceng1 koeng4 gaai1	青強街a
+ceng1 kwai4 ging3	青葵徑a
+ceng1 kwai4 gung1 lou6	青葵公路a
+ceng1 laam5 lou6	青欖路a
+ceng1 leon4 lou6	青麟路a
+ceng1 lin4 toi4	青蓮臺a
+ceng1 ling4 ging3	青菱徑a
+ceng1 long5 gung1 lou6	青朗公路a
+ceng1 luk6 gaai1	青綠街a
+ceng1 lung4 lou6	青龍路a
+ceng1 min4 ging3	青棉徑a
+ceng1 naam4 gaai1	青南街a
+ceng1 paak3 ging3	青柏徑a
+ceng1 saa1 gung1 lou6	青沙公路a
+ceng1 saan1 dou6	青山道a
+ceng1 saan1 fong1	青山坊a
+ceng1 saan1 gwan1 lou6	青山軍路a
+ceng1 saan1 zi2 ging3	青山寺徑a
+ceng1 san1 ging3	青新徑a
+ceng1 sin6 gaai1	青善街a
+ceng1 soeng6 lei5	青尚里a
+ceng1 soeng6 lou6	青尚路a
+ceng1 taai3 lou6	青泰路a
+ceng1 tin4 lou6	青田路a
+ceng1 tou4 ging3	青桃徑a
+ceng1 wan4 lou6	青雲路a
+ceng1 wu4 fong1	青湖坊a
+ceng1 wui6 gaai1	青匯街a
+ceng1 zau1 gaai1	青州街a
+ceng1 zeoi6 gon3 sin3	青嶼幹線a
+ceng1 zyun1 wai4 lou6	青磚圍路a
+ceoi3 cung4 lou6	翠松路k
+ceoi3 fuk1 lou6	翠福路k
+ceoi3 fung6 gaai1	翠鳳街k
+ceoi3 ging2 gaai1	翠景街k
+ceoi3 hang6 gaai1	翠杏街k
+ceoi3 hing1 gaai1	翠興街k
+ceoi3 hing3 gaai1	翠興街a
+ceoi3 jan1 gaai1	翠欣街k
+ceoi3 ji4 gaai1	翠怡街k
+ceoi3 kwan4 ging3	翠群徑k
+ceoi3 lam4 lou6	翠琳路k
+ceoi3 ling5 lei5	翠嶺里k
+ceoi3 ling5 lou6	翠嶺路k
+ceoi3 lok6 gaai1	翠樂街k
+ceoi3 lyun4 lou6	翠巒路k
+ceoi3 ngok6 gaai1	翠樂街a
+ceoi3 paak3 lou6	翠柏路k
+ceoi3 ping4 dou6	翠屏道k
+ceoi3 sin6 gaai1	翠善街k
+ceoi3 tin4 gaai1	翠田街k
+ceoi3 tong4 lou6	翠塘路k
+ceoi3 tung4 lei5	翠桐里k
+ceoi3 waa4 dou6	翠樺道k
+ceoi3 waan1 gaai1	翠灣街k
+ceoi3 wo4 lei5	翠和里k
+ceoi3 wo6 lei5	翠和里a
+ceoi3 zuk1 gaai1	翠竹街k
+ceoi4 can4 hei3 dou6	除塵器道k
+ceoi4 jim4 cit3 bei6 lou6	除鹽設備路k
+ceoi4 jim4 hai6 tung2 dou6	除鹽系統道k
+ceon1 fai1 dou6	春暉道k
+ceon1 fai1 toi4	春暉臺k
+ceon1 joeng1 gaai1	春秧街k
+ceon1 jyun4 gaai1	春園街k
+ceon1 sing1 gaai1	春勝街a
+ceon1 sing3 gaai1	春勝街k
+ceon1 tin4 gaai1	春田街k
+ceon4 fu2 gaai1	巡撫街k
+ceot1 seoi2 hau2 lou6	出水口路k
+ci4 hong4 lou6	慈航路k
+ci4 pong4 lou6	池旁路k
+ci4 waa4 lei5	慈華里k
+ci4 wan4 saan1 dou6	慈雲山道k
+cin1 kai1 hoi2 ngon6	千溪海岸k
+cin2 seoi2 waan1 dou6	淺水灣道k
+cing1 bik1 gaai1	青碧街k
+cing1 ceoi3 ging3	青翠徑k
+cing1 cin1 gaai1	青芊街k
+cing1 cung4 ging3	青松徑k
+cing1 cung4 gun1 lou6	青松觀路k
+cing1 cyun4 lou6	青荃路k
+cing1 faat3 gaai1	青發街k
+cing1 faat3 lei5	青發里k
+cing1 fuk1 lei5	青福里k
+cing1 fung1 gaai1	清風街k
+cing1 fung1 gaai1 tin1 kiu4	清風街天橋k
+cing1 ging3 lou6	青敬路k
+cing1 gou1 lou6	青高路k
+cing1 haa4 lei5	青霞里k
+cing1 hang6 ging3	青杏徑k
+cing1 hiu2 lou6	清曉路k
+cing1 ho4 fong1	青河坊k
+cing1 hoi2 wai4	青海圍k
+cing1 hong1 lou6	青康路k
+cing1 hung4 lou6	青鴻路k
+cing1 jan1 gaai1	青茵街k
+cing1 jau4 ging3	清攸徑k
+cing1 jau4 lou6	清攸路k
+cing1 ji1 bak1 ngon6 gung1 lou6	青衣北岸公路k
+cing1 ji1 gaau1 wui6 cyu3	青衣交匯處k
+cing1 ji1 gaau1 wui6 cyu5	青衣交匯處a
+cing1 ji1 hoeng1 si6 wui5 lou6	青衣鄉事會路a
+cing1 ji1 hoeng1 si6 wui6 lou6	青衣鄉事會路a
+cing1 ji1 hoi2 ban1 coeng4 long4	青衣海濱長廊a
+cing1 ji1 hoi2 ban1 zoeng2 long4	青衣海濱長廊a
+cing1 ji1 hong4 wan6 lou6	青衣航運路k
+cing1 ji1 lou6	青衣路k
+cing1 ji1 sai1 bak1 gaau1 wui6 cyu3	青衣西北交匯處k
+cing1 ji1 sai1 bak1 gaau1 wui6 cyu5	青衣西北交匯處a
+cing1 ji1 sai1 lou6	青衣西路k
+cing1 ji1 sai3 saan1 ging3	青衣細山徑k
+cing1 jik6 lou6	青亦路k
+cing1 jin4 gaai1	青賢街k
+cing1 jing4 lou6	青盈路k
+cing1 jip6 gaai1	青葉街k
+cing1 joeng4 gaai1	青楊街k
+cing1 joeng4 lou6	青楊路k
+cing1 jung4 gaai1	青榕街k
+cing1 jung4 ging3	青榕徑k
+cing1 jyu6 gaai1	清譽街k
+cing1 jyu6 ging3	菁裕徑k
+cing1 koeng4 gaai1	青強街k
+cing1 koeng5 gaai1	青強街a
+cing1 kwai4 ging3	青葵徑k
+cing1 kwai4 gung1 lou6	青葵公路k
+cing1 laam2 lou6	青欖路a
+cing1 laam5 lou6	青欖路k
+cing1 leon4 lou6	青麟路k
+cing1 lin4 toi4	青蓮臺k
+cing1 ling4 ging3	青菱徑k
+cing1 long5 gung1 lou6	青朗公路k
+cing1 luk6 gaai1	青綠街k
+cing1 lung4 lou6	青龍路k
+cing1 min4 ging3	青棉徑k
+cing1 mui2 gaai1	清梅街a
+cing1 mui4 gaai1	清梅街k
+cing1 naam4 gaai1	青南街k
+cing1 paak3 ging3	青柏徑k
+cing1 peng4 kiu4	清平橋a
+cing1 ping4 kiu4	清平橋k
+cing1 saa1 gung1 lou6	青沙公路k
+cing1 saan1 dou6	青山道k
+cing1 saan1 fong1	青山坊k
+cing1 saan1 gwan1 lou6	青山軍路k
+cing1 saan1 zi2 ging3	青山寺徑k
+cing1 sam1 gaai1	清心街k
+cing1 san1 ging3	青新徑k
+cing1 seoi2 waan1 dou6	清水灣道k
+cing1 seoi2 waan1 syu6 muk6 jin4 zaap6 ging3	清水灣樹木研習徑k
+cing1 sin6 gaai1	青善街k
+cing1 sing4 lou6	清城路k
+cing1 soeng6 lei5	青尚里k
+cing1 soeng6 lou6	青尚路k
+cing1 taai3 lou6	青泰路k
+cing1 tim4 gaai1	清甜街k
+cing1 tin4 lou6	青田路k
+cing1 tou4 ging3	青桃徑k
+cing1 waa4 gaai1	清華街k
+cing1 wan4 lou6	青雲路k
+cing1 wu4 fong1	青湖坊k
+cing1 wui6 gaai1	青匯街k
+cing1 zau1 gaai1	青州街k
+cing1 zeoi6 gon3 sin3	青嶼幹線k
+cing1 zyun1 wai4 lou6	青磚圍路k
+cing4 coeng4 dou6	呈祥道k
+cing4 jan2 lou6	情人路a
+cing4 jan4 lou6	情人路k
+cing4 lai6 lou6	澄麗路k
+cing4 peng4 gaai1	澄平街a
+cing4 ping4 gaai1	澄平街k
+ciu1 lung4 gaai1	昭隆街k
+ciu1 seon3 lou6	昭信路k
+ciu4 fai1 ging3	朝暉徑a
+ciu4 fai1 lou6	朝暉路a
+ciu4 gwong1 gaai1	朝光街a
+coek3 wan6 gaai1	卓運街k
+coeng1 ming4 gaai1	昌明街k
+coeng1 san1 lei5	昌新里k
+coeng1 sing6 ging3	昌盛徑k
+coeng1 taai3 gaai1	昌泰街k
+coeng1 waa4 gaai1	昌華街k
+coeng1 wing4 lou6	昌榮路k
+coeng3 daat6 lou6	暢達路k
+coeng3 ging2 lou6	暢景路k
+coeng3 haang4 dou6	暢行道a
+coeng3 haang4 lei5	暢行里a
+coeng3 hang4 dou6	暢行道a
+coeng3 hang4 lei5	暢行里a
+coeng3 hang6 dou6	暢行道a
+coeng3 hang6 lei5	暢行里a
+coeng3 hing1 lou6	暢興路k
+coeng3 hing3 lou6	暢興路a
+coeng3 hong4 dou6	暢行道a
+coeng3 hong4 lei5	暢行里a
+coeng3 hong4 lou6	暢航路k
+coeng3 jip6 lou6	暢業路k
+coeng3 lin4 lou6	暢連路k
+coeng3 seon6 lou6	暢順路k
+coeng3 tung1 dou6	暢通道k
+coeng3 tung1 dou6 naam4	暢通道南k
+coeng3 wan6 dou6	暢運道k
+coeng4 bak1 lou6	長北路a
+coeng4 cing1 gung1 lou6	長青公路a
+coeng4 cing1 seoi6 dou6	長青隧道a
+coeng4 daat6 lou6	長達路a
+coeng4 dung1 lou6	翔東路k
+coeng4 faat3 gaai1	長發街a
+coeng4 fai1 lou6	長輝路a
+coeng4 fu3 gaai1	長富街a
+coeng4 gang1 lei5	長庚里a
+coeng4 gin6 lou6	長健路a
+coeng4 gwai3 lou6	長貴路a
+coeng4 haang1 lou6	長坑路a
+coeng4 hong1 gaai1	長康街a
+coeng4 hou2 gaai1	長好街a
+coeng4 jan4 hong6	長仁巷a
+coeng4 ji6 gaai1	長義街a
+coeng4 jip6 gaai1	祥業街k
+coeng4 jyu6 gaai1	長裕街a
+coeng4 jyun4 lou6	長源路a
+coeng4 lai6 gaai1	長荔街a
+coeng4 lei6 gaai1	祥利街k
+coeng4 lik1 mei5 gaai1	長瀝尾街a
+coeng4 lok6 gaai1	長樂街a
+coeng4 lung4 gaai1	長隆街a
+coeng4 man4 dou6	祥民道k
+coeng4 mau6 gaai1	長茂街a
+coeng4 ning4 gaai1	長寧街a
+coeng4 on1 lei5	長安里a
+coeng4 saa1 daai6 kiu4	長沙大橋a
+coeng4 saa1 gaai1	長沙街a
+coeng4 saa1 waan1 dou6	長沙灣道a
+coeng4 saa1 waan1 ging3	長沙灣徑a
+coeng4 saan1 seoi6 dou6	長山隧道a
+coeng4 sek6 lou6	長碩路a
+coeng4 seon6 gaai1	長順街a
+coeng4 sing4 gaai1	長城街a
+coeng4 sing6 gaai1	長盛街a
+coeng4 tin1 naam4 lou6	翔天南路k
+coeng4 tin1 zung1 lou6	翔天中路k
+coeng4 tin1 zung3 lou6	翔天中路a
+coeng4 waan4 gaai1	長環街a
+coeng4 wo4 lei5	祥和里k
+coeng4 wo6 lei5	祥和里a
+coeng4 wong6 dou6	長旺道a
+coeng4 zau1 dung1 tai4 lou6	長洲東堤路a
+coeng4 zau1 gaau3 tong4 lou6	長洲教堂路a
+coeng4 zau1 ji1 jyun2 lou6	長洲醫院路a
+coeng4 zau1 saan1 ding2 dou6	長洲山頂道a
+coeng4 zau1 saan1 ding2 dou6 sai1	長洲山頂道西a
+coeng4 zau1 sai1 tai4 dou6	長洲西堤道a
+coeng4 zau1 tai2 juk6 lou6	長洲體育路a
+coeng4 zeon3 lou6	長俊路a
+coeng4 zi3 hong6	長智巷a
+coi2 faat3 gaai1	彩發街k
+coi2 fai1 gaai1	彩暉街k
+coi2 fung6 ging3	彩鳳徑k
+coi2 haa4 dou6	彩霞道k
+coi2 hei1 lou6	彩禧路k
+coi2 hing1 lei5	彩興里k
+coi2 hing1 lou6	彩興路k
+coi2 hing3 lei5	彩興里a
+coi2 hing3 lou6	彩興路a
+coi2 hung4 dou6	彩虹道k
+coi2 hung4 gaau1 wui6 cyu3	彩虹交匯處k
+coi2 hung4 gaau1 wui6 cyu5	彩虹交匯處a
+coi2 hung4 ging3	彩虹徑k
+coi2 ji4 lei5	彩頤里k
+coi2 jyun4 lou6	彩園路k
+coi2 ming4 gaai1	彩明街k
+coi2 saa1 gaai1	彩沙街k
+coi2 sek6 dou6	彩石道k
+coi2 sek6 lei5	彩石里k
+coi2 seon6 gaai1	彩順街k
+coi2 sing6 lei5	彩盛里k
+coi2 wan4 dou6	彩雲道k
+coi2 wing4 lei5	彩榮里k
+coi2 wing4 lou6	彩榮路k
+coi2 zoek2 gaai1	彩雀街a
+coi2 zoek3 gaai1	彩雀街k
+coi2 zuk1 gaai1	彩竹街k
+coi3 ji3 kiu4 lou6	蔡意橋路k
+cong2 fong2 lou6	廠房路a
+cong2 fong4 lou6	廠房路k
+cong2 ging2 lou6	廠景路k
+cong3 fu3 dou6	創富道k
+cong3 jip6 gaai1	創業街k
+cong3 san1 lou6	創新路k
+cou2 jyun4 gaai1	草園街k
+cou4 gung1 fong1	曹公坊k
+cou4 gung1 gaai1	曹公街k
+cuk1 sing1 dou6	束勝道a
+cuk1 sing3 dou6	束勝道k
+cung1 jip6 lou6	涌業路k
+cung1 mei5 lou6	涌美路k
+cung1 sing6 gaai1	涌盛街k
+cung4 guk1 ging3	松菊徑k
+cung4 jan4 lou6	松仁路k
+cung4 jat6 gaai1	松逸街k
+cung4 lam4 fai3 bou2 lik6 si2 ging3	松林廢堡歷史徑k
+cung4 lam4 ging3	叢林徑k
+cung4 ling4 ging3	松齡徑k
+cung4 ling5 lei5	松嶺里k
+cung4 ling5 lou6	松嶺路k
+cung4 mun5 lou6	松滿路k
+cung4 paak3 ging3	松柏徑k
+cung4 paak3 lou6	松柏路k
+cung4 saan1 dou6	松山道k
+cung4 si6 gaai1	重士街a
+cung4 syu6 gaai1	松樹街k
+cung4 tau4 haa5 lou6	松頭下路a
+cung4 tau4 haa6 lou6	松頭下路k
+cung4 tou4 dung1 lou6	松濤東路k
+cung4 tou4 naam4 lou6	松濤南路k
+cung4 tou4 sai1 lou6	松濤西路k
+cung4 waa4 lou6	重華路a
+cung4 wai6 gaai1	松慧街k
+cung5 si6 gaai1	重士街a
+cung5 waa4 lou6	重華路a
+cyu5 jing1 zek3	佇鷹脊k
+cyun1 lung4 gaa1 lok6 ging3	川龍家樂徑k
+cyun1 lung4 gaa1 ngok6 ging3	川龍家樂徑a
+cyun1 lung4 gaai1	川龍街k
+cyun1 lung4 lam4 dou6	川龍林道k
+cyun1 naam4 dou6	村南道k
+cyun4 ceng1 gaau1 wui6 cyu3	荃青交匯處a
+cyun4 cing1 gaau1 wui6 cyu3	荃青交匯處k
+cyun4 cing1 gaau1 wui6 cyu5	荃青交匯處a
+cyun4 fu3 gaai1	荃富街k
+cyun4 gam2 gaau1 wui6 cyu3	荃錦交匯處k
+cyun4 gam2 gaau1 wui6 cyu5	荃錦交匯處a
+cyun4 gam2 gung1 lou6	荃錦公路k
+cyun4 gam2 zi6 jin4 gaau3 juk6 ging3	荃錦自然教育徑k
+cyun4 ging2 wai4	荃景圍k
+cyun4 ging2 wai4 tin1 kiu4	荃景圍天橋k
+cyun4 gwai3 gaai1	荃貴街k
+cyun4 hing1 ging3	荃興徑k
+cyun4 hing3 ging3	荃興徑a
+cyun4 jip6 gaai1	荃業街k
+cyun4 lok6 gaai1	荃樂街k
+cyun4 ngok6 gaai1	荃樂街a
+cyun4 on1 lou6	全安路k
+cyun4 waa4 gaai1	荃華街k
+cyun4 waan1 gaai1 si5 gaai1	荃灣街市街k
+cyun4 waan1 gung1 jyun4 wun4 paau2 ging3	荃灣公園緩跑徑k
+cyun4 waan1 lou6	荃灣路k
+cyun4 wing4 gaai1	荃榮街k
+daa1 baan2 lei5	打版里a
+daa1 bei2 dou6	打比道a
+daa1 gu2 ling5 dou6	打鼓嶺道a
+daa1 hou4 deon1 lou6	打蠔墩路a
+daa1 zyun1 ping4 gaai1	打磚坪街a
+daa2 baan2 lei5	打版里k
+daa2 bei2 dou6	打比道k
+daa2 gu2 ling5 dou6	打鼓嶺道k
+daa2 hou4 deon1 lou6	打蠔墩路k
+daa2 zyun1 ping4 gaai1	打磚坪街k
+daai3 aa3 gaai1	戴亞街k
+daai6 aau3 mun4 dou6	大坳門道k
+daai6 aau3 mun4 lou6	大坳門路k
+daai6 am1 lou6	大庵路k
+daai6 baa3 gaai1	大壩街k
+daai6 baak6 tin4 cyun1 lou6	大白田村路k
+daai6 baak6 tin4 gaai1	大白田街k
+daai6 baak6 tin4 ging3	大白田徑k
+daai6 baak6 tin4 lei5	大白田里k
+daai6 bei1 fong1	大陂坊k
+daai6 bei1 tau4 ging3	大陂頭徑k
+daai6 bou3 dou6	大埔道k
+daai6 bou3 gaau1 je5 bou6 haang4 ging3	大埔郊野步行徑a
+daai6 bou3 gaau1 je5 bou6 hang4 ging3	大埔郊野步行徑a
+daai6 bou3 gaau1 je5 bou6 hang6 ging3	大埔郊野步行徑a
+daai6 bou3 gaau1 je5 bou6 hong4 ging3	大埔郊野步行徑a
+daai6 bou3 gaau3 haang4 jan4 seoi6 dou6	大埔滘行人隧道a
+daai6 bou3 gaau3 hang4 jan4 seoi6 dou6	大埔滘行人隧道a
+daai6 bou3 gaau3 hang6 jan4 seoi6 dou6	大埔滘行人隧道a
+daai6 bou3 gaau3 hong4 jan4 seoi6 dou6	大埔滘行人隧道a
+daai6 bou3 gaau3 lam4 dou6	大埔滘林道k
+daai6 bou3 gung1 lou6	大埔公路k
+daai6 bou3 keoi1 daan1 ce1 zyu2 gon3 sin3	大埔區單車主幹綫k
+daai6 bou3 lung4 mei5 lou6	大埔龍尾路k
+daai6 bou3 seoi2 wo1 lou6	大埔水窩路k
+daai6 bou3 taai3 wo4 lou6	大埔太和路k
+daai6 bou3 taai3 wo6 lou6	大埔太和路a
+daai6 bou3 tau4 ging3	大埔頭徑k
+daai6 bou3 tau4 lou6	大埔頭路k
+daai6 bou3 tau4 seoi2 wai4 lou6	大埔頭水圍路k
+daai6 bou3 zai2 ging3	大埔仔徑k
+daai6 bou3 zi2 ging3	大埔仔徑a
+daai6 coeng1 gaai1	大昌街k
+daai6 coi3 jyun4 lou6	大菜園路k
+daai6 cung1 dou6	大涌道k
+daai6 cung1 hau2 lou6	大涌口路k
+daai6 cung1 kiu4 lou6	大涌橋路k
+daai6 cyun4 gaai1	大全街k
+daai6 dak1 gaai1	大德街k
+daai6 dou1 jan6 ging3	大刀屻徑k
+daai6 dou6 cyun1 lou6	大道村路k
+daai6 faat3 gaai1	大發街k
+daai6 fong1 gaai1	大方街k
+daai6 fu3 gaai1	大富街k
+daai6 fuk1 gaai1	大福街k
+daai6 ging2 gaai1	大景街k
+daai6 gok2 zeoi2 dou6	大角咀道a
+daai6 gok3 zeoi2 dou6	大角咀道k
+daai6 gu1 gaai1	大沽街k
+daai6 gwai3 gaai1	大貴街k
+daai6 gwong1 lei5	大光里k
+daai6 haa6 gaai1	大廈街k
+daai6 haang1 dou6	大坑道k
+daai6 haang1 dou6 tin1 kiu4	大坑道天橋k
+daai6 haang1 dung1 dou6	大坑東道k
+daai6 haang1 ging3	大坑徑k
+daai6 haang1 hau2 lou6	大坑口路k
+daai6 haang1 sai1 gaai1	大坑西街k
+daai6 ham3 dou6	大磡道k
+daai6 hau2 waan4 dou6	大口環道k
+daai6 hei2 gaai1	大喜街k
+daai6 hing1 gaai1	大興街k
+daai6 hing1 tai4 lou6	大興堤路k
+daai6 hing3 gaai1	大興街a
+daai6 hing3 tai4 lou6	大興堤路a
+daai6 ho4 dou6	大河道k
+daai6 ho4 dou6 bak1	大河道北k
+daai6 hok6 dou6	大學道k
+daai6 hok6 gaai1	大學街k
+daai6 hung4 gaai1	大鴻街k
+daai6 jau5 gaai1	大有街k
+daai6 jip6 gaai1	大業街k
+daai6 jip6 lei5	大業里k
+daai6 joeng4 ce4 lou6	大陽輋路k
+daai6 jyun4 gaai1	大圓街k
+daai6 kau4 coeng4 ging3	大球場徑k
+daai6 kei4 ling5 lou6	大旗嶺路k
+daai6 kiu4 lou6	大橋路k
+daai6 koeng4 gaai1	大強街k
+daai6 koeng5 gaai1	大強街a
+daai6 laam2 cung1 gaau1 jau4 ging3	大欖涌郊遊徑a
+daai6 laam2 cung1 lou6	大欖涌路a
+daai6 laam2 gok3 wui4 syun4 cyu3	大欖角迴旋處a
+daai6 laam2 lam4 dou6	大欖林道a
+daai6 laam2 seoi6 dou6	大欖隧道a
+daai6 laam2 zi6 jin4 gaau3 juk6 ging3	大欖自然教育徑a
+daai6 laam4 wu4 lou6	大藍湖路k
+daai6 laam5 cung1 gaau1 jau4 ging3	大欖涌郊遊徑k
+daai6 laam5 cung1 lou6	大欖涌路k
+daai6 laam5 gok2 wui4 syun4 cyu3	大欖角迴旋處a
+daai6 laam5 gok3 wui4 syun4 cyu3	大欖角迴旋處k
+daai6 laam5 gok3 wui4 syun4 cyu5	大欖角迴旋處a
+daai6 laam5 lam4 dou6	大欖林道k
+daai6 laam5 seoi6 dou6	大欖隧道k
+daai6 laam5 zi6 jin4 gaau3 juk6 ging3	大欖自然教育徑k
+daai6 lei6 gaai1	大利街k
+daai6 lin4 paai4 dou6	大連排道k
+daai6 long6 waan1 dou6	大浪灣道k
+daai6 long6 waan1 jyun5 zuk1 ging3	大浪灣遠足徑k
+daai6 lou5 saan1 gung1 lou6	大老山公路k
+daai6 lung5 gaai1	大隴街k
+daai6 maa5 sik1 lou6	大馬色路k
+daai6 mei5 duk1 lou6	大美督路k
+daai6 ming4 lei5	大明里k
+daai6 mong5 zai2 daan1 ce1 ging3	大網仔單車徑k
+daai6 mong5 zai2 lou6	大網仔路k
+daai6 mong5 zi2 daan1 ce1 ging3	大網仔單車徑a
+daai6 mong5 zi2 lou6	大網仔路a
+daai6 mou2 saan1 dou6	大帽山道k
+daai6 mou2 saan1 gaa1 lok6 ging3	大帽山家樂徑k
+daai6 mou2 saan1 gaa1 ngok6 ging3	大帽山家樂徑a
+daai6 mou2 saan1 jyun5 zuk1 jin4 zaap6 ging3	大帽山遠足研習徑k
+daai6 mou2 saan1 lam4 dou6	大帽山林道k
+daai6 naam4 gaai1	大南街k
+daai6 naam4 sai1 gaai1	大南西街k
+daai6 nou5 gu2 dou6	大腦古道k
+daai6 on1 toi4	大安臺k
+daai6 ou3 dou6	大澳道k
+daai6 ou3 gaai1 si5 gaai1	大澳街市街k
+daai6 ou3 taai3 peng4 gaai1	大澳太平街a
+daai6 ou3 taai3 ping4 gaai1	大澳太平街k
+daai6 ou3 wing5 on1 gaai1	大澳永安街k
+daai6 paang4 gaai1	大鵬街k
+daai6 san1 gaai1	大新街k
+daai6 san1 hau6 gaai1	大新後街k
+daai6 san1 hoi2 pong4 lou6	大新海傍路k
+daai6 sek6 gaai1	大石街k
+daai6 sek6 hau2 lou6	大石口路k
+daai6 seoi2 haang1 bak1 gaai1	大水坑北街k
+daai6 seoi2 haang1 naam4 gaai1	大水坑南街k
+daai6 seon6 gaai1	大順街k
+daai6 sing4 gaai1	大成街k
+daai6 sing6 gaai1	大盛街k
+daai6 syu6 haa5 dung1 lou6	大樹下東路a
+daai6 syu6 haa5 sai1 lou6	大樹下西路a
+daai6 syu6 haa6 dung1 lou6	大樹下東路k
+daai6 syu6 haa6 sai1 lou6	大樹下西路k
+daai6 taam4 dou6	大潭道k
+daai6 taam4 gaa1 lok6 ging3	大潭家樂徑k
+daai6 taam4 gaa1 ngok6 ging3	大潭家樂徑a
+daai6 taam4 gaau1 jau4 ging3	大潭郊遊徑k
+daai6 taam4 seoi2 tong4 dou6	大潭水塘道k
+daai6 taan1 gaau1 jau4 ging3	大灘郊遊徑k
+daai6 tau4 ling5 wui4 syun4 cyu3	大頭嶺迴旋處k
+daai6 tau4 ling5 wui4 syun4 cyu5	大頭嶺迴旋處a
+daai6 tong4 saan1 dou6	大棠山道k
+daai6 tung4 gaai1	大同街k
+daai6 uk1 gaai1	大屋街k
+daai6 waa4 gaai1	大華街k
+daai6 waan4 dou6	大環道k
+daai6 waan4 dou6 dung1	大環道東k
+daai6 waan4 tau4 lou6	大環頭路k
+daai6 wai4 dai6 baat3 gaai1	大圍第八街k
+daai6 wai4 dai6 cat1 gaai1	大圍第七街k
+daai6 wai4 dai6 gau2 gaai1	大圍第九街k
+daai6 wai4 dai6 jat1 gaai1	大圍第一街k
+daai6 wai4 dai6 ji6 gaai1	大圍第二街k
+daai6 wai4 dai6 luk6 gaai1	大圍第六街k
+daai6 wai4 dai6 ng5 gaai1	大圍第五街k
+daai6 wai4 dai6 saam1 gaai1	大圍第三街k
+daai6 wai4 dai6 sap6 gaai1	大圍第十街k
+daai6 wai4 dai6 sei3 gaai1	大圍第四街k
+daai6 wai4 dou6	大圍道k
+daai6 wai4 san1 cyun1 lou6	大圍新村路k
+daai6 wai4 seoi6 dou6	大圍隧道k
+daai6 wang4 gaai1	大宏街k
+daai6 wing4 lei5	大榮里k
+daai6 wo1 dung1 zi1 lou6	大窩東支路k
+daai6 wo1 gaau1 wui6 cyu3	大窩交匯處k
+daai6 wo1 gaau1 wui6 cyu5	大窩交匯處a
+daai6 wo1 hau2 dou6	大窩口道k
+daai6 wo1 ping4 dou6	大窩坪道k
+daai6 wo1 sai1 zi1 lou6	大窩西支路k
+daai6 wong4 dung1 gaai1	大王東街k
+daai6 wong4 lei5	大王里k
+daai6 wong4 sai1 gaai1	大王西街k
+daai6 zeoi6 saan1 lam4 dou6	大嶼山林道k
+daai6 zing1 coeng4 lou6	大蒸場路k
+daai6 zing3 gaai1	大政街k
+daam1 gon1 pou4 gaai1	担杆莆街k
+daam1 gon1 saan1 gaau1 wui6 cyu3	担杆山交匯處k
+daam1 gon1 saan1 gaau1 wui6 cyu5	担杆山交匯處a
+daam1 gon1 saan1 lou6	担杆山路k
+daam1 gon1 zau1 lou6	担竿洲路k
+daan1 gwai3 cyun1 lei5	丹桂村里k
+daan1 gwai3 cyun1 lou6	丹桂村路k
+daan1 gwai3 lou6	丹桂路k
+daan1 lai6 gaai1	丹荔街k
+daan1 naa4 dou6	丹拿道k
+daat6 dung1 lou6	達東路k
+daat6 fai1 ging3	達輝徑k
+daat6 fuk1 lou6	達福路k
+daat6 hong1 lou6	達康路k
+daat6 jan4 fong1	達仁坊k
+daat6 jip6 lei5	達業里k
+daat6 joeng4 lou6	達洋路k
+daat6 mei5 lou6	達美路k
+daat6 wan6 dou6	達運道k
+daat6 zi1 lou6	達之路k
+dai6 jat1 gaai1	第一街k
+dai6 jat1 hong6	第一巷k
+dai6 ji6 gaai1	第二街k
+dai6 ji6 hong6	第二巷k
+dai6 saam1 gaai1	第三街k
+dai6 saam1 hong6	第三巷k
+dak1 bou2 gaai1	得寶街k
+dak1 coeng1 gaai1	德昌街k
+dak1 coeng1 lei5	德昌里k
+dak1 daai6 ging3	德大徑k
+dak1 ding6 gaai1	德定街k
+dak1 fu6 dou6 sai1	德輔道西k
+dak1 fu6 dou6 zung1	德輔道中k
+dak1 fu6 dou6 zung3	德輔道中a
+dak1 fung1 gaai1	德豐街k
+dak1 gei1 gaai1	得基街k
+dak1 gei2 laap6 gaai1	德己立街k
+dak1 gei6 lei6 si6 gaai1	德忌利士街k
+dak1 gei6 lei6 si6 hong6	德忌利士巷k
+dak1 hau5 gaai1	德厚街k
+dak1 hing1 gaai1	德興街k
+dak1 hing3 gaai1	德興街a
+dak1 hoi2 gaai1	德海街k
+dak1 hong1 gaai1	德康街k
+dak1 jan4 gaai1	德仁街k
+dak1 ji4 gaai1	得怡街k
+dak1 jip6 gaai1	德業街k
+dak1 laap6 gaai1	德立街k
+dak1 lei6 gaai1	得利街k
+dak1 lung4 cin4 gaai1	德隆前街k
+dak1 lung4 hau6 gaai1	德隆後街k
+dak1 man4 gaai1	德民街k
+dak1 on1 gaai1	德安街k
+dak1 si6 gu2 dou6 bak1	德士古道北k
+dak1 si6 gu2 dou6 tin1 kiu4	德士古道天橋k
+dak1 si6 gu2 gaau1 wui6 cyu3	德士古交匯處k
+dak1 si6 gu2 gaau1 wui6 cyu5	德士古交匯處a
+dak1 sing1 lei5	德星里k
+dak1 sing4 gaai1	德成街k
+dak1 tin4 gaai1	德田街k
+dak1 waa4 gaai1	德華街k
+dak1 wan4 dou6	德雲道k
+dak1 wing4 gaai1	得榮街k
+dak1 zing3 wai4	德政圍k
+dan2 coeng4 lou6	躉場路k
+dang1 baa1 dou6	登巴道k
+dang1 daa1 si6 gaai1	登打士街a
+dang1 daa2 si6 gaai1	登打士街k
+dang1 faat3 gaai1	登發街k
+dang1 fung1 gaai1	登豐街k
+dang1 lung4 gaai1	登龍街k
+dang6 uk1 gaai1	鄧屋街k
+de1 hat6 lei5	爹核里k
+de1 hat6 si6 gaai1	爹核士街k
+de1 wat6 lei5	爹核里a
+de1 wat6 si6 gaai1	爹核士街a
+dei6 gam2 lou6	地錦路k
+dei6 lei6 gan1 dak1 lei5	地利根德里k
+dei6 si6 dou6 gaai1	地士道街k
+dei6 tong4 zai2 gaau1 jau4 ging3	地塘仔郊遊徑k
+dei6 tong4 zi2 gaau1 jau4 ging3	地塘仔郊遊徑a
+deoi3 hang4 dou6	對衡道k
+deon1 jyu6 lou6	惇裕路k
+deon1 wo4 lei5	敦和里k
+deon1 wo6 lei5	敦和里a
+dik6 jan1 lou6	迪欣路k
+din6 cong2 daai6 dou6	電廠大道k
+din6 cong2 gaai1	電廠街k
+din6 hei3 dou6	電氣道k
+din6 hei3 gaai1	電氣街k
+din6 lou6 lei5	電路里k
+din6 ziu3 gaai1	電照街k
+ding1 gok2 lou6	汀角路a
+ding1 gok3 lou6	汀角路k
+ding1 hing3 lou6	汀慶路k
+ding1 hoeng1 gaai1	丁香街k
+ding1 hoeng1 ging3	丁香徑k
+ding1 jat6 lou6	汀逸路k
+ding1 lai6 lou6	汀麗路k
+ding1 taai3 lou6	汀太路k
+ding6 fu3 gaai1	定富街k
+ding6 fung1 gaai1	定豐街k
+ding6 gwok3 gaai1	定國街k
+ding6 jip6 gaai1	定業街k
+ding6 jyu6 fong1	定裕坊k
+ding6 on1 gaai1	定安街k
+dip6 ging2 lou6	蝶景路k
+do1 fuk1 dou6	多福道k
+do1 sat6 gaai1	多實街k
+do1 sek6 gaai1	多石街k
+do1 sek6 ging3	多石徑k
+dou1 de1 lei6 gaai1	都爹利街k
+dou1 wui5 dou6	都會道a
+dou1 wui6 dou6	都會道a
+dou6 fung1 saan1 lou6	道風山路k
+dou6 joeng4 lou6	道揚路k
+dou6 lou5 zi3 dou6	杜老誌道k
+dou6 syun4 gaai1	渡船街k
+dou6 syun4 gaai1 tin1 kiu4	渡船街天橋k
+dou6 waa4 lou6	渡華路k
+dou6 wan4 lei5	杜雲里k
+dung1 bin1 gaai1	東邊街k
+dung1 bin1 gaai1 bak1	東邊街北k
+dung1 bou2 ting4 dou6	東寶庭道k
+dung1 ceng1 dou6	冬青道a
+dung1 ceng1 ging3	冬青徑a
+dung1 cing1 dou6	冬青道k
+dung1 cing1 ging3	冬青徑k
+dung1 coeng1 gaai1	東昌街k
+dung1 cung1 dou6	東涌道k
+dung1 cung1 dou6 bak1	東涌道北k
+dung1 cung1 dung1 gaau1 wui6 cyu3	東涌東交匯處k
+dung1 cung1 dung1 gaau1 wui6 cyu5	東涌東交匯處a
+dung1 cung1 hoi2 ban1 lou6	東涌海濱路k
+dung1 cung1 soeng5 lok6 haak3 fo3 keoi1	東涌上落客貨區a
+dung1 cung1 soeng6 lok6 haak3 fo3 keoi1	東涌上落客貨區a
+dung1 faat3 dou6	東發道k
+dung1 fai1 lou6	東輝路k
+dung1 fong1 gaai1	東方街k
+dung1 gaai1	東街k
+dung1 gau2 lung4 gou1 gaa3 gung1 lou6	東九龍高架公路k
+dung1 gau2 lung4 zau2 long4	東九龍走廊k
+dung1 gin6 dou6	東健道k
+dung1 ging1 gaai1	東京街k
+dung1 ging1 gaai1 sai1	東京街西k
+dung1 gok2 dou6	東角道a
+dung1 gok3 dou6	東角道k
+dung1 gun2 gaai1	東莞街k
+dung1 gwong1 dou6	東光道k
+dung1 hei2 dou6	東喜道k
+dung1 hing1 lei5	東興里k
+dung1 hing1 lei5 haang4 jan4 tin1 kiu4	東興里行人天橋a
+dung1 hing1 lei5 hang4 jan4 tin1 kiu4	東興里行人天橋a
+dung1 hing1 lei5 hang6 jan4 tin1 kiu4	東興里行人天橋a
+dung1 hing1 lei5 hong4 jan4 tin1 kiu4	東興里行人天橋a
+dung1 hing3 lei5	東興里a
+dung1 jik6 lou6	東翼路k
+dung1 jiu6 lou6	東耀路k
+dung1 jyun2 dou6	東院道k
+dung1 jyun4 gaai1	東源街k
+dung1 keoi1 hoi2 dai2 seoi6 dou6	東區海底隧道k
+dung1 keoi1 zau2 long4	東區走廊k
+dung1 kiu4 lou6	東橋路k
+dung1 lam4 toi4	東林台k
+dung1 lei4 ging3	東籬徑k
+dung1 lei6 dou6	東利道k
+dung1 loi4 lei5	東來里k
+dung1 lung4 dou6	東隆道k
+dung1 maa5 tau4 dou6	東碼頭道k
+dung1 mui2 gu2 dou6	東梅古道a
+dung1 mui4 gu2 dou6	東梅古道k
+dung1 ngon6 lou6	東岸路k
+dung1 on1 gaai1	東安街k
+dung1 ou3 gu2 dou6	東澳古道k
+dung1 saa1 dou2 gaai1	東沙島街k
+dung1 saan1 ging3	東山徑k
+dung1 saan1 toi4	東山臺k
+dung1 sing1 dou6	東勝道a
+dung1 sing3 dou6	東勝道k
+dung1 taai3 lei5	東泰里k
+dung1 tai4	東堤k
+dung1 tai4 bak1 lou6	東提北路k
+dung1 tau4 cyun1 dou6	東頭村道k
+dung1 tau4 waan1 dou6	東頭灣道k
+dung1 tau4 waan1 ging3	東頭灣徑k
+dung1 tau4 waan1 lei5	東頭灣里k
+dung1 waan1 lou6	東灣路k
+dung1 waan1 tau4 lou6	東灣頭路k
+dung1 wing4 lou6	東榮路k
+dung1 wing5 on1 lou6	東永安路k
+dung1 wong6 dou6	東旺道k
+dung1 wui6 lou6	東匯路k
+dung1 zeng3 dou6	東正道a
+dung1 zing3 dou6	東正道k
+dung6 loeng4 lei5	棟樑里k
+dung6 loeng4 lou6	棟樑路k
+dung6 zi2 lou6	洞梓路k
+dung6 zi2 saan1 lou6	洞梓山路k
+faa1 heoi1 dou6	花墟道k
+faa1 heoi1 ging3	花墟徑k
+faa1 jyun4 dou6	花園道k
+faa1 jyun4 gaai1	花園街k
+faa1 jyun4 ging3	花園徑k
+faa1 ping4 lou6	花屏路k
+faa1 pou2 gaai1	花圃街k
+faai3 fu3 gaai1	快富街k
+faai3 ging2 lou6	快景路k
+faan4 ji5 coi3 daai6 dou6	凡爾賽大道k
+faan4 syun4 gaai1	帆船街k
+faan4 waa4 gaai1	繁華街k
+faan6 seon3 daat6 dou6	范信達道k
+faat3 coeng4 gaai1	發祥街k
+faat3 coeng4 gaai1 sai1	發祥街西k
+faat3 jip6 lei5	發業里k
+faat3 jyun2 dou6	法院道k
+faat3 lei6 gaai1	發利街k
+fai1 ming4 lou6	暉明路k
+fan1 lau4 gaau1 jau4 ging3	分流郊遊徑k
+fan1 lei4 dou6	芬梨道k
+fan1 lei4 ging3	芬梨徑k
+fan1 nei4 gaai1	芬尼街k
+fan1 wik6 gaai1	分域街k
+fan1 wik6 maa5 tau4 gaai1	分域碼頭街k
+fan1 wik6 maa5 tau4 gaai1 tin1 kiu4	分域碼頭街天橋k
+fan2 gam2 gung1 lou6	粉錦公路k
+fan2 ling5 ce1 zaam6 lou6	粉嶺車站路k
+fan2 ling5 gung1 lou6	粉嶺公路k
+fan2 ling5 lau2 lou6	粉嶺樓路a
+fan2 ling5 lau4 lou6	粉嶺樓路k
+fan6 lau4 gaau1 jau4 ging3	分流郊遊徑a
+fan6 wik6 gaai1	分域街a
+fan6 wik6 maa5 tau4 gaai1	分域碼頭街a
+fan6 wik6 maa5 tau4 gaai1 tin1 kiu4	分域碼頭街天橋a
+fat6 gwong1 gaai1	佛光街k
+fat6 gwong1 gaai1 tin1 kiu4	佛光街天橋k
+fat6 lok6 si1 daai6 dou6	佛洛斯大道k
+fau6 coi4 gaai1	阜財街k
+fei1 fung6 gaai1	飛鳳街k
+fei1 haa4 lou6	飛霞路k
+fei1 lam4 ming4 dou6	菲林明道k
+fei1 ngo2 saan1 dou6	飛鵝山道a
+fei1 ngo4 saan1 dou6	飛鵝山道k
+fei1 wan4 lou6	飛雲路k
+fei2 ceoi3 dou6	翡翠道k
+fei2 ceoi3 lei5	翡翠里k
+fo1 faat3 dou6	科發道k
+fo1 gei6 daai6 dou6 dung1	科技大道東k
+fo1 gei6 daai6 dou6 sai1	科技大道西k
+fo1 hing1 gaai1	科興街k
+fo1 hing3 gaai1	科興街a
+fo1 hok6 gun2 dou6	科學館道k
+fo1 hok6 gun2 ging3	科學館徑k
+fo1 hok6 gun2 gwong2 coeng4	科學館廣場k
+fo1 hok6 jyun4 lou6	科學園路k
+fo1 jin4 lou6	科研路k
+fo1 jip6 gaai1	科業街k
+fo1 si6 gaai1	科士街k
+fo1 zeon3 lou6	科進路k
+fo2 lung4 ging3	火龍徑k
+fo2 sek6 dou6	火石道k
+fo2 taan3 lou6	火炭路k
+fo3 gwai6 maa5 tau4 lou6	貨櫃碼頭路k
+fo3 gwai6 maa5 tau4 naam4 lou6	貨櫃碼頭南路k
+fong1 jyun4 lou6	芳園路k
+fong1 syu6 cyun4 long4	方樹泉廊k
+fong1 tin4 mei5 ging3	芳田美徑k
+fong1 waa4 lei5	芳華里k
+fu2 dei6 aau3 dou6	虎地坳道k
+fu2 haang1 lou6	虎坑路k
+fu2 saan1 dou6	斧山道k
+fu2 zung1 ging3	虎蹤徑k
+fu3 bou2 lou6	富寶路k
+fu3 ceoi3 gaai1	富翠街k
+fu3 ci4 ging3	富池徑k
+fu3 coeng1 ging3	富昌徑k
+fu3 dei6 lou6	富地路k
+fu3 dung1 gaai1	富東街k
+fu3 faat3 lei5	富發里k
+fu3 fuk1 lou6	富福路k
+fu3 gin6 gaai1	富健街k
+fu3 gong1 saan1 lou6	富崗山路k
+fu3 gwai3 gaai1	富貴街k
+fu3 gwai3 ging3	富貴徑k
+fu3 gwai3 kiu4	富貴橋k
+fu3 hong1 gaai1	富康街k
+fu3 jan1 dou6	富欣道k
+fu3 ji4 dou6	富怡道k
+fu3 ji5 daai6 dou6	庫爾大道k
+fu3 jip6 gaai1	富業街k
+fu3 jyu6 gaai1	富裕街k
+fu3 jyun4 gaai1	富源街k
+fu3 koeng4 gaai1	富強街k
+fu3 koeng5 gaai1	富強街a
+fu3 mei5 dung1 gaai1	富美東街k
+fu3 mei5 gaai1	富美街k
+fu3 ming4 gaai1	富明街k
+fu3 ning4 gaai1	富寧街k
+fu3 on1 gaai1	富安街k
+fu3 ping4 gaai1	富坪街k
+fu3 sin6 gaai1	富善街k
+fu3 sing6 gaai1	富盛街k
+fu3 tin4 lei5	富田里k
+fu3 waa4 gaai1	富華街k
+fu3 wan6 gaai1	富運街k
+fu3 wing4 gaai1	富榮街k
+fu3 zung1 lei5	富忠里k
+fu4 hing1 gaai1	符興街k
+fu4 hing3 gaai1	符興街a
+fu4 jung4 gaai1	芙蓉街k
+fu4 jung4 gin6 hong1 ging3	芙蓉健康徑k
+fu4 jung4 ging3	芙蓉徑k
+fu4 jung4 saan1 lou6	芙蓉山路k
+fu4 lai5 sau1 lou6	符禮修路k
+fu4 lei5 sin6 ging3	符理善徑k
+fu4 leon4 gung1 jyun4 zi6 jin4 gaau3 juk6 ging3	扶輪公園自然教育徑k
+fu6 jan4 gaai1	輔仁街k
+fu6 uk1 lou6	傅屋路k
+fui1 jip6 gaai1	灰業街k
+fui1 jiu4 gok2 gaai1	灰窰角街a
+fui1 jiu4 gok3 gaai1	灰窰角街k
+fui1 jiu4 lei5	灰窰里k
+fui1 saa1 wai4 lei5	灰沙圍里k
+fui1 saa1 wai4 naam4 lou6	灰沙圍南路k
+fuk1 coeng4 gaai1	福祥街k
+fuk1 cyun4 gaai1	福全街k
+fuk1 dak1 gaai1	福德街k
+fuk1 hang1 cyun1 ging3	福亨村徑k
+fuk1 hang1 cyun1 lei5	福亨村里k
+fuk1 hang1 cyun1 lou6	福亨村路k
+fuk1 hang4 gaai1	福恒街k
+fuk1 hei2 gaai1	福喜街k
+fuk1 hing1 lei5	福興里k
+fuk1 hing3 lei5	福興里a
+fuk1 hong1 gaai1	福康街k
+fuk1 jam3 dou6	福蔭道k
+fuk1 jan1 gaai1	福欣街k
+fuk1 jat6 ging3	福日徑k
+fuk1 jyun4 gaai1	福元街k
+fuk1 kwan4 dou6	福群道k
+fuk1 lei6 gaai1	福利街k
+fuk1 loi4 lei5	福來里k
+fuk1 lok6 ging3	福樂徑k
+fuk1 lou2 cyun1 dou6	福佬村道k
+fuk1 man4 lou6	福民路k
+fuk1 ngok6 ging3	福樂徑a
+fuk1 ning4 dou6	福寧道k
+fuk1 on1 lei5	福安里k
+fuk1 sau6 lei5	福壽里k
+fuk1 seon6 gaai1	福順街k
+fuk1 sing6 ging3	福盛徑k
+fuk1 tin4 ging3	福田徑k
+fuk1 ting4 gaai1	福亭街k
+fuk1 tong4 dou6	福塘道k
+fuk1 tou4 gaai1	福淘街k
+fuk1 waa4 gaai1	福華街k
+fuk1 wang4 gaai1	福宏街k
+fuk1 wing4 gaai1	福榮街k
+fuk1 wo4 lou6	福和路k
+fuk1 wo6 lou6	福和路a
+fuk1 zaak6 gaai1	福澤街k
+fuk1 zi3 gaai1	福至街k
+fuk6 hong1 ging3	復康徑k
+fung1 haa4 dou6	峰霞道k
+fung1 hoeng1 lou6	楓香路k
+fung1 jip6 gaai1	豐業街k
+fung1 jyu6 lou6	豐裕路k
+fung1 lok6 lei5	豐樂里k
+fung1 mat6 dou6	豐物道k
+fung1 ngok6 lei5	豐樂里a
+fung1 on1 gaai1	豐安街k
+fung1 sek6 gaai1	豐石街k
+fung1 seon6 gaai1	豐順街k
+fung1 sing6 gaai1	豐盛街k
+fung1 syu6 gaai1	楓樹街k
+fung1 syu6 wo1 lou6	楓樹窩路k
+fung1 waa4 gaai1	豐華街k
+fung1 wan6 lou6	豐運路k
+fung1 wo4 lei5	豐和里k
+fung1 wo6 lei5	豐和里a
+fung1 zuk1 lou6	豐竹路k
+fung4 gat1 hoeng1 lou6	逢吉鄉路k
+fung4 jyun4 gaai1	逢源街k
+fung4 loi4 ging3	蓬萊徑a
+fung4 loi4 lou6	蓬萊路a
+fung6 ci4 lou6	鳳池路k
+fung6 coeng4 ging3	鳳翔徑k
+fung6 coeng4 lou6	鳳翔路k
+fung6 dak1 dou6	鳳德道k
+fung6 dei6 kiu4	鳳地橋k
+fung6 fai1 toi4	鳳輝臺k
+fung6 gong3 cyun1 lou6	鳳降村路k
+fung6 haang1 gaa1 lok6 ging3	鳳坑家樂徑k
+fung6 haang1 gaa1 ngok6 ging3	鳳坑家樂徑a
+fung6 hoeng1 gaai1	鳳香街k
+fung6 hong4 cyun1 lou6	鳳降村路a
+fung6 jau4 bak1 gaai1	鳳攸北街k
+fung6 jau4 dung1 gaai1	鳳攸東街k
+fung6 jau4 ging3	鳳攸徑k
+fung6 jau4 naam4 gaai1	鳳攸南街k
+fung6 ji4 gaai1	鳳儀街k
+fung6 jyun4 lou6	鳳園路k
+fung6 kam4 gaai1	鳳琴街k
+fung6 kei4 lou6	鳳麒路k
+fung6 kwan4 gaai1	鳳群街k
+fung6 kwan4 ging3	鳳群徑k
+fung6 lai5 dou6	鳳禮道k
+fung6 mei5 ging3	鳳美徑k
+fung6 mou5 gaai1	鳳舞街k
+fung6 naam4 lei5	鳳南里k
+fung6 naam4 lou6	鳳南路k
+fung6 ping4 lei5	鳳坪里k
+fung6 sau3 lou6	鳳秀路k
+fung6 tin1 gaai1	奉天街k
+fung6 wong4 ging3	鳳凰徑k
+fung6 wong4 toi4	鳳凰臺k
+gaa1 coi4 lei5	嘉才里k
+gaa1 ding6 lou6	嘉定路k
+gaa1 do1 gan6 gaai1	加多近街k
+gaa1 do1 kan5 gaai1	加多近街a
+gaa1 dou6 lei5 dou6	嘉道理道k
+gaa1 fu3 fong1	嘉富坊k
+gaa1 fuk1 lei5	嘉福里k
+gaa1 gin6 lei5	嘉健里k
+gaa1 ging3 lei5	嘉敬里k
+gaa1 haam4 gaai1	嘉咸街k
+gaa1 hing3 lou6	嘉慶路k
+gaa1 hong1 lei5	嘉康里k
+gaa1 jan1 gaai1	嘉恩街k
+gaa1 jip6 gaai1	嘉業街k
+gaa1 laan4 wai4	嘉蘭圍k
+gaa1 lam4 bin1 dou6	嘉林邊道k
+gaa1 lei6 lei6 lou6	加利利路k
+gaa1 leon4 daai6 dou6	加倫大道k
+gaa1 leon4 toi4	加倫台k
+gaa1 lin4 wai1 lou5 dou6	加連威老道k
+gaa1 lin4 wai1 lou5 gwong2 coeng4	加連威老廣場k
+gaa1 ling4 dou6	嘉齡道k
+gaa1 lit6 saan1 dou6	加列山道k
+gaa1 lok6 gaai1	嘉樂街k
+gaa1 lou6 lin4 saan1 dou6	加路連山道k
+gaa1 lung4 lou6	嘉龍路k
+gaa1 mat6 cyun1 gaai1	迦密村街k
+gaa1 min5 toi4	加冕臺k
+gaa1 naa4 do1 ging3	嘉拿多徑k
+gaa1 naa4 fan1 dou6	加拿分道k
+gaa1 naa4 fan6 dou6	加拿分道a
+gaa1 ngok6 gaai1	嘉樂街a
+gaa1 ning4 gaai1	加寧街k
+gaa1 ning4 ging3	嘉寧徑k
+gaa1 on1 gaai1	嘉安街k
+gaa1 si6 geoi1 dou6	加士居道k
+gaa1 si6 geoi1 dou6 tin1 kiu4	加士居道天橋k
+gaa1 sin6 gaai1	嘉善街k
+gaa1 siu6 lei5	嘉兆里k
+gaa1 syu6 lou6	嘉澍路k
+gaa1 wai6 man4 dou6	加惠民道k
+gaa1 wing4 gaai1	嘉榮街k
+gaa1 wo4 gaai1	嘉禾街k
+gaa1 wo4 lei5 saan1 lou6	嘉和里山路k
+gaa1 wo6 lei5 saan1 lou6	嘉和里山路a
+gaa1 zau1 faa1 jyun4 daai6 dou6	加州花園大道k
+gaa2 bing2 daat6 dou6	賈炳達道k
+gaai1 ging2 lou6	佳景路k
+gaai1 lim4 dou6	佳廉道k
+gaai1 mei5 dou6	佳美道k
+gaai1 si5 gaai1	街市街k
+gaai3 haam4 lou6	界咸路k
+gaai3 haan6 gaai1	界限街k
+gaai3 haan6 gaai1 tin1 kiu4	界限街天橋k
+gaak3 haang1 deon1 lou6	隔坑墩路k
+gaak3 tin4 cyun1 cung4 lam4 ging3	隔田村松林徑k
+gaak3 tin4 cyun1 dai6 ji6 gaai1	隔田村第二街k
+gaak3 tin4 cyun1 dai6 luk6 gaai1	隔田村第六街k
+gaak3 tin4 cyun1 dai6 ng5 gaai1	隔田村第五街k
+gaak3 tin4 cyun1 dai6 saam1 gaai1	隔田村第三街k
+gaak3 tin4 cyun1 dai6 sei3 gaai1	隔田村第四街k
+gaak3 tin4 cyun1 gou1 gaai1	隔田村高街k
+gaak3 tin4 cyun1 zeng3 gaai1	隔田村正街a
+gaak3 tin4 cyun1 zing3 gaai1	隔田村正街k
+gaak3 tin4 gaai1	隔田街k
+gaap3 bin1 long5 haa5 lei5	甲邊朗下里a
+gaap3 bin1 long5 haa6 lei5	甲邊朗下里k
+gaap3 bin1 long5 soeng5 lei5	甲邊朗上里a
+gaap3 bin1 long5 soeng6 lei5	甲邊朗上里a
+gaap3 bin1 long5 zung1 lei5	甲邊朗中里k
+gaap3 bin1 long5 zung3 lei5	甲邊朗中里a
+gaap3 lung4 gu2 dou6	甲龍古道k
+gaap3 lung4 lam4 ging3	甲龍林徑k
+gaap3 lung4 sek6 gaan3	甲龍石澗k
+gaau1 gaa1 gaai1	交加街k
+gaau1 gaa1 lei5	交加里k
+gaau3 juk6 lou6	教育路k
+gaau3 sai1 san1 cyun1 lou6	滘西新村路k
+gaau3 si6 dou6	覺士道a
+gaau3 tong4 gaai1	教堂街k
+gaau3 tong4 lou6	教堂路k
+gai1 baak3 ling5 lou6	雞伯嶺路k
+gai1 ling5 wui4 syun4 cyu3	雞嶺迴旋處k
+gai1 ling5 wui4 syun4 cyu5	雞嶺迴旋處a
+gai3 jyun4 gaai1	繼園街k
+gai3 jyun4 toi4	繼園臺k
+gam1 baa1 lei6 dou6	金巴利道k
+gam1 baa1 lei6 gaai1	金巴利街k
+gam1 baa1 leon4 dou6	金巴倫道k
+gam1 ceoi3 lou6	金翠路k
+gam1 ci4 ging3	金池徑k
+gam1 cin2 lou6	金錢路k
+gam1 cin2 naam4 lou6	金錢南路k
+gam1 cin4 lou6	金錢路a
+gam1 cin4 naam4 lou6	金錢南路a
+gam1 coeng4 fong1	金祥坊k
+gam1 cung4 ging3	金松徑k
+gam1 cyun4 gaai1	甘泉街k
+gam1 dou6	甘道k
+gam1 duk1 ci4 maa5 ging3	金督馳馬徑k
+gam1 fai1 ging3	金輝徑k
+gam1 fong1 gaai1	甘芳街k
+gam1 fu1 jan2 ci4 maa5 ging3	金夫人馳馬徑a
+gam1 fu1 jan4 ci4 maa5 ging3	金夫人馳馬徑k
+gam1 fung6 gaai1	金鳳街k
+gam1 gaa1 gaai1	金嘉街k
+gam1 haang1 lou6	金坑路k
+gam1 jung4 gaai1	金融街k
+gam1 jyu5 gaai1	甘雨街k
+gam1 jyu5 lou6	甘雨路k
+gam1 jyun4 lei5	金源里k
+gam1 lam4 gaai1	甘霖街k
+gam1 lung4 toi4	金龍臺k
+gam1 lung4 zek3	金龍脊k
+gam1 maa5 leon4 dou6	金馬倫道k
+gam1 maa5 leon4 lei5	金馬倫里k
+gam1 maa5 leon4 saan1 dou6	金馬麟山道k
+gam1 man2 taai3 dou6	金文泰道a
+gam1 man4 taai3 dou6	金文泰道k
+gam1 saan1 lou6	金山路k
+gam1 seoi2 bak1 lou6	金水北路k
+gam1 seoi2 lou6	金水路k
+gam1 seoi2 naam4 lou6	金水南路k
+gam1 sing4 dou6	金城道k
+gam1 suk1 gaai1	甘肅街k金粟街k
+gam1 suk1 ging3	金粟徑k
+gam1 syu6 lou6	甘澍路k
+gam1 tou4 ging3	金桃徑k
+gam1 waa4 gaai1	金華街k
+gam1 zuk1 bak1 lou6	金竹北路k
+gam1 zuk1 dung1 lou6	金竹東路k
+gam1 zuk1 lei5	金竹里k
+gam1 zung1 dou6	金鐘道k
+gam2 bok3 lou6	錦壆路k
+gam2 bok3 lou6 dung1	錦壆路東k
+gam2 bok3 lou6 sai1	錦壆路西k
+gam2 gong1 lou6	錦江路k
+gam2 hing3 lou6	錦慶路k
+gam2 ho4 lou6	錦河路k
+gam2 jing1 lou6	錦英路k
+gam2 ping4 gaai1	錦屏街k
+gam2 pou4 lou6	錦莆路k
+gam2 saan1 lou6	錦山路k
+gam2 sau3 daai6 dou6 bak1	錦綉大道北k
+gam2 sau3 daai6 dou6 dung1	錦綉大道東k
+gam2 sau3 daai6 dou6 naam4	錦綉大道南k
+gam2 sau3 daai6 dou6 sai1	錦綉大道西k
+gam2 sau3 faa1 jyun4 daai6 dou6	錦綉花園大道k
+gam2 sau3 gaau1 wui6 cyu3	錦繡交匯處k
+gam2 sau3 gaau1 wui6 cyu5	錦繡交匯處a
+gam2 sek6 kiu4	錦石橋k
+gam2 sek6 lou6	錦石路k
+gam2 taai3 lou6	錦泰路k
+gam2 tin4 gung1 lou6	錦田公路k
+gam2 tin4 jiu2 dou6	錦田繞道k
+gam2 wing4 gaai1	錦榮街k
+gam2 wui6 lou6	錦匯路k
+gan1 dak1 dou6	根德道k
+gan2 gap1 gau3 wun4 sai1 lou6	緊急救援西路k
+gap1 bei3 lei6 gaai1	急庇利街k
+gat1 coeng4 gaai1	吉祥街k
+gat1 lei6 ging3	吉利徑k
+gat1 on1 gaai1	吉安街k
+gat1 si6 lap1 gaai1	吉士笠街k
+gat1 sing1 gaai1	吉勝街a
+gat1 sing3 gaai1	吉勝街k
+gat1 wai4 ging3	吉圍徑k
+gat1 zik6 gaai1	吉席街k
+gau2 gong1 gaai1	九江街k
+gau2 jyu4 fong1	九如坊k
+gau2 jyu4 fong1 bak1	九如坊北k
+gau2 jyu4 fong1 sai1	九如坊西k
+gau2 lung4 dou6	九龍道k
+gau2 lung4 gung1 jyun4 ging3	九龍公園徑k
+gau2 lung4 haang1 haang4 ce1 tin1 kiu4	九龍坑行車天橋a
+gau2 lung4 haang1 hang4 ce1 tin1 kiu4	九龍坑行車天橋a
+gau2 lung4 haang1 hang6 ce1 tin1 kiu4	九龍坑行車天橋a
+gau2 lung4 haang1 hong4 ce1 tin1 kiu4	九龍坑行車天橋a
+gau2 lung4 sing4 dou6	九龍城道k
+gau2 lung4 sing4 wui4 syun4 cyu3	九龍城迴旋處k
+gau2 lung4 sing4 wui4 syun4 cyu5	九龍城迴旋處a
+gau2 tou5 saan1 lou6	九肚山路k
+gau3 sai3 gwan1 gaai1	救世軍街k
+gau3 wun4 ging3	救援徑k
+gau6 gam1 saan1 ging3	舊金山徑k
+gau6 heoi1 zik6 gaai1	舊墟直街k
+gau6 saan1 deng2 dou6	舊山頂道a
+gau6 saan1 ding2 dou6	舊山頂道k
+gau6 sat6 jim6 sat1 lou6	舊實驗室路k
+gei1 coeng4 bak1 gaau1 wui6 cyu3	機場北交匯處k
+gei1 coeng4 bak1 gaau1 wui6 cyu5	機場北交匯處a
+gei1 coeng4 gun2 lei5 guk6 tou2 muk6 gung1 cing4 hong6 muk6 wai4 sau1 zaam6	機場管理局土木工程項目維修站k
+gei1 coeng4 lou6	機場路k
+gei1 coeng4 naam4 gaau1 wui6 cyu3	機場南交匯處k
+gei1 coeng4 naam4 gaau1 wui6 cyu5	機場南交匯處a
+gei1 coeng4 seoi6 dou6	機場隧道k
+gei1 coeng4 wun4 paau2 ging3	機場緩跑徑k
+gei1 jip6 gaai1	基業街k
+gei1 jip6 lei5	基業里k
+gei1 lei6 fong1	基利坊k
+gei1 lei6 lou6	基利路k
+gei1 lei6 man2 gaai1	機利文街a
+gei1 lei6 man2 san1 gaai1	機利文新街a
+gei1 lei6 man4 gaai1	機利文街k
+gei1 lei6 man4 san1 gaai1	機利文新街k
+gei1 lei6 san4 gaai1	機利臣街k
+gei1 lei6 si6 bak1 lou6	機利士北路k
+gei1 lei6 si6 naam4 lou6	機利士南路k
+gei1 lin5 fong1	箕璉坊k
+gei1 lung4 gaai1	基隆街k
+gei1 tai4 dou6	基堤道k
+gei2 lin4 naa4 lei6	己連拿利k
+gei3 lei6 zo3 zi6 gaai1	記利佐治街k
+gei6 lei6 man2 dou6	忌利文道a
+gei6 lei6 man4 dou6	忌利文道k
+geoi1 daat6 gaai1	居達街k
+geoi1 jan4 lei5	居仁里k
+geoi1 sik1 gaai1	居適街k
+geoi2 syu6 gaai1	櫸樹街k
+gik1 joeng6 lou6	擊壤路k
+gim1 sin6 lei5	兼善里k
+gim3 kiu4 dou6	劍橋道k
+gin1 hong6	堅巷k
+gin1 naa4 dou6 baa1 si6 zyun1 jung6 sin3	堅拿道巴士專用線k
+gin1 naa4 dou6 dung1	堅拿道東k
+gin1 naa4 dou6 sai1	堅拿道西k
+gin1 naa4 dou6 tin1 kiu4	堅拿道天橋k
+gin1 nei4 dei6 dou6	堅尼地道k
+gin1 nei4 dei6 gaai1	堅彌地街k
+gin1 nei4 dei6 sing4 hoi2 pong4	堅彌地城海旁k
+gin1 nei4 dei6 sing4 san1 hoi2 pong4	堅彌地城新海旁k
+gin3 coeng4 gaai1	建翔街k
+gin3 dak1 gaai1	建德街k
+gin3 faat3 gaai1	建發街k
+gin3 faat3 lei5	建發里k
+gin3 fung1 gaai1	建豐街k
+gin3 gei1 gaai1	建基街k
+gin3 gwok3 gaai1	建國街k
+gin3 jip6 gaai1	建業街k
+gin3 jip6 ging3	建業徑k
+gin3 kwan4 gaai1	建群街k
+gin3 lok6 gaai1	建樂街k
+gin3 lung4 gaai1	建隆街k
+gin3 ming4 gaai1	建明街k
+gin3 ngok6 gaai1	建樂街a
+gin3 on1 gaai1	建安街k
+gin3 san1 lei5	建新里k
+gin3 sing6 lei5	建盛里k
+gin3 taai3 gaai1	建泰街k
+gin3 waa4 gaai1	建華街k
+gin3 waan1 gaai1	建灣街k
+gin3 wing4 gaai1	建榮街k
+gin3 wing4 lei5	建榮里k
+gin3 wong6 gaai1	建旺街k
+gin3 wong6 lei5	建旺里k
+gin6 cyun4 gaai1	健全街k
+gin6 dung1 lou6	健東路k
+gin6 hong1 dung1 gaai1	健康東街k
+gin6 hong1 gaai1	健康街k
+gin6 hong1 sai1 gaai1	健康西街k
+gin6 hong1 zung1 gaai1	健康中街k
+gin6 hong1 zung3 gaai1	健康中街a
+ging1 gaai1	京街k
+ging1 si6 deon6 gaai1	京士頓街k
+ging1 si6 paak3 dou6	京士柏道k
+ging1 si6 paak3 saan1 dou6	京士柏山道k
+ging1 waa4 dou6	京華道k
+ging2 cyu5 ging3	警署徑k
+ging2 fuk1 gaai1	景福街k
+ging2 fung1 ging3	景峰徑k
+ging2 gwong1 gaai1	景光街k
+ging2 haau6 dou6	警校道k
+ging2 lai6 ging3	景荔徑k
+ging2 ling5 lou6	景嶺路k
+ging2 lung4 gaai1	景隆街k
+ging2 ming4 dou6	景明道k
+ging2 san1 ging3	景新徑k
+ging2 sau3 lei5	景秀里k
+ging2 sing1 gaai1	景星街k
+ging2 taai3 gaai1	景泰街k
+ging2 wan4 gaai1	景雲街k
+ging3 dak1 gaai1	敬德街k
+ging3 hau2 lei5	徑口里k
+ging3 hau2 lou6	徑口路k
+ging3 jin4 lei5	敬賢里k
+ging3 jip6 gaai1	敬業街k
+ging3 jip6 lei5	敬業里k
+ging3 man4 gaai1	敬民街k
+ging3 sing4 gaai1	敬誠街k
+ging3 zou2 lou6	敬祖路k
+git3 zi3 gaai1	結志街k
+go1 deon6 dou6	歌頓道k
+go1 fu3 gaai1	歌賦街k
+go1 fu3 saan1 dou6	歌賦山道k
+go1 fu3 saan1 lei5	歌賦山里k
+go1 lin4 san4 gaai1	歌連臣街k
+go1 lin4 san4 gok2 dou6	歌連臣角道a
+go1 lin4 san4 gok3 dou6	歌連臣角道k
+go1 wo4 lou5 gaai1	歌和老街k
+go1 wo6 lou5 gaai1	歌和老街a
+goeng1 saan1 dou6	羗山道k
+goeng1 saan1 gaau1 jau4 ging3	羌山郊遊徑k
+gok2 coeng4 gaai1	角祥街a
+gok3 coeng4 gaai1	角祥街k
+gok3 gok3 taa1 saan1 lou6	各各他山路k
+gok3 leon4 gaai1	閣麟街k
+gok3 si6 dou6	覺士道k
+gon1 dak1 dou6	干德道k
+gon1 lung4 gu2 dou6	乾隆古道k
+gon1 nok6 dou6 sai1	干諾道西k
+gon1 nok6 dou6 sai1 tin1 kiu4	干諾道西天橋k
+gon1 nok6 dou6 zung1	干諾道中k
+gon1 nok6 dou6 zung3	干諾道中a
+gon1 sau3 lei5	乾秀里k
+gong1 bou3 lou6	江埔路k
+gong1 bui3 gaai1	崗背街k
+gong1 bui6 gaai1	崗背街a
+gong1 daai6 lou6	江大路k
+gong1 ngaa5 fu2 lou6	缸瓦甫路a
+gong1 sai1 gaai1	江西街k
+gong1 sou1 gaai1	江蘇街k
+gong2 dou2 ging3	港島徑k
+gong2 dou2 lam4 dou6	港島林道k
+gong2 ging2 gaai1	港景街k
+gong2 jau4 lou6	港攸路k
+gong2 sam1 sai1 bou6 gung1 lou6	港深西部公路k
+gong2 waan1 dou6	港灣道k
+gong2 waan1 ging3	港灣徑k
+gong2 wai1 daai6 dou6	港威大道k
+gong2 zung1 lei5	港中里k
+gong2 zung3 lei5	港中里a
+gong2 zyu1 ou3 daai6 kiu4 hoeng1 gong2 lin4 zip3 lou6	港珠澳大橋香港連接路k
+gong3 sin3 waan1 dou6	鋼綫灣道k
+gou1 bou3 ging3	高埔徑k
+gou1 bou3 lou6	高埔路k
+gou1 ciu1 dou6	高超道k
+gou1 ciu1 ging3	高超徑k
+gou1 faa3 lei6 ging3	高化利徑k
+gou1 fai1 dou6	高輝道k
+gou1 fei1 lei5 bak1	高飛里北k
+gou1 fei1 lei5 naam4	高飛里南k
+gou1 fong1 gaai1	高芳街k
+gou1 gaai1	高街k
+gou1 haang4 lou6	高行路a
+gou1 hang4 lou6	高行路a
+gou1 hang6 lou6	高行路a
+gou1 hong4 lou6	高行路a
+gou1 on1 lei5	高安里k
+gou1 saan1 dou6	高山道k
+gou1 si6 mei5 dou6	高士美道k
+gou1 si6 wai1 dou6	高士威道k
+gou1 sing1 gaai1	高陞街k
+gou1 soeng5 lou6	高上路a
+gou1 soeng6 lou6	高上路a
+gou1 waai4 lou6	高槐路k
+gu2 dung6 lou6	古洞路k
+gu2 dung6 naam4 lou6	古洞南路k
+gu2 haang1 dou6	古坑道k
+gu2 uk1 lei5	古屋里k
+guk1 paak3 dou6	谷柏道k
+guk1 ting4 gaai1	谷亭街k
+gun1 cung1 gaai1	官涌街k
+gun1 faat3 gaai1	冠發街a
+gun1 fung1 gaai1	冠峰街a
+gun1 ging2 lou6	觀景路k
+gun1 ging2 saan1 seoi6 dou6	觀景山隧道k
+gun1 hoi2 ging3	觀海徑k
+gun1 jam1 gaai1	觀音街k
+gun1 jam1 waan1 lou6	觀音灣路k
+gun1 jip6 gaai1	冠業街a
+gun1 min5 toi4	冠冕台a
+gun1 ping4 lou6	觀坪路k
+gun1 tong4 dou6	觀塘道k
+gun1 tong4 jiu2 dou6	觀塘繞道k
+gun2 ceng1 lou6	管青路a
+gun2 ceoi3 lou6	管翠路k
+gun2 cing1 lou6	管青路k
+gun3 faat3 gaai1	冠發街k
+gun3 fung1 gaai1	冠峰街k
+gun3 jip6 gaai1	冠業街k
+gun3 min5 toi4	冠冕台k
+gun3 waa4 lei5	貫華里k
+gung1 am1 lou6	公庵路k
+gung1 coeng4 lei5	工場里k
+gung1 coeng4 lou6	工場路k
+gung1 cong2 gaai1	工廠街k
+gung1 jin4 hong6	弓絃巷k
+gung1 jip6 gaai1	工業街k
+gung1 jyun4 bak1 lou6	公園北路k
+gung1 jyun4 naam4 lou6	公園南路k
+gung1 lok6 dou6	功樂道k
+gung1 ngok6 dou6	功樂道a
+gung1 zoek3 gaai1	公爵街k
+gung1 zyu2 dou6	公主道k
+gung6 zan3 kiu4	共振橋k
+gwaan1 mun4 hau2 gaai1	關門口街k
+gwai3 ceoi3 gaai1	貴翠街k
+gwai3 ci4 ging3	貴池徑k
+gwai3 dei6 gaai1	桂地街k
+gwai3 dei6 san1 cyun1 lou6	桂地新村路k
+gwai3 faa1 ging3	桂花徑k
+gwai3 fong1 gaai1	桂芳街k
+gwai3 hoeng1 gaai1	桂香街k
+gwai3 lai6 lou6	瑰麗路k
+gwai3 lam4 gaai1	桂林街k
+gwai3 sing4 lei5	桂成里k
+gwai3 zau1 gaai1	貴州街k
+gwan1 hei3 cong2 gaai1	軍器廠街k
+gwan1 hei3 cong2 gaai1 tin1 kiu4	軍器廠街天橋k
+gwan1 jik1 gaai1	均益街k
+gwan1 lok6 lei5	鈞樂里k
+gwan1 ngok6 lei5	鈞樂里a
+gwo3 lou6 waan1 lou6	過路灣路k
+gwok3 hing1 lei5	郭興里k
+gwok3 hing3 lei5	郭興里a
+gwok3 man4 lou6	國民路k
+gwok3 seoi6 lou6	國瑞路k
+gwong1 coeng1 gaai1	光昌街k
+gwong1 fai1 lei5	光輝里k
+gwong1 fai1 wai4	光輝圍k
+gwong1 ging2 toi4	光景臺k
+gwong1 hon3 toi4	光漢臺k
+gwong1 ming4 gaai1	光明街k
+gwong2 bo3 dou6	廣播道k
+gwong2 coeng4 ging3	廣場徑k
+gwong2 fuk1 dou6	廣福道k
+gwong2 fuk1 fong1	廣福坊k
+gwong2 fuk1 lei5	廣福里k
+gwong2 fung1 lei5	廣豐里k
+gwong2 lei6 dou6	廣利道k
+gwong2 sin6 gaai1	廣善街k
+gwong2 sing4 gaai1	廣成街k
+gwong2 tin4 gaai1	廣田街k
+gwong2 waa4 gaai1	廣華街k
+gwong2 wang4 gaai1	廣宏街k
+gwong2 wing4 lei5	廣榮里k
+gwong2 zeon3 gaai1	廣進街k
+haa1 mei5 san1 cyun1 lou6	蝦尾新村路k
+haa5 aa3 lei4 bat1 dou6	下亞厘畢道a
+haa5 gou1 taan1 gaai1	下高灘街a
+haa5 hoeng1 dou6	下鄉道a
+haa5 joeng4 lou6	下洋路a
+haa5 joeng4 san1 cyun1 lou6	下洋新村路a
+haa5 lo4 lai5 seon3 dou6	下羅禮信道a
+haa5 san1 wai4 lou6	下新圍路a
+haa5 sing4 mun4 dou6	下城門道a
+haa5 waan1 cyun1 dung1 lou6	下灣村東路a
+haa5 zuk1 jyun4 lou6	下竹園路a
+haa6 aa3 lei4 bat1 dou6	下亞厘畢道k
+haa6 cyun1 gaau1 wui6 cyu3	廈村交匯處k
+haa6 cyun1 gaau1 wui6 cyu5	廈村交匯處a
+haa6 cyun1 lou6	廈村路k
+haa6 gou1 taan1 gaai1	下高灘街k
+haa6 hoeng1 dou6	下鄉道k
+haa6 joeng4 lou6	下洋路k
+haa6 joeng4 san1 cyun1 lou6	下洋新村路k
+haa6 kok3 dou6	夏慤道k
+haa6 kok3 dou6 tin1 kiu4	夏慤道天橋k
+haa6 lik6 dou6	夏力道k
+haa6 lo4 lai5 seon3 dou6	下羅禮信道k
+haa6 mei5 lou6	廈尾路k
+haa6 mun4 gaai1	廈門街k
+haa6 san1 wai4 lou6	下新圍路k
+haa6 sing4 mun4 dou6	下城門道k
+haa6 waan1 cyun1 dung1 lou6	下灣村東路k
+haa6 zuk1 jyun4 lou6	下竹園路k
+haak3 sai1 maa5 nei4 ging3	客西馬尼徑k
+haam4 jyu2 gaai1	鹹魚街k
+haam4 jyu4 gaai1	鹹魚街a
+haam4 mei5 deon6 gaai1	咸美頓街k
+haam4 tin4 gaai1	鹹田街k
+haang1 hau2 dou6	坑口道k
+haang1 hau2 wing5 lung4 lou6	坑口永隆路k
+haang1 kai1 lei5	坑溪里k
+haang1 ping4 gaai1	坑坪街k
+haang1 tau4 lou6	坑頭路k
+haang4 sin6 lei5	行善里a
+haang4 zing3 dou6	行政道a
+haang4 zing3 lou6	行政路a
+haau2 coeng4 gaai1	巧翔街k
+haau2 ming4 gaai1	巧明街k
+haau2 ming4 lei5	巧明里k
+haau3 man4 gaai1	孝民街k
+haau3 si1 ging3	孝思徑k
+haau6 jau2 ging3	校友徑a
+haau6 jau5 ging3	校友徑k
+haau6 jyun4 ging3	校園徑k
+hak1 bou3 gaai1	黑布街k
+hak1 dak1 dou6	赫德道k
+hak1 deon6 dou6	克頓道k
+hak1 gaai1	克街k
+hak1 gok2 ging3	黑角徑a
+hak1 gok3 ging3	黑角徑k
+hak1 laan4 dou6	赫蘭道k
+hak1 paai4 lou6	黑排路k
+ham1 fu3 lei6 si6 dou6	堪富利士道k
+ham1 si6 daat6 dou6	堪仕達道k
+hang1 mei5 gaai1	亨美街k
+hang4 dak1 gaai1	恒德街k
+hang4 fai1 gaai1	恆輝街k
+hang4 fai1 ging3	蘅暉徑k
+hang4 fu3 gaai1	恆富街k
+hang4 gam2 gaai1	恆錦街k
+hang4 gin6 gaai1	恆健街k
+hang4 gwai3 gaai1	恆貴街k
+hang4 gwong1 gaai1	恆光街k
+hang4 hong1 gaai1	恆康街k
+hang4 jan1 ging3	蘅欣徑k
+hang4 jip6 gaai1	恆業街k
+hang4 jiu6 gaai1	恆耀街k
+hang4 lok6 lei5	恆樂里k
+hang4 ming4 gaai1	恆明街k
+hang4 ngok6 lei5	恆樂里a
+hang4 on1 gaai1	恆安街k
+hang4 on1 ging3	蘅安徑k
+hang4 paak3 dou6	恒柏道k
+hang4 seon3 gaai1	恆信街k
+hang4 sin6 lei5	行善里a
+hang4 sing4 gaai1	恆城街k
+hang4 taai3 lou6	恆泰路k
+hang4 zau1 dou6	衡州道k
+hang4 zi3 gaai1	恆智街k
+hang4 zing3 dou6	行政道a
+hang4 zing3 lou6	行政路a
+hang6 coeng4 gaai1	幸祥街k
+hang6 fuk1 gaai1	幸福街k
+hang6 lam4 gaai1	杏林街k
+hang6 sin6 lei5	行善里a
+hang6 wan6 dou6	幸運道k
+hang6 zing3 dou6	行政道a
+hang6 zing3 lou6	行政路a
+hap6 coi4 gaai1	合財街k
+hap6 jat1 dou6	合一道k
+hap6 jik1 lou6	合益路k
+hap6 kwan4 gaai1	合群街k
+hap6 tou4 gaai1	合桃街k
+hau4 wong4 dou6	侯王道k
+hau5 dak1 lei5	厚德里k
+hau5 fuk1 gaai1	厚福街k
+hau5 sing4 gaai1	厚誠街k
+hau5 wo4 gaai1	厚和街k
+hau5 wo6 gaai1	厚和街a
+hau6 dei6 fong1	鱟地坊k
+hau6 hoi2 waan1 gon3 sin3	后海灣幹線k
+hau6 wong4 kiu4	候王橋k
+hei1 fuk1 dou6	禧福道k
+hei1 lei6 gaai1	禧利街k
+hei1 lung4 lei5	熙龍里k
+hei1 san6 dou6	希慎道k
+hei1 wan4 gaai1	希雲街k
+hei1 wo4 gaai1	熙和街k
+hei1 wo6 gaai1	熙和街a
+hei2 dung1 gaai1	喜東街k
+hei2 jip6 gaai1	喜業街k
+hei2 lei6 ging3	喜利徑k
+hei2 ling4 zau1 lou6	喜靈洲路k
+hei2 taai3 gaai1	喜泰街k
+hei3 jyun2 gaai1	戲院街k
+hei3 jyun2 lei5	戲院里k
+hin1 dak1 syun1 dou6	軒德蓀道k
+hin2 daat6 lou6	顯達路k
+hin2 faat3 lei5	顯發里k
+hin2 ging3 gaai1	顯徑街k
+hin2 gwai3 lei5	顯貴里k
+hin2 hing3 gaai1	衍慶街k
+hin2 hok3 gaai1	蜆殼街k
+hin2 hong1 gaai1	顯康街k
+hin2 taai3 gaai1	顯泰街k
+hin2 tin4 gaai1	顯田街k
+hin2 wo4 lei5	顯和里k
+hin2 wo6 lei5	顯和里a
+hing1 coi4 gaai1	興才街k
+hing1 faat3 gaai1	興發街k
+hing1 fong1 lou6	興芳路k
+hing1 fu3 gaai1	興富街k
+hing1 gwai3 gaai1	興貴街k
+hing1 hon3 dou6	興漢道k
+hing1 jan4 gaai1	興仁街k
+hing1 jin4 gaai1	興賢街k
+hing1 jip6 gaai1	興業街k
+hing1 lei6 gaai1	興利街k
+hing1 lung4 dung1 gaai1	興隆東街k
+hing1 lung4 gaai1	興隆街k
+hing1 lung4 hau6 gaai1	興隆後街k
+hing1 lung4 sai1 gaai1	興隆西街k
+hing1 lung4 zeng3 gaai1	興隆正街a
+hing1 lung4 zing3 gaai1	興隆正街k
+hing1 man4 gaai1	興民街k
+hing1 ning4 lou6	興寧路k
+hing1 on1 lei5	興安里k
+hing1 sing6 lou6	興盛路k
+hing1 waa4 gaai1	興華街k
+hing1 waa4 gaai1 sai1	興華街西k
+hing1 wo4 gaai1	興和街k
+hing1 wo6 gaai1	興和街a
+hing1 wong6 gaai1	興旺街k
+hing3 coi4 gaai1	興才街a
+hing3 dung1 gaai1	慶東街k
+hing3 faat3 gaai1	興發街a
+hing3 fong1 lou6	興芳路a
+hing3 fu3 gaai1	興富街a
+hing3 ging3 sek6 lou6	慶徑石路k
+hing3 gwai3 gaai1	興貴街a
+hing3 hon3 dou6	興漢道a
+hing3 jan4 gaai1	興仁街a
+hing3 jin4 gaai1	興賢街a
+hing3 jip6 gaai1	興業街a
+hing3 lei6 gaai1	興利街a
+hing3 lung4 dung1 gaai1	興隆東街a
+hing3 lung4 gaai1	興隆街a
+hing3 lung4 hau6 gaai1	興隆後街a
+hing3 lung4 sai1 gaai1	興隆西街a
+hing3 lung4 zing3 gaai1	興隆正街a
+hing3 man4 gaai1	興民街a
+hing3 ning4 lou6	興寧路a
+hing3 on1 lei5	興安里a
+hing3 peng4 lou6	慶平路a
+hing3 ping4 lou6	慶平路k
+hing3 sing6 lou6	興盛路a
+hing3 tin4 gaai1	慶田街k
+hing3 waa4 gaai1	興華街a
+hing3 waa4 gaai1 sai1	興華街西a
+hing3 wan4 gaai1	慶雲街k
+hing3 wo4 gaai1	興和街a
+hing3 wong6 gaai1	興旺街a
+hip3 diu6 dou6	協調道a
+hip3 jan1 gaai1	協欣街k
+hip3 tiu4 dou6	協調道a
+hip3 wo4 gaai1	協和街k
+hip3 wo4 lei5	協和里k
+hip3 wo6 gaai1	協和街a
+hip3 wo6 lei5	協和里a
+hiu2 bo1 ging3	曉波徑k
+hiu2 ceoi3 gaai1	曉翠街k
+hiu2 gwong1 gaai1	曉光街k
+hiu2 juk6 ging3	曉育徑k
+hiu2 ming4 gaai1	曉明街k
+hiu2 wan6 lou6	曉運路k
+ho4 bak1 dai6 baat3 gaai1	河北第八街k
+ho4 bak1 dai6 cat1 gaai1	河北第七街k
+ho4 bak1 dai6 gau2 gaai1	河北第九街k
+ho4 bak1 dai6 jat1 gaai1	河北第一街k
+ho4 bak1 dai6 ji6 gaai1	河北第二街k
+ho4 bak1 dai6 luk6 gaai1	河北第六街k
+ho4 bak1 dai6 ng5 gaai1	河北第五街k
+ho4 bak1 dai6 saam1 gaai1	河北第三街k
+ho4 bak1 dai6 sap6 gaai1	河北第十街k
+ho4 bak1 dai6 sap6 jat1 gaai1	河北第十一街k
+ho4 bak1 dai6 sap6 ji6 gaai1	河北第十二街k
+ho4 bak1 dai6 sei3 gaai1	河北第四街k
+ho4 bak1 lei5	河北里k
+ho4 bui3 gaai1	河背街k
+ho4 bui6 gaai1	河背街a
+ho4 dung1 dou6	何東道k
+ho4 gaa1 jyun4 haang4 jan4 tin1 kiu4	何家園行人天橋a
+ho4 gaa1 jyun4 hang4 jan4 tin1 kiu4	何家園行人天橋a
+ho4 gaa1 jyun4 hang6 jan4 tin1 kiu4	何家園行人天橋a
+ho4 gaa1 jyun4 hong4 jan4 tin1 kiu4	何家園行人天橋a
+ho4 gwok3 lei5	何郭里k
+ho4 hing1 gaai1	河興街k
+ho4 hing3 gaai1	河興街a
+ho4 laan4 gaai1	荷蘭街k
+ho4 laan4 ging3	荷蘭徑k
+ho4 lei5 wut6 dou6	荷李活道k
+ho4 lik1 bui3 gaai1	河瀝背街k
+ho4 lik1 bui6 gaai1	河瀝背街a
+ho4 man2 tin4 gaai1	何文田街a
+ho4 man2 tin4 saan1 dou6	何文田山道a
+ho4 man4 tin4 gaai1	何文田街k
+ho4 man4 tin4 saan1 dou6	何文田山道k
+ho4 noi6 dou6	河內道k
+ho4 pong4 gaai1	河傍街k
+ho4 soeng5 hoeng1 lou6	河上鄉路a
+ho4 soeng5 hoeng1 paai4 fung1 lou6	河上鄉排峰路a
+ho4 soeng6 hoeng1 lou6	河上鄉路a
+ho4 soeng6 hoeng1 paai4 fung1 lou6	河上鄉排峰路a
+ho4 tin4 gaai1	河田街k
+ho4 tong4 dou6	荷塘道k
+ho4 wong6 gaai1	河旺街k
+ho6 laan4 gaai1	荷蘭街a
+ho6 laan4 ging3	荷蘭徑a
+ho6 lei5 wut6 dou6	荷李活道a
+ho6 loeng4 lei5	賀良里k
+ho6 tong4 dou6	荷塘道a
+hoeng1 ce1 gaai1	香車街k
+hoeng1 dou2 dou6	香島道k
+hoeng1 faa1 ging3	香花徑k
+hoeng1 fan2 liu4 gaai1	香粉寮街k
+hoeng1 gong2 ou3 wan6 ging3	香港奧運徑k
+hoeng1 gong2 zai2 daai6 dou6	香港仔大道k
+hoeng1 gong2 zai2 gau6 daai6 gaai1	香港仔舊大街k
+hoeng1 gong2 zai2 hoi2 pong4 dou6	香港仔海傍道k
+hoeng1 gong2 zai2 seoi2 tong4 dou6	香港仔水塘道k
+hoeng1 gong2 zi2 daai6 dou6	香港仔大道a
+hoeng1 gong2 zi2 gau6 daai6 gaai1	香港仔舊大街a
+hoeng1 gong2 zi2 hoi2 pong4 dou6	香港仔海傍道a
+hoeng1 gong2 zi2 seoi2 tong4 dou6	香港仔水塘道a
+hoeng1 jip6 dou6	香葉道k
+hoeng1 jip6 ging3	香葉徑k
+hoeng1 jyun4 wai4 gung1 lou6	香園圍公路k
+hoeng1 si6 wui5 fong1	鄉事會坊a
+hoeng1 si6 wui5 gaai1	鄉事會街a
+hoeng1 si6 wui6 fong1	鄉事會坊a
+hoeng1 si6 wui6 gaai1	鄉事會街a
+hoeng1 syut3 dou6	香雪道k
+hoeng2 sek6 zek3	響石脊k
+hoeng2 sing4 gaai1	享成街k
+hoeng2 wo4 gaai1	享和街k
+hoeng2 wo6 gaai1	享和街a
+hoeng2 zung1 lou6	響鐘路k
+hoi1 jyun4 dou6	開源道k
+hoi1 peng4 dou6	開平道a
+hoi1 ping4 dou6	開平道k
+hoi2 aan3 gaai1	海晏街k
+hoi2 baa3 gaai1	海壩街k
+hoi2 ban1 dou6	海濱道k
+hoi2 bou2 lou6	海寶路k
+hoi2 cing4 gaai1	海澄街k
+hoi2 cing4 ging3 jat1 dyun6	海澄徑一段k
+hoi2 cing4 ging3 ji6 dyun6	海澄徑二段k
+hoi2 cing4 lou6	海澄路k
+hoi2 cing4 wu4 bun6 lou6	海澄湖畔路k
+hoi2 dak1 gaai1	海德街k
+hoi2 faan4 dou6	海帆道k
+hoi2 fai1 dou6	海輝道k
+hoi2 fong4 dou6	海防道k
+hoi2 fu3 gaai1	海富街k
+hoi2 fung1 ging3	海蜂徑k海風徑k
+hoi2 ging2 gaai1	海景街k
+hoi2 gok2 gaai1	海角街a
+hoi2 gok3 gaai1	海角街k
+hoi2 gwai3 lou6	海貴路k
+hoi2 gwong1 gaai1	海光街k
+hoi2 haa5 lou6	海下路a
+hoi2 haa5 waan1 zi6 jin4 gaau3 juk6 ging3	海下灣自然教育徑a
+hoi2 haa6 lou6	海下路k
+hoi2 haa6 waan1 zi6 jin4 gaau3 juk6 ging3	海下灣自然教育徑k
+hoi2 hing1 lou6	海興路k
+hoi2 hing3 lou6	海興路a
+hoi2 hong1 gaai1	海康街k
+hoi2 jat6 dou6	海逸道k
+hoi2 ji4 lou6	海怡路k
+hoi2 jin3 ging3	海燕徑k
+hoi2 joeng4 gung1 jyun4 dou6	海洋公園道k
+hoi2 jyu6 gaai1	海裕街k
+hoi2 laam4 ging3	海藍徑k
+hoi2 lai6 gaai1	海麗街k
+hoi2 lei6 gaai1	海利街k
+hoi2 long6 ging3	海浪徑k
+hoi2 maa5 ging3	海馬徑k
+hoi2 ming4 lou6	海鳴路k
+hoi2 ning4 gaai1	海寧街k
+hoi2 ning4 ging3	海寧徑k
+hoi2 on1 lou6	海安路k
+hoi2 pong4 dou6	海傍道k
+hoi2 pong4 gaai1	海傍街k
+hoi2 pong4 lou6	海旁路k
+hoi2 saa1 ging3	海沙徑k
+hoi2 sing6 lou6	海盛路k
+hoi2 taan1 dou6	海灘道k
+hoi2 taan4 gaai1	海壇街k
+hoi2 tai4 gaai1	海堤街k
+hoi2 tai4 ging3	海堤徑k
+hoi2 tin1 ging3	海天徑k
+hoi2 ting4 dou6	海庭道k
+hoi2 tong4 ging3	海棠徑k
+hoi2 tong4 lou6	海棠路k
+hoi2 waa4 lou6	海華路k
+hoi2 waan1 gaai1	海灣街k
+hoi2 wang4 dou6	海泓道k
+hoi2 wing4 lou6	凱榮路k海榮路k
+hoi2 zaak6 gaai1	海澤街k
+hoi2 zyu1 lou6	海珠路k
+hok6 coeng4 gaai1	鶴翔街k
+hok6 haau6 lou6	學校路k
+hok6 jyu4 lei5	學餘里k
+hok6 jyun4 dung1 gaai1	鶴園東街k
+hok6 jyun4 gaai1	鶴園街k
+hok6 jyun4 lei5	鶴園里k
+hok6 lam4 lei5	學林里k
+hok6 ling4 gaai1	鶴齡街k
+hok6 sau2 dou6	鶴藪道k
+hok6 sau2 gaau1 jau4 ging3	鶴藪郊遊徑k
+hok6 sau2 seoi2 tong4 gaa1 lok6 ging3	鶴藪水塘家樂徑k
+hok6 sau2 seoi2 tong4 gaa1 ngok6 ging3	鶴藪水塘家樂徑a
+hok6 zeoi2 dou6	鶴咀道k
+hon3 gaa1 lou6	漢家路k
+hon3 hau2 dou6	漢口道k
+hon3 ning4 deon6 dou6	漢寧頓道k
+hong1 bou2 lou6	康寶路k
+hong1 coeng4 gaai1	康祥街k
+hong1 cyun1 lou6	康村路k
+hong1 daat6 ging3	康達徑k
+hong1 dak1 dou6	康德道k
+hong1 ding6 ging3	康定徑k
+hong1 ding6 lou6	康定路k
+hong1 fai1 lou6	康輝路k
+hong1 fu3 lou6	康富路k
+hong1 fuk1 toi4	康福臺k
+hong1 gin6 lou6	康健路k
+hong1 ging2 gaai1	康景街k
+hong1 jip6 gaai1	康業街k
+hong1 jyu6 gaai1	康愉街k
+hong1 koeng4 gaai1	康強街k
+hong1 koeng5 gaai1	康強街a
+hong1 lei6 dou6	康利道k
+hong1 lok6 dou6	康樂道k
+hong1 lok6 dung1 lou6	康樂東路k
+hong1 lok6 gaai1	康樂街k
+hong1 lok6 gwong2 coeng4	康樂廣場k
+hong1 lok6 jyun4 dai6 baat3 gaai1	康樂園第八街k
+hong1 lok6 jyun4 dai6 cat1 gaai1	康樂園第七街k
+hong1 lok6 jyun4 dai6 gau2 gaai1	康樂園第九街k
+hong1 lok6 jyun4 dai6 jat1 gaai1	康樂園第一街k
+hong1 lok6 jyun4 dai6 ji6 gaai1	康樂園第二街k
+hong1 lok6 jyun4 dai6 ji6 sap6 baat3 gaai1	康樂園第二十八街k
+hong1 lok6 jyun4 dai6 ji6 sap6 cat1 gaai1	康樂園第二十七街k
+hong1 lok6 jyun4 dai6 ji6 sap6 gaai1	康樂園第二十街k
+hong1 lok6 jyun4 dai6 ji6 sap6 jat1 gaai1	康樂園第二十一街k
+hong1 lok6 jyun4 dai6 ji6 sap6 ji6 gaai1	康樂園第二十二街k
+hong1 lok6 jyun4 dai6 ji6 sap6 luk6 gaai1	康樂園第二十六街k
+hong1 lok6 jyun4 dai6 ji6 sap6 ng5 gaai1	康樂園第二十五街k
+hong1 lok6 jyun4 dai6 ji6 sap6 saam1 gaai1	康樂園第二十三街k
+hong1 lok6 jyun4 dai6 ji6 sap6 sei3 gaai1	康樂園第二十四街k
+hong1 lok6 jyun4 dai6 luk6 gaai1	康樂園第六街k
+hong1 lok6 jyun4 dai6 ng5 gaai1	康樂園第五街k
+hong1 lok6 jyun4 dai6 saam1 gaai1	康樂園第三街k
+hong1 lok6 jyun4 dai6 sap6 baat3 gaai1	康樂園第十八街k
+hong1 lok6 jyun4 dai6 sap6 cat1 gaai1	康樂園第十七街k
+hong1 lok6 jyun4 dai6 sap6 gaai1	康樂園第十街k
+hong1 lok6 jyun4 dai6 sap6 gau2 gaai1	康樂園第十九街k
+hong1 lok6 jyun4 dai6 sap6 jat1 gaai1	康樂園第十一街k
+hong1 lok6 jyun4 dai6 sap6 ji6 gaai1	康樂園第十二街k
+hong1 lok6 jyun4 dai6 sap6 luk6 gaai1	康樂園第十六街k
+hong1 lok6 jyun4 dai6 sap6 ng5 gaai1	康樂園第十五街k
+hong1 lok6 jyun4 dai6 sap6 sei3 gaai1	康樂園第十四街k
+hong1 lok6 jyun4 dai6 sei3 gaai1	康樂園第四街k
+hong1 lok6 jyun4 lou6	康樂園路k
+hong1 lok6 jyun4 si5 zung1 sam1 ging3	康樂園市中心徑k
+hong1 lok6 jyun4 si5 zung3 sam1 ging3	康樂園市中心徑a
+hong1 lok6 sai1 lou6	康樂西路k
+hong1 man4 gaai1	康民街k
+hong1 ngok6 dou6	康樂道a
+hong1 ngok6 dung1 lou6	康樂東路a
+hong1 ngok6 gaai1	康樂街a
+hong1 ngok6 gwong2 coeng4	康樂廣場a
+hong1 ngok6 jyun4 dai6 baat3 gaai1	康樂園第八街a
+hong1 ngok6 jyun4 dai6 cat1 gaai1	康樂園第七街a
+hong1 ngok6 jyun4 dai6 gau2 gaai1	康樂園第九街a
+hong1 ngok6 jyun4 dai6 jat1 gaai1	康樂園第一街a
+hong1 ngok6 jyun4 dai6 ji6 gaai1	康樂園第二街a
+hong1 ngok6 jyun4 dai6 ji6 sap6 baat3 gaai1	康樂園第二十八街a
+hong1 ngok6 jyun4 dai6 ji6 sap6 cat1 gaai1	康樂園第二十七街a
+hong1 ngok6 jyun4 dai6 ji6 sap6 gaai1	康樂園第二十街a
+hong1 ngok6 jyun4 dai6 ji6 sap6 jat1 gaai1	康樂園第二十一街a
+hong1 ngok6 jyun4 dai6 ji6 sap6 ji6 gaai1	康樂園第二十二街a
+hong1 ngok6 jyun4 dai6 ji6 sap6 luk6 gaai1	康樂園第二十六街a
+hong1 ngok6 jyun4 dai6 ji6 sap6 ng5 gaai1	康樂園第二十五街a
+hong1 ngok6 jyun4 dai6 ji6 sap6 saam1 gaai1	康樂園第二十三街a
+hong1 ngok6 jyun4 dai6 ji6 sap6 sei3 gaai1	康樂園第二十四街a
+hong1 ngok6 jyun4 dai6 luk6 gaai1	康樂園第六街a
+hong1 ngok6 jyun4 dai6 ng5 gaai1	康樂園第五街a
+hong1 ngok6 jyun4 dai6 saam1 gaai1	康樂園第三街a
+hong1 ngok6 jyun4 dai6 sap6 baat3 gaai1	康樂園第十八街a
+hong1 ngok6 jyun4 dai6 sap6 cat1 gaai1	康樂園第十七街a
+hong1 ngok6 jyun4 dai6 sap6 gaai1	康樂園第十街a
+hong1 ngok6 jyun4 dai6 sap6 gau2 gaai1	康樂園第十九街a
+hong1 ngok6 jyun4 dai6 sap6 jat1 gaai1	康樂園第十一街a
+hong1 ngok6 jyun4 dai6 sap6 ji6 gaai1	康樂園第十二街a
+hong1 ngok6 jyun4 dai6 sap6 luk6 gaai1	康樂園第十六街a
+hong1 ngok6 jyun4 dai6 sap6 ng5 gaai1	康樂園第十五街a
+hong1 ngok6 jyun4 dai6 sap6 sei3 gaai1	康樂園第十四街a
+hong1 ngok6 jyun4 dai6 sei3 gaai1	康樂園第四街a
+hong1 ngok6 jyun4 lou6	康樂園路a
+hong1 ngok6 jyun4 si5 zung1 sam1 ging3	康樂園市中心徑a
+hong1 ngok6 sai1 lou6	康樂西路a
+hong1 nin4 ging3	康年徑k
+hong1 ning4 dou6	康寧道k
+hong1 on1 gaai1	康安街k
+hong1 paak3 gaau1 jau4 ging3	康柏郊遊徑k
+hong1 paak3 ging3	康柏徑k
+hong1 paak3 kiu4	康柏橋k
+hong1 peng4 gaai1	康平街a
+hong1 ping4 gaai1	康平街k
+hong1 saan1	康山k
+hong1 saan1 dou6	康山道k
+hong1 saan1 dou6 tin1 kiu4	康山道天橋k
+hong1 sing4 ging3	康城徑k
+hong1 sing4 lou6	康城路k
+hong1 sing6 gaai1	康盛街k
+hong1 taai3 ging3	康泰徑k
+hong1 wan6 ging3	康運徑k
+hong1 wing4 ging3	康榮徑k
+hong1 zong1 dou6	康莊道k
+hong4 sin6 dung1 lou6	航膳東路k
+hong4 sin6 lei5	行善里a
+hong4 sin6 sai1 lou6	航膳西路k
+hong4 tin1 sing4 dung1 lou6	航天城東路k
+hong4 tin1 sing4 gaau1 wui6 cyu3	航天城交匯處k
+hong4 tin1 sing4 gaau1 wui6 cyu5	航天城交匯處a
+hong4 tin1 sing4 lou6	航天城路k
+hong4 zin2 dou6	航展道k
+hong4 zing3 dou6	行政道a
+hong4 zing3 lou6	行政路a
+hong6 zai2 gaai1	巷仔街k
+hong6 zi2 gaai1	巷仔街a
+hou2 ging2 toi4	好景台k
+hou2 lei6 gaai1	好利街k
+hou3 ging2 toi4	好景台a
+hou3 lei6 gaai1	好利街a
+hou4 cung1 bak1 lou6	蠔涌北路k
+hou4 cung1 gu2 dou6	蠔涌古道k
+hou4 cung1 lou6	蠔涌路k
+hou4 zau1 lou6	蠔洲路k
+hou6 coi4 lei5	浩財里k
+hou6 faat3 lei5	浩發里k
+hou6 fuk1 gaai1	浩福街k
+hou6 hoi2 gaai1	浩海街k
+hou6 joeng4 gaai1	浩洋街k
+hou6 syun4 gaai1	浩船街k
+hou6 wan6 gaai1	浩運街k
+hung2 ling5 bak1 lou6	孔嶺北路k
+hung2 zoek2 dou6	孔雀道a
+hung2 zoek3 dou6	孔雀道k
+hung4 coeng4 lou6	洪祥路k
+hung4 dak1 lou6	洪德路k
+hung4 faa1 ham3 lou6	紅花磡路k
+hung4 fuk1 gaai1	鴻福街k
+hung4 fung1 ging3	紅楓徑k
+hung4 gei1 lou6	洪基路k
+hung4 gwong1 gaai1	鴻光街k
+hung4 ham3 dou6	紅磡道k
+hung4 ham3 jiu2 dou6	紅磡繞道k
+hung4 ham3 naam4 dou6	紅磡南道k
+hung4 ham3 waan1 gaai1	紅磡灣街k
+hung4 hing1 dou6	鴻興道k
+hung4 hing1 dou6 tin1 kiu4	鴻興道天橋k
+hung4 hing3 dou6	鴻興道a
+hung4 hing3 dou6 tin1 kiu4	鴻興道天橋a
+hung4 ho4 lou6	紅荷路k
+hung4 ho6 lou6	紅荷路a
+hung4 jip6 gaai1	鴻業街k
+hung4 jyu4 lou6	洪儒路k
+hung4 jyun4 lou6	洪元路k
+hung4 kiu4	紅橋k
+hung4 kiu4 lei5	紅橋里k
+hung4 lai6 dou6	紅荔道k
+hung4 lam4 lou6	紅林路k
+hung4 ling4 gaai1	紅菱街k
+hung4 loeng6 lou6	洪亮路k
+hung4 lok6 dou6	紅樂道k
+hung4 lyun4 dou6	紅鸞道k
+hung4 min4 ging3	紅棉徑k
+hung4 min4 lou6	紅棉路k
+hung4 min4 wai4	紅棉圍k
+hung4 mui2 guk1 lou6	紅梅谷路a
+hung4 mui2 lou6	紅梅路a
+hung4 mui4 guk1 lou6	紅梅谷路k
+hung4 mui4 lou6	紅梅路k
+hung4 ngaa1 lou6	洪雅路a
+hung4 ngaa5 lou6	洪雅路k
+hung4 ngok6 dou6	紅樂道a
+hung4 on1 lei5	洪安里k
+hung4 paak3 lou6	洪柏路k
+hung4 peng4 lou6	洪平路a
+hung4 ping4 lou6	洪平路k
+hung4 saan1 dou6	紅山道k
+hung4 seoi2 kiu4 daai6 gaai1	洪水橋大街k
+hung4 seoi2 kiu4 tin4 sam1 lou6	洪水橋田心路k
+hung4 seon6 lou6	洪順路k
+hung4 sing3 gaai1	洪聖街k
+hung4 syu6 lam4 fau4 kiu4	紅樹林浮橋k
+hung4 tai4 lou6	洪堤路k
+hung4 tin1 lou6	洪天路k
+hung4 tou4 dou6	鴻圖道k
+hung4 wan6 gaai1	鴻運街k
+hung4 zi3 lou6	洪志路k
+jam1 ming4 lou6	欽明路k
+jam1 zau1 gaai1	欽州街k
+jam1 zau1 gaai1 sai1	欽州街西k
+jan1 ceoi3 gaai1	茵翠街k
+jan1 coeng4 dou6	欣翔道k
+jan1 dak6 laai1 hang2 daai6 dou6	因特拉肯大道k
+jan1 ging2 lou6	欣景路k
+jan1 jip6 gaai1	欣業街k
+jan1 ou3 dou6	欣澳道k
+jan1 peng4 dou6	恩平道a
+jan1 ping4 dou6	恩平道k
+jan1 sing6 lei5	欣盛里k
+jan1 waa4 gaai1	欣華街k
+jan1 wing4 gaai1	欣榮街k
+jan2 wo4 lei5	人和里a
+jan4 fong1 gaai1	仁芳街k
+jan4 fung1 gaai1	仁風街k
+jan4 hing1 gaai1	仁興街k
+jan4 hing3 gaai1	仁興街a
+jan4 ji6 lou6	仁義路k
+jan4 jung5 gaai1	仁勇街k
+jan4 jyu5 wai4	仁宇圍k
+jan4 lok6 fong1	仁樂坊k
+jan4 ngok6 fong1	仁樂坊a
+jan4 oi3 gaai1	仁愛街k
+jan4 oi3 tong4 gaai1	仁愛堂街k
+jan4 wo4 lei5	人和里k
+jan4 wo6 lei5	人和里a
+jan4 zai3 gaai1	仁濟街k
+jan4 zing3 gaai1	仁政街k
+jap6 seoi2 hau2 lou6	入水口路k
+jat1 ming4 lou6	一鳴路k
+jat6 ceot1 daai6 dou6	日出大道k
+jat6 coeng4 gaai1	逸祥街k
+jat6 dung1 gaai1	逸東街k
+jat6 fu3 lei5	日富里k
+jat6 gaai1	日街k
+jat6 jiu4 lou6	逸遙路k
+jat6 kwai4 ging3	日葵徑k
+jat6 lam4 dou6	逸林道k
+jat6 lam4 fong1	逸林坊k
+jat6 lam4 ging3	逸林徑k
+jat6 lam4 lei5	逸林里k
+jat6 lam4 lou6	逸林路k
+jat6 lok6 zek3	日落脊k
+jat6 ngaa1 lei5	逸雅里a
+jat6 ngaa5 lei5	逸雅里k
+jat6 noi6 ngaa5 daai6 dou6 dung1	日內瓦大道東k
+jat6 noi6 ngaa5 daai6 dou6 naam4	日內瓦大道南k
+jat6 san1 gaai1	日新街k
+jat6 sin6 gaai1	日善街k
+jat6 taai3 gaai1	逸泰街k
+jau1 ging2 lei5	優景里k
+jau2 coeng4 dou6	友翔道a
+jau2 cyun4 gaai1	友全街a
+jau2 oi3 lou6	友愛路a
+jau2 sin6 gaai1	友善街a
+jau2 wing4 gaai1	友榮街a
+jau4 bok3 lou6	攸壆路k
+jau4 ding6 gaai1	悠定街k
+jau4 fu3 lou6	油庫路k
+jau4 gaai1	油街k
+jau4 gong1 lou6	油缸路k
+jau4 ji6 lei5	由義里k
+jau4 jyu2 waan1 cyun1 dou6	魷魚灣村道k
+jau4 jyu4 waan1 cyun1 dou6	魷魚灣村道a
+jau4 lai6 lou6	悠麗路k
+jau4 lung4 ging3	游龍徑k
+jau4 maa4 dei6 gaau1 wui6 cyu3	油麻地交匯處k
+jau4 maa4 dei6 gaau1 wui6 cyu5	油麻地交匯處a
+jau4 maa4 ham3 lou6	油麻磡路k
+jau4 on1 gaai1	悠安街k
+jau4 tin4 dung1 lou6	攸田東路k
+jau4 tin4 sai1 lou6	攸田西路k
+jau4 tong4 dou6	油塘道k
+jau4 tong4 lei5	油塘里k
+jau5 coeng4 dou6	友翔道k
+jau5 cyun4 gaai1	友全街k
+jau5 hong1 gaai1	有康街k
+jau5 oi3 lou6	友愛路k
+jau5 seon3 gaai1	有信街k
+jau5 sin6 gaai1	友善街k
+jau5 wing4 gaai1	友榮街k
+jau6 jat1 geoi1 dou6	又一居道k
+jau6 man4 gaai1	祐民街k
+jau6 mun5 gaai1	祐滿街k
+jau6 san1 gaai1	又新街k
+je4 lei6 go1 lou6	耶利哥路k
+ji1 guk6 gaai1	醫局街k
+ji1 guk6 sai1 gaai1	醫局西街k
+ji1 jyun2 dou6	醫院道k
+ji1 jyun2 ging3	醫院徑k
+ji1 lei6 gan6 gaai1	伊利近街k
+ji1 lei6 kan5 gaai1	伊利近街a
+ji1 lei6 oi3 dou6	依利愛道k
+ji1 lei6 saa1 baak3 ji1 jyun2 lou6	伊利沙伯醫院路k
+ji1 saa1 lei5	伊沙里k
+ji1 wing4 gaai1	伊榮街k
+ji2 tin1 zek3	倚天脊k
+ji4 ceon1 gaai1	宜春街k
+ji4 coeng1 gaai1	宜昌街k
+ji4 dung1 lou6	怡東路k
+ji4 fung1 gaai1	怡豐街k
+ji4 ging2 dou6	怡景道k
+ji4 hong1 gaai1	怡康街k
+ji4 hong1 ging3	怡康徑k
+ji4 leon4 gaai1	彝倫街k
+ji4 lok6 gaai1	怡樂街k
+ji4 lok6 ging3	怡樂徑k
+ji4 naam4 lou6	怡南路k
+ji4 ngaa1 lou6	怡雅路a
+ji4 ngaa5 lou6	怡雅路k
+ji4 ngok6 gaai1	怡樂街a
+ji4 ngok6 ging3	怡樂徑a
+ji4 on1 gaai1	宜安街k
+ji4 seon6 gaai1	怡順街k
+ji4 sing4 fong1	怡成坊k
+ji4 sing6 gaai1	怡盛街k
+ji4 sing6 lei5	怡盛里k
+ji4 taai3 gaai1	怡泰街k
+ji4 wo4 gaai1	怡和街k
+ji4 wo6 gaai1	怡和街a
+ji4 zeng3 lei5	宜正里a
+ji4 zing3 lei5	宜正里k
+ji5 maa5 ng5 si1 lou6	以馬忤斯路k
+ji5 maa5 ng6 si1 lou6	以馬忤斯路a
+ji6 bei1 fong1	二陂坊k
+ji6 bei1 zan3 lou6	二陂圳路k
+ji6 bun2 dou6	義本道k
+ji6 dak1 dou6	義德道k
+ji6 hou6 kiu4	二號橋k
+ji6 waai4 ging3	義懷徑k
+jik1 kwan4 dou6	益群道k
+jik6 jam3 gaai1	奕蔭街k
+jik6 jyun4 lou6	亦園路k
+jim5 bou3 fong2 gaai1	染布房街a
+jim5 bou3 fong4 gaai1	染布房街k
+jim6 maa5 dou6	艷馬道k
+jin1 coeng1 lou6	煙囱路k
+jin1 cong2 gaai1	煙廠街k
+jin1 cung1 lou6	煙囪路k煙囱路a
+jin2 ngai6 dou6	演藝道k
+jin2 tai3 zi1 lou6	演替之路k
+jin3 gong1 lou6	燕崗路k
+jin3 on1 gaai1	燕安街k
+jin4 geoi1 lei5	賢居里k
+jin4 man2 lai5 si6 dou6	延文禮士道a
+jin4 man4 lai5 si6 dou6	延文禮士道k
+jin4 ping4 dou6	延坪道k
+jing1 caau4 saan1 zi6 jin4 gaau3 juk6 ging3	鷹巢山自然教育徑k
+jing1 coi4 ging3	英才徑k
+jing1 fai1 toi4	英輝臺k
+jing1 joeng4 gaai1	鷹揚街k
+jing1 tou4 gaai1	櫻桃街k
+jing1 tou4 gaai1 haang4 ce1 seoi6 dou6	櫻桃街行車隧道a
+jing1 tou4 gaai1 hang4 ce1 seoi6 dou6	櫻桃街行車隧道a
+jing1 tou4 gaai1 hang6 ce1 seoi6 dou6	櫻桃街行車隧道a
+jing1 tou4 gaai1 hong4 ce1 seoi6 dou6	櫻桃街行車隧道a
+jing1 tou4 ging3	櫻桃徑k
+jing1 waa4 gaai1	英華街k
+jing1 wong4 dou6	英皇道k
+jing2 ho4 lou6	映河路k
+jing2 jip6 lou6	影業路k
+jing4 baak3 nung4 lou6	營伯農路k
+jing4 dung1 lou6	迎東路k
+jing4 fuk1 gaai1	盈福街k
+jing4 fung6 lei5	盈鳳里k
+jing4 hei1 lou6	迎禧路k
+jing4 hoi2 lou6	迎海路k
+jing4 hong1 gaai1	迎康街k
+jing4 lok6 lou6	迎樂路k
+jing4 ngok6 lou6	迎樂路a
+jing4 pun4 gaai1	營盤街k
+jing4 wan6 lei5	迎運里k
+jip6 coeng3 gaai1	業暢街k
+jip6 faat3 gaai1	業發街k
+jip6 fung1 gaai1	業豐街k
+jip6 hing1 gaai1	業興街k
+jip6 hing3 gaai1	業興街a
+jip6 kan4 gaai1	業勤街k
+jip6 sing4 gaai1	業成街k
+jip6 wo4 gaai1	業和街k
+jip6 wo6 gaai1	業和街a
+jip6 wong6 lou6	業旺路k
+jiu4 wai4 gaai1	窰圍街k
+jiu6 dung1 gaai1	耀東街k
+jiu6 hing1 dou6	耀興道k
+jiu6 hing3 dou6	耀興道a
+jiu6 saa1 lou6	耀沙路k
+jiu6 sing1 gaai1	耀星街k
+jiu6 waa4 gaai1	耀華街k
+jiu6 wing4 gaai1	耀榮街k
+jiu6 wing4 lei5	耀榮里k
+joek3 dou6	約道k
+joeng4 ceng1 lei5	楊青里a
+joeng4 ceng1 lou6	楊青路a
+joeng4 cing1 lei5	楊青里k
+joeng4 cing1 lou6	楊青路k
+joeng4 cung4 gaai1	洋松街k
+joeng4 faan4 lei5 bak1	揚帆里北k
+joeng4 faan4 lei5 naam4	揚帆里南k
+joeng4 ging2 lou6	楊景路k
+joeng4 kwai4 ging3	洋葵徑k
+joeng4 lau5 ging3	楊柳徑k
+joeng4 uk1 dou6	楊屋道k
+joeng4 zi2 ging1 ging3	洋紫荊徑k
+juk1 hok6 lei5	毓學里k
+juk1 jat6 gaai1	旭日街k
+juk1 ngaa1 lei5	毓雅里a
+juk1 ngaa5 lei5	毓雅里k
+juk1 sau3 gaai1	毓秀街k
+juk1 sau3 lei5	毓秀里k
+juk1 sing1 dou6	旭昇道k
+juk1 taai3 gaai1	沃泰街k
+juk1 waa4 gaai1	毓華街k
+juk1 waa4 lei5	毓華里k
+juk1 wo4 dou6	旭龢道k
+juk6 coi4 dou6	育才道k
+juk6 hong1 gaai1	育康街k
+juk6 jin4 fong1	育賢坊k
+juk6 kwan4 gaai1	育群街k
+juk6 laan4 ging3	玉蘭徑k
+juk6 laan4 lou6	玉蘭路k
+juk6 sek6 lei5	玉石里k
+juk6 sing4 gaai1	玉成街k
+jung1 ji4 lou6	雍宜路k
+jung1 ping4 ging3	雍坪徑k
+jung2 long6 lou6	湧浪路k
+jung4 ceoi3 ging3	榕翠徑k
+jung4 jung4 lou6	容容路k
+jung4 jyun4 lou6	庸園路k
+jung4 syu6 waan1 daai6 gaai1	榕樹灣大街k
+jung4 syu6 waan1 gwong2 coeng4 lou6	榕樹灣廣場路k
+jung4 syu6 waan1 hau6 gaai1	榕樹灣後街k
+jyu2 si5 coeng4 dou6	魚市場道k
+jyu4 ceoi3 gaai1	瑜翠街k
+jyu4 fai1 dou6	漁暉道k
+jyu4 fung1 gaai1	漁豐街k
+jyu4 go1 gaai1	漁歌街k
+jyu4 gwong1 dou6	漁光道k
+jyu4 hing3 lei5	餘慶里k
+jyu4 lam4 toi4	儒林臺k
+jyu4 lei6 gaai1	漁利街k
+jyu4 lok6 lei5	餘樂里k
+jyu4 ngok6 lei5	餘樂里a
+jyu4 on1 gaai1	漁安街k
+jyu4 on1 jyun2 dou6	漁安苑道k
+jyu4 si5 coeng4 dou6	魚市場道a
+jyu4 syu6 gaai1	榆樹街k
+jyu4 wok6 gaai1	漁獲街k
+jyu5 syun1 lei5	乳酸里k
+jyu5 zau1 gaai1	汝州街k
+jyu5 zau1 sai1 gaai1	汝州西街k
+jyu6 dung1 lou6	裕東路k
+jyu6 ging2 fong1	裕景坊k
+jyu6 ging2 gaai1	愉景街k
+jyu6 ging2 saan1 dou6	愉景山道k
+jyu6 ging2 waan1 dou6	愉景灣道k
+jyu6 ging2 waan1 seoi6 dou6	愉景灣隧道k
+jyu6 man4 fong1	裕民坊k
+jyu6 on1 lei5	寓安里k
+jyu6 taai3 lou6	裕泰路k
+jyu6 wing4 ging3	裕榮徑k
+jyun4 coeng1 lei5	源昌里k
+jyun4 cyun4 gu2 dou6	元荃古道k
+jyun4 daai6 lou6	元大路k
+jyun4 deon1 gaau1 jau4 ging3	圓墩郊遊徑k
+jyun4 deon1 wai4	圓墩圍k
+jyun4 faat3 ging3	元發徑k
+jyun4 fuk1 lei5	元福里k
+jyun4 hing3 lei5	元慶里k
+jyun4 hong1 gaai1	源康街k
+jyun4 je5 maan6 jau4 ging3	原野漫遊徑k
+jyun4 jyun5 gaai1	源遠街k
+jyun4 kwong3 nap1 gaai1	鉛礦凹街k
+jyun4 long5 bak1 jiu2 dou6	元朗北繞道k
+jyun4 long5 daai6 maa5 lou6	元朗大馬路k
+jyun4 long5 dung1 sing4 lei5 lou6	元朗東成里路k
+jyun4 long5 dung1 tai4 gaai1	元朗東堤街k
+jyun4 long5 gau6 heoi1 lou6	元朗舊墟路k
+jyun4 long5 gung1 lou6	元朗公路k
+jyun4 long5 hong1 lok6 lou6	元朗康樂路k
+jyun4 long5 hong1 ngok6 lou6	元朗康樂路a
+jyun4 long5 keoi1 daan1 ce1 zyu2 gon3 sin3	元朗區單車主幹綫k
+jyun4 long5 on1 hing1 gaai1	元朗安興街k
+jyun4 long5 on1 hing3 gaai1	元朗安興街a
+jyun4 long5 on1 lok6 lou6	元朗安樂路k
+jyun4 long5 on1 ngok6 lou6	元朗安樂路a
+jyun4 long5 on1 ning4 lou6	元朗安寧路k
+jyun4 long5 paau3 zoeng3 fong1	元朗炮仗坊k
+jyun4 long5 sai1 wui4 syun4 cyu3	元朗西迴旋處k
+jyun4 long5 sai1 wui4 syun4 cyu5	元朗西迴旋處a
+jyun4 long5 san1 gaai1	元朗新街k
+jyun4 long5 taai3 coeng4 gaai1	元朗泰祥街k
+jyun4 long5 taai3 hang4 gaai1	元朗泰衡街k
+jyun4 long5 tai2 juk6 lou6	元朗體育路k
+jyun4 lung4 gaai1	元龍街k
+jyun4 ngai6 gaai1	園藝街k
+jyun4 on1 gaai1	源安街k
+jyun4 seon6 wai4	源順圍k
+jyun4 sin6 lou6	完善路k
+jyun4 sing1 lei5	元勝里a
+jyun4 sing3 lei5	元勝里k
+jyun4 wo4 lou6	源禾路k
+jyun4 zau1 gaai1	元州街k
+jyun4 zau1 gok2 lou6	圓洲角路a
+jyun4 zau1 gok3 lou6	圓洲角路k
+jyun4 zau1 zai2 lei5	元洲仔里k
+jyun4 zau1 zi2 lei5	元洲仔里a
+jyun4 zing3 lou6	元政路k
+jyun5 joeng4 lei5 bak1	遠洋里北k
+jyun5 joeng4 lei5 naam4	遠洋里南k
+jyut6 gaai1	月街k
+jyut6 gwai3 ging3	月桂徑k
+jyut6 hoi2 gaai1	悅海街k
+jyut6 jyun4 gaai1	月園街k
+jyut6 leon4 gaai1	月輪街k
+jyut6 ming4 cyun1 gaai1	乙明邨街k
+jyut6 waa4 gaai1	月華街k
+kaa1 lin4 naa4 ging3	卡連拿徑k
+kaa1 mai5 ji5 ging3	卡米爾徑k
+kaat1 lin4 naa4 ging3	卡連拿徑a
+kaat1 mai5 ji5 ging3	卡米爾徑a
+kaau3 bui3 lung5 dou6	靠背壟道k
+kaau3 bui6 lung5 dou6	靠背壟道a
+kai1 bun6 maan6 jau4 ging3	溪畔漫遊徑k
+kai2 ciu1 dou6	啓超道k
+kai2 coeng4 dou6	啓祥道k
+kai2 dak1 dou6	啓德道k
+kai2 dak1 ji6 lei5	啟德二里k
+kai2 dak1 kiu4	啓德橋k啟德橋k
+kai2 dak1 saam1 lei5	啟德三里k
+kai2 dak1 sei3 lei5	啟德四里k
+kai2 dak1 seoi6 dou6	啟德隧道k
+kai2 dung1 dou6	啓東道k
+kai2 faat3 ging3	啓發徑k
+kai2 fuk1 dou6	啓福道k
+kai2 fuk1 dou6 tin1 kiu4	啓福道天橋k
+kai2 hing1 dou6	啓興道k
+kai2 hing3 dou6	啓興道a
+kai2 hong1 gaai1	啓康街k
+kai2 jan4 gaai1	啓仁街k
+kai2 jip6 dou6	啓業道k
+kai2 jung4 lei5	啟融里k
+kai2 lai5 dou6	啓禮道k
+kai2 lok6 gaai1	啓樂街k
+kai2 man4 ging3	啓民徑k
+kai2 ming4 gaai1	啓明街k
+kai2 ngok6 gaai1	啓樂街a
+kai2 san1 dou6	啟新道k
+kai2 seon3 dou6	啓信道k
+kai2 sing4 gaai1	啓成街k
+kai2 taai3 lei5	啓泰里k
+kai2 tin4 dou6	啟田道k
+kai2 waa4 gaai1	啓華街k
+kai2 wo4 lou6	啟和路k
+kai2 wo6 lou6	啟和路a
+kai2 zi3 gaai1	啓志街k
+kam4 haang4 gaai1	琴行街a
+kam4 hang4 gaai1	琴行街a
+kam4 hang6 gaai1	琴行街a
+kam4 hong4 gaai1	琴行街a
+kan4 hok6 lei5	勤學里k
+kau4 cin4 gaai1	球前街k
+kau4 coeng4 ging3	球場徑k
+kau4 coeng4 lou6	球場路k
+kau4 naam4 gaai1	球南街k
+kau4 sai1 gaai1	球西街k
+kei4 ceng1 gaai1	麒青街a
+kei4 cing1 gaai1	麒青街k
+kei4 lai5 si6 dou6	祈禮士道k
+kei4 leon4 ging3	麒麟徑k
+kei5 bik1 saan1 gu2 dou6	企壁山古道k
+kei5 ling5 haa5 syu6 muk6 jin4 zaap6 ging3	企嶺下樹木研習徑a
+kei5 ling5 haa6 syu6 muk6 jin4 zaap6 ging3	企嶺下樹木研習徑k
+king4 dung1 gaai1	瓊東街k
+king4 jyun4 lou6	瓊園路k
+king4 lam4 gaai1	瓊林街k
+king4 saan1 lei5	瓊山里k
+king4 tin1 ging3	擎天徑k
+kiu4 coeng1 lou6	橋昌路k
+kiu4 dak1 ging3	橋德徑k
+kiu4 faat3 gaai1	橋發街k
+kiu4 fuk1 dou6	僑福道k
+kiu4 haa5 lou6	橋下路a
+kiu4 haa6 lou6	橋下路k
+kiu4 hing1 lou6	僑興路k
+kiu4 hing3 lou6	僑興路a
+kiu4 hung4 lou6	橋洪路k
+kiu4 jam3 gaai1	僑蔭街k
+kiu4 lok6 fong1	橋樂坊k
+kiu4 ngok6 fong1	橋樂坊a
+kiu4 saan1 kiu4	橋山橋k
+kiu4 sau6 ging3	橋壽徑k
+kiu4 sing6 gaai1	橋盛街k
+kiu4 tau4 lou6	橋頭路k
+kiu4 wong6 gaai1	橋旺街k
+kiu4 zeoi2 zau1 dei6 zat1 bou6 dou6	橋咀洲地質步道k
+koeng4 jip6 gaai1	強業街k
+koeng5 jip6 gaai1	強業街a
+kok3 dak1 git6 dou6	郝德傑道k
+kuk1 gaai1	曲街k
+kuk1 kiu4	曲橋k
+kwai4 ceng1 lou6	葵青路a
+kwai4 cing1 lou6	葵青路k
+kwai4 coeng1 lou6	葵昌路k
+kwai4 cung1 dou6	葵涌道k
+kwai4 cung1 gaau1 wui6 cyu3	葵涌交匯處k
+kwai4 cung1 gaau1 wui6 cyu5	葵涌交匯處a
+kwai4 cung1 ji1 jyun2 lou6	葵涌醫院路k
+kwai4 dak1 gaai1	葵德街k
+kwai4 ding6 lou6	葵定路k
+kwai4 faat3 lou6	葵發路k
+kwai4 fu3 lou6	葵富路k
+kwai4 fuk1 lou6	葵福路k
+kwai4 fung1 gaai1	葵豐街k
+kwai4 ging2 lou6	葵景路k
+kwai4 haau3 gaai1	葵孝街k
+kwai4 hap6 gaai1	葵合街k
+kwai4 hei2 gaai1	葵喜街k
+kwai4 hing1 lou6	葵興路k
+kwai4 hing3 lou6	葵興路a
+kwai4 hong1 gaai1	葵康街k
+kwai4 jan4 lou6	葵仁路k
+kwai4 ji6 lou6	葵義路k
+kwai4 jik1 dou6	葵益道k
+kwai4 jip6 gaai1	葵葉街k
+kwai4 jyu6 gaai1	葵裕街k
+kwai4 jyu6 lei5	葵裕里k
+kwai4 lok6 gaai1	葵樂街k
+kwai4 lyun4 lou6	葵聯路k
+kwai4 ngok6 gaai1	葵樂街a
+kwai4 on1 dou6	葵安道k
+kwai4 sau3 lou6	葵秀路k
+kwai4 seon6 gaai1	葵順街k
+kwai4 sing6 wai4	葵盛圍k
+kwai4 taai3 lou6	葵泰路k
+kwai4 wing4 lou6	葵榮路k
+kwai4 wo4 gaai1	葵和街k
+kwai4 wo6 gaai1	葵和街a
+kwong3 jip6 gaai1	擴業街k
+laa3 saa1 lei6 dou6	喇沙利道k
+laam2 hau2 cyun1 lou6	欖口村路a
+laam2 hei2 lou6	欖喜路a
+laam2 jyu6 lou6	欖裕路a
+laam2 tai4 dung1 lou6	欖堤東路a
+laam2 tai4 sai1 lou6	欖堤西路a
+laam4 dei6 daai6 gaai1	藍地大街k
+laam4 dei6 gaau1 wui6 cyu3	藍地交匯處k
+laam4 dei6 gaau1 wui6 cyu5	藍地交匯處a
+laam4 haa4 lou6	嵐霞路k
+laam4 tin4 gaai1	藍田街k
+laam4 tong4 dou6	藍塘道k
+laam4 zung1 lou6	藍鐘路k
+laam5 hau2 cyun1 lou6	欖口村路k
+laam5 hei2 lou6	欖喜路k
+laam5 jyu6 lou6	欖裕路k
+laam5 tai4 dung1 lou6	欖堤東路k
+laam5 tai4 sai1 lou6	欖堤西路k
+laam6 ce1 ging3	纜車徑k
+laam6 ce1 lei5	纜車里k
+laan4 dou6 gaai1	蘭杜街k
+laan4 faa1 gaai1	蘭花街k
+laan4 fong1 dou6	蘭芳道k
+laan4 hoi1 haa6 dou6	蘭開夏道k
+laan4 sau3 dou6	蘭秀道k
+laap6 dak1 lei5	立德里k
+laap6 faat3 wui5 dou6	立法會道a
+laap6 faat3 wui6 dou6	立法會道a
+lai5 deon6 dou6	禮頓道k
+lai5 deon6 lei5	禮頓里k
+lai5 fong1 gaai1	禮芳街k
+lai5 jan4 lei5	禮仁里k
+lai5 jin4 gaai1	禮賢街k
+lai5 jin4 lei5	禮賢里k
+lai6 ban1 ging3	麗濱徑k
+lai6 bou2 lou6	荔寶路k
+lai6 coeng4 dou6	麗翔道k
+lai6 dak1 cyun1 dou6	勵德邨道k
+lai6 dak1 gaai1	勵德街k
+lai6 faat3 gaai1	荔發街k
+lai6 fung1 gaai1	荔峰街k
+lai6 ging2 dou6	麗景道k
+lai6 ging2 saan1 lou6	荔景山路k
+lai6 gong1 gaai1	荔崗街k
+lai6 gong2 dung1 gaai1	麗港東街k
+lai6 gong2 gaai1	麗港街k
+lai6 gong2 naam4 gaai1	麗港南街k
+lai6 guk1 gu2 dou6	荔谷古道k
+lai6 hoi2 tai4 ngon6 lou6	麗海堤岸路k
+lai6 hong1 gaai1	荔康街k
+lai6 jing4 gaai1	荔盈街k
+lai6 jip6 gaai1	勵業街k
+lai6 jiu4 gaai1	麗瑤街k
+lai6 lei4 faa1 gaai1	麗梨花街k
+lai6 on1 lei5	荔安里k
+lai6 ping4 lou6	麗坪路k
+lai6 seon6 lou6	麗順路k
+lai6 waa4 gaai1	麗華街k
+lai6 waan1 dou6	荔灣道k
+lai6 wo4 lei5	麗禾里k
+lai6 zi1 bak1 lou6	荔枝北路k
+lai6 zi1 dung1 lou6	荔枝東路k
+lai6 zi1 gok2 dou6	荔枝角道a
+lai6 zi1 gok3 dou6	荔枝角道k
+lai6 zi1 lei5	荔枝里k
+lai6 zi1 ling5 lou6	荔枝嶺路k
+lai6 zi1 naam4 lou6	荔枝南路k
+lai6 zi1 sai1 lou6	荔枝西路k
+lai6 zi1 wo1 zi6 jin4 bou6 dou6	荔枝窩自然步道k
+lai6 zi3 lou6	麗志路k
+lai6 zou2 lou6	麗祖路k
+lam4 bou2 ging3	琳寶徑k
+lam4 cyun1 hoeng1 gung1 so2 lou6	林村鄉公所路k
+lam4 daai6 fai1 gwong2 coeng4	林大輝廣場k
+lam4 fuk1 gaai1	臨福街k
+lam4 fung1 gaai1	臨豐街k
+lam4 gam2 gung1 lou6	林錦公路k
+lam4 gam2 gung1 lou6 gaau1 wui6 cyu3	林錦公路交匯處k
+lam4 gam2 gung1 lou6 gaau1 wui6 cyu5	林錦公路交匯處a
+lam4 hang2 dou6	林肯道k
+lam4 hing1 gaai1	臨興街k
+lam4 hing3 gaai1	臨興街a
+lam4 lei6 gaai1	臨利街k
+lam4 lok6 gaai1	臨樂街k
+lam4 ngok6 gaai1	臨樂街a
+lam4 on1 fong1	林安坊k
+lam4 si6 gaai1	林士街k
+lam4 si6 gaai1 tin1 kiu4	林士街天橋k
+lam4 sing6 lou6	林盛路k
+lam4 waa4 gaai1	臨華街k
+lam4 zaak6 gaai1	臨澤街k
+lau2 tai1 gaai1	樓梯街a
+lau2 tai1 toi4	樓梯臺a
+lau4 fau4 saan1 dou6	流浮山道k
+lau4 jip6 gaai1	流業街k
+lau4 lei4 gaai1	琉璃街k
+lau4 sam1 daai6 dou6	琉森大道k
+lau4 seoi2 hoeng2 dou6	流水響道k
+lau4 seoi2 hoeng2 gaau1 jau4 ging3	流水響郊遊徑k
+lau4 seoi2 hoeng2 lou6	流水響路k
+lau4 seoi2 kiu4	流水橋k
+lau4 sin1 gaai1	留仙街k
+lau4 tai1 gaai1	樓梯街k
+lau4 tai1 toi4	樓梯臺k
+lau5 syu6 gaai1	柳樹街k
+lau5 syu6 ging3	柳樹徑k
+lei4 bui3 gaai1	梨貝街k
+lei4 muk6 dou6	梨木道k
+lei4 syu6 lou6	梨樹路k
+lei5 bou2 lung4 lou6	李寶龍路k
+lei5 ging2 dou6	鯉景道k
+lei5 jyu2 mun4 dou6	鯉魚門道k
+lei5 jyu2 mun4 ging3	鯉魚門徑k
+lei5 jyu2 mun4 hoi2 pong4 dou6	鯉魚門海傍道k
+lei5 jyu4 mun4 dou6	鯉魚門道a
+lei5 jyu4 mun4 ging3	鯉魚門徑a
+lei5 jyu4 mun4 hoi2 pong4 dou6	鯉魚門海傍道a
+lei5 ngong4 ging3	里昂徑k
+lei5 sing1 gaai1	李陞街k
+lei5 zit3 gaai1	李節街k
+lei6 dak1 gaai1	利得街k
+lei6 dung1 cyun1 dou6	利東邨道k
+lei6 dung1 gaai1	利東街k
+lei6 faat3 ging3	利發徑k
+lei6 ging2 gaai1	利景街k
+lei6 gung1 gaai1	利工街k
+lei6 hing1 gaai1	利興街k
+lei6 hing3 gaai1	利興街a
+lei6 jik1 gaai1	利益街k
+lei6 jip6 gaai1	利業街k
+lei6 jyun4 dung1 gaai1	利源東街k
+lei6 jyun4 saan1 dou6	利園山道k
+lei6 jyun4 sai1 gaai1	利源西街k
+lei6 kwan4 dou6	利群道k
+lei6 lok6 gaai1	利樂街k
+lei6 man4 dou6	利民道k
+lei6 muk6 ging3	利牧徑k
+lei6 naam4 dou6	利南道k
+lei6 ngok6 gaai1	利樂街a
+lei6 on1 dou6	利安道k
+lei6 on1 lei5	利安里k
+lei6 wing4 gaai1	利榮街k
+lei6 zi1 dou6	利枝道k
+lei6 zung3 gaai1	利眾街k
+leoi4 daan1 nei4 ging3	雷丹彌徑k
+leoi4 ming4 lou6	雷鳴路k
+leon4 coeng4 gaai1	麟祥街k
+leon4 deon1 lei5	倫敦里k
+leot6 daa1 gaai1	律打街a
+leot6 daa2 gaai1	律打街k
+leot6 leon4 gaai1	律倫街k
+lik1 jyun4 gaai1	瀝源街k
+lik1 jyun4 kiu4	瀝源橋k
+lin4 coeng4 dou6	連翔道k
+lin4 coeng4 dou6 dei6 haa6 haang4 ce1 dou6	連翔道地下行車道a
+lin4 coeng4 dou6 dei6 haa6 hang4 ce1 dou6	連翔道地下行車道a
+lin4 coeng4 dou6 dei6 haa6 hang6 ce1 dou6	連翔道地下行車道a
+lin4 coeng4 dou6 dei6 haa6 hong4 ce1 dou6	連翔道地下行車道a
+lin4 dak1 dou6	連德道k
+lin4 dak1 dou6 san4 wan6 ging3	連德道晨運徑k
+lin4 dou6	連道k
+lin4 faa1 gaai1	蓮花街k
+lin4 faa1 gung1 dung1 gaai1	蓮花宮東街k
+lin4 faa1 gung1 sai1 gaai1	蓮花宮西街k
+lin4 jyun2 ging3	蓮苑徑k
+lin4 maa4 haang1 lou6	蓮麻坑路k
+lin4 maa4 haang1 lou6 gaau1 wui6 cyu3	蓮麻坑路交匯處k
+lin4 maa4 haang1 lou6 gaau1 wui6 cyu5	蓮麻坑路交匯處a
+lin4 ping4 lou6	蓮坪路k
+lin4 sing4 dou6	連城道k
+lin6 cung4 paak3 lou6	練松柏路k
+ling4 hong1 lou6	靈康路k
+ling4 saan1 lou6	靈山路k
+ling4 sat6 lou6	靈實路k
+ling4 siu1 ging3	凌霄徑k
+ling5 gwong1 gaai1	嶺光街k
+lit6 naa4 si6 dei6 toi4	列拿士地臺k
+lit6 tai4 deon6 dou6	列堤頓道k
+liu2 bok3 lou6	料壆路a
+liu4 mong6 lei5	瞭望里k
+liu4 tou5 lou6	寮肚路k
+liu6 bok3 lou6	料壆路a
+lo4 bin6 san4 dou6	羅便臣道k
+lo4 fu3 gwok3 ging3	羅富國徑k
+lo4 fuk1 dou6	羅福道k
+lo4 hon3 hap6	羅漢峽k
+lo4 sou3 gaai1	羅素街k
+lo4 wu4 dou6	羅湖道k
+lo4 wu4 kiu4	羅湖橋k
+loeng4 coi4 lei5	良才里k
+loeng4 dak1 gaai1	良德街k
+loeng4 faan6 lei5	良範里k
+loeng4 fai1 toi4	梁輝臺k
+loeng4 hong1 lei5	良康里k
+loeng4 jip6 gaai1	良業街k
+loeng4 seon3 gaai1	良信街k
+loeng4 sing6 lou6	梁盛路k
+loeng4 taai3 lei5	良泰里k
+loeng4 wan6 gaai1	良運街k
+loeng5 faai3 tin4 haa5 lou6	兩塊田下路a
+loeng5 faai3 tin4 haa6 lou6	兩塊田下路k
+loeng5 faai3 tin4 soeng5 lou6	兩塊田上路a
+loeng5 faai3 tin4 soeng6 lou6	兩塊田上路a
+loi4 jan1 dou6	萊茵道k
+loi4 jan1 ho4 daai6 dou6	萊茵河大道k
+lok6 ceoi3 gaai1	樂翠街k
+lok6 dou6	樂道k
+lok6 dung1 gaai1	樂東街k
+lok6 fung1 ging3	樂楓徑k
+lok6 ging2 gaai1	樂景街k
+lok6 ging2 toi4	樂景臺k
+lok6 gu2 dou6	樂古道k
+lok6 haa4 fong1	樂霞坊k
+lok6 hak1 dou6	駱克道k
+lok6 ji4 gaai1	樂怡街k
+lok6 jip6 lou6	樂業路k
+lok6 joeng4 gaai1	洛陽街k
+lok6 jyun4 daai6 mun4 dou6	樂園大門道k
+lok6 jyun4 ging3	樂園徑k
+lok6 kaa1 nok6 daai6 dou6	洛卡諾大道k
+lok6 kaat1 nok6 daai6 dou6	洛卡諾大道a
+lok6 kwai4 ging3	樂葵徑k
+lok6 kwan4 gaai1	樂群街k
+lok6 lai5 gaai1	樂禮街k
+lok6 lam4 lou6	樂林路k
+lok6 lin4 ging3	樂蓮徑k
+lok6 maa5 zau1 ging3	落馬洲徑k
+lok6 maa5 zau1 kiu4	落馬洲橋k
+lok6 maa5 zau1 lou6	落馬洲路k
+lok6 maa5 zau1 zi1 sin3 gun2 zai3 zaam6	落馬洲支線管制站k
+lok6 maan6 daai6 dou6	洛蔓大道k
+lok6 man4 dou6	樂民道k
+lok6 ming4 gaai1	樂鳴街k
+lok6 saan1 dou6	落山道k
+lok6 sam1 daai6 dou6	洛森大道k
+lok6 seon3 ging3	樂信徑k
+lok6 sin6 dou6	樂善道k
+lok6 sin6 mei5 dou6	樂善美道k
+lok6 sing4 gaai1	樂城街k
+lok6 tin1 gaai1	樂天街k
+lok6 tou4 gaai1	樂濤街k
+lok6 waa4 gaai1	樂華街k
+lok6 wo4 gaai1	樂和街k
+lok6 wo4 saa1 lei5	落禾沙里k
+lok6 wo6 gaai1	樂和街a
+lok6 wut6 dou6	樂活道k
+long5 dak1 dou6	朗德道k
+long5 fai1 lou6	朗暉路k
+long5 ho4 lou6	朗河路k
+long5 hon3 lou6	朗漢路k
+long5 jan1 lou6	朗欣路k
+long5 jat6 lou6	朗日路k
+long5 jip6 gaai1	朗業街k
+long5 jyut6 gaai1	朗月街k
+long5 lok6 lou6	朗樂路k
+long5 ming4 gaai1	朗明街k
+long5 ngai6 ging3	朗藝徑k
+long5 ngok6 lou6	朗樂路a
+long5 ping4 lou6	朗屏路k
+long5 sing4 lou6	朗成路k
+long5 tin1 lou6	朗天路k
+long5 wo4 lou6	朗和路k
+long5 wo6 lou6	朗和路a
+lou4 aat3 dou6	盧押道k
+lou4 gat1 dou6	盧吉道k
+lou4 lik6 si6 ging3	勞力士徑k
+lou5 fu2 tau4 gaau1 jau4 ging3	老虎頭郊遊徑k
+lou5 lung4 haang1 gaai1	老龍坑街k
+lou5 saa1 lou6 gaai1	老沙路街k
+lou5 wai4 lou6	老圍路k
+lou6 dak1 wai4	路德圍k
+lou6 fai1 lou6	露輝路k
+lou6 ming4 dou6	露明道k
+lou6 ping4 gaai1	露坪街k
+lou6 ping4 lou6	露屏路k
+luk2 coeng4 lou6	鹿祥路a
+luk2 geng2 lou6	鹿頸路a
+luk2 jan1 ging3	鹿茵徑a
+luk2 jyun2 gaai1	鹿苑街a
+luk2 mei5 cyun1 lou6	鹿尾村路a
+luk2 ming4 gaai1	鹿鳴街a
+luk2 wu4 gaau1 jau4 ging3	鹿湖郊遊徑a
+luk6 coeng4 lou6	鹿祥路k
+luk6 geng2 lou6	鹿頸路k
+luk6 hap6 gaai1	六合街k
+luk6 hoeng1 lei5	陸鄉里k
+luk6 jan1 ging3	鹿茵徑k
+luk6 ji4 ging3	綠怡徑k
+luk6 jyun2 gaai1	鹿苑街k
+luk6 lau5 lou6	綠柳路k
+luk6 mei5 cyun1 lou6	鹿尾村路k
+luk6 ming4 gaai1	鹿鳴街k
+luk6 wu4 gaau1 jau4 ging3	鹿湖郊遊徑k
+lung4 ci4 ging3	龍池徑k
+lung4 dak1 gaai1	龍德街k
+lung4 faat3 gaai1	龍發街k
+lung4 fai1 gaai1	龍輝街k
+lung4 fu2 saan1 gin6 san1 ging3	龍虎山徤身徑k
+lung4 fu3 lou6	龍富路k
+lung4 fung6 gaai1	龍鳳街k
+lung4 ging2 gaai1	龍景街k
+lung4 gong1 dou6	龍崗道k
+lung4 gu2 taan1 lou6	龍鼓灘路k
+lung4 haa1 waan1 gaau1 jau4 ging3	龍蝦灣郊遊徑k
+lung4 haa1 waan1 lou6	龍蝦灣路k
+lung4 hap6 gaai1	龍合街k
+lung4 hong1 gaai1	龍康街k
+lung4 jan1 dou6	龍欣道k
+lung4 jin4 dou6	龍涎道k
+lung4 jiu6 gaai1	龍耀街k
+lung4 joek6 ging3	龍躍徑k
+lung4 jyu4 lou6	龍如路k
+lung4 jyut6 dou6	龍悅道k
+lung4 keoi1 dou6	龍駒道k
+lung4 maa5 lou6	龍馬路k
+lung4 mei5 cyun1 lou6	龍尾村路k
+lung4 mun4 gaau1 jau4 ging3	龍門郊遊徑k
+lung4 mun4 ging3	龍門徑k
+lung4 mun4 lou6	龍門路k
+lung4 on1 gaai1	隆安街k
+lung4 paak3 gaai1	龍柏街k
+lung4 paak3 ging3	龍柏徑k
+lung4 ping4 dou6	龍坪道k
+lung4 pun4 gaai1	龍蟠街k
+lung4 saan1 kiu4	龍山橋k
+lung4 saan1 seoi6 dou6	龍山隧道k
+lung4 sam1 lou6	龍琛路k
+lung4 sing6 gaai1	龍盛街k
+lung4 tang4 lou6	龍騰路k
+lung4 tin4 gaai1	龍田街k
+lung4 tou4 gaai1	龍圖街k
+lung4 waa4 gaai1	龍華街k
+lung4 wan6 gaai1	龍運街k
+lung4 wo4 dou6	龍和道k
+lung4 wo6 dou6	龍和道a
+lung4 wui6 dou6	龍匯道k
+lung4 zaak6 lou6	龍澤路k
+lung4 zai2 cyun1 lou6	龍仔村路k
+lung4 zek3	龍脊k
+lung4 zi2 cyun1 lou6	龍仔村路a
+lung4 zyu1 gaai1	龍珠街k
+lyun4 coeng1 gaai1	聯昌街k
+lyun4 faat3 gaai1	聯發街k
+lyun4 fu3 gaai1	聯富街k
+lyun4 fuk1 dou6	聯福道k
+lyun4 hap6 dou6	聯合道k
+lyun4 hap6 jyun2 dou6	聯合院道k
+lyun4 hap6 lou6	聯合路k
+lyun4 hing1 gaai1	聯興街k
+lyun4 hing3 gaai1	聯興街a
+lyun4 hong1 lei5	聯康里k
+lyun4 jan4 gaai1	聯仁街k
+lyun4 jik1 gaai1	聯益街k
+lyun4 on1 gaai1	聯安街k
+lyun4 sing6 gaai1	聯盛街k
+lyun4 taai3 gaai1	聯泰街k
+lyun4 wan6 gaai1	聯運街k
+lyun4 wo4 dou6	聯和道k
+lyun4 wo6 dou6	聯和道a
+lyun4 zip3 gaai1	聯接街k
+lyun4 zit6 gaai1	聯捷街k
+maa1 fung1 ling5 lou6	孖峰嶺路k
+maa1 miu2 lou6	媽廟路k
+maa1 saa1 gaai1	孖沙街k
+maa1 syu3 gaai1	孖庶街k
+maa1 waang4 lou6	媽橫路k
+maa4 bou3 ping4 dou6	蔴埔坪道k
+maa5 bou2 dou6	馬寶道k
+maa5 coi3 ging3	馬賽徑k
+maa5 cou2 lung5 lou6	馬草壟路k
+maa5 cung1 lou6	馬聰路k
+maa5 gaa1 lit6 ji1 jyun2 lou6	瑪嘉烈醫院路k
+maa5 gam2 gaai1	馬錦街k
+maa5 gei2 sin1 hap6 dou6	馬己仙峽道k
+maa5 gok2 gaai1	馬角街a
+maa5 gok2 lei5	馬角里a
+maa5 gok3 gaai1	馬角街k
+maa5 gok3 lei5	馬角里k
+maa5 haang1 cung1 dou6	馬坑涌道k
+maa5 ho2 nei4 dou6	馬可尼道k
+maa5 jau4 tong4 lou6	馬游塘路k
+maa5 jing2 ging3	馬影徑k
+maa5 joeng1 ging3	馬鞅徑k
+maa5 lei6 aa3 ging3	瑪利亞徑k
+maa5 ling4 ging3	馬鈴徑k
+maa5 loi4 gaai1	馬來街k
+maa5 lok6 ging3	馬樂徑k
+maa5 ngok6 ging3	馬樂徑a
+maa5 on1 ging3	馬鞍徑k
+maa5 on1 saan1 cyun1 lou6	馬鞍山村路k
+maa5 on1 saan1 gaau1 jau4 ging3	馬鞍山郊遊徑k
+maa5 on1 saan1 jiu2 dou6	馬鞍山繞道k
+maa5 on1 saan1 lou6	馬鞍山路k
+maa5 si1 dou6	馬師道k
+maa5 sik1 lou6	馬適路k
+maa5 sim2 paai4 lou6	馬閃排路k
+maa5 sing4 ging3	馬成徑k
+maa5 tai4 ging3	馬蹄徑k
+maa5 tau4 baa3 dou6	馬頭壩道k
+maa5 tau4 cung1 dou6	馬頭涌道k
+maa5 tau4 dou6	碼頭道k
+maa5 tau4 gok2 dou6	馬頭角道a
+maa5 tau4 gok3 dou6	馬頭角道k
+maa5 tau4 wai4 dou6	馬頭圍道k
+maa5 tin4 lou6	馬田路k
+maa5 tin4 suk1 se3 lou6	馬田宿舍路k
+maa5 tong4 lou6	馬棠路k
+maa5 waan1 daai6 gaai1	馬灣大街k
+maa5 waan1 hau6 gaai1	馬灣後街k
+maa5 waan1 hoeng1 si6 wui5 lou6	馬灣鄉事會路a
+maa5 waan1 hoeng1 si6 wui6 lou6	馬灣鄉事會路a
+maa5 waan1 lou6	馬灣路k
+maa5 wo1 lou6	馬窩路k
+maa5 wui5 dou6	馬會道a
+maa5 wui6 dou6	馬會道a
+maa5 zai2 haang1 dou6	馬仔坑道k
+maa5 zi2 haang1 dou6	馬仔坑道a
+maan6 ji4 lei5	萬宜里k
+maan6 mau6 lei5	萬茂里k
+maan6 mau6 toi4	萬茂臺k
+maan6 nin4 gaai1	萬年街k
+maan6 on1 gaai1	萬安街k
+maan6 si6 daat6 gwong2 coeng4	萬事達廣場k
+maang6 gung1 uk1 lou6	孟公屋路k
+maang6 gung1 wo1 lou6	孟公窩路k
+maau4 pou4 lou6	茅莆路k
+maau5 daan1 gaai1	牡丹街k
+maau5 daan1 ging3	牡丹徑k
+maau5 daan1 lou6	牡丹路k
+mai5 bou3 lung5 lou6	米埔隴路k
+mai5 bou3 naam4 lou6	米埔南路k
+mai5 dok6 sik1 dou6	米度適道a
+mai5 dou6 sik1 dou6	米度適道k
+mai5 laan4 ging3	米蘭徑k
+mai5 loi4 nok6 daai6 dou6	米萊諾大道k
+mai5 lou6 si1 ging3	米路斯徑k
+mak6 dong1 lou4 dou6	麥當勞道a
+mak6 dong3 lou4 dou6	麥當勞道a
+mak6 gaa1 lik6 go1 gaai1	麥加力歌街k
+mak6 jyun4 wai4 lou6	麥園圍路k
+mak6 laan4 ging3	麥蘭徑k
+mak6 lei5 hou6 ging3	麥理浩徑k
+mak6 lei5 hou6 ging3 dai6 baat3 dyun6	麥理浩徑第八段k
+mak6 lei5 hou6 ging3 dai6 ng5 dyun6	麥理浩徑第五段k
+mak6 lin4 gaai1	麥連街k
+man2 coeng1 gaai1	文昌街a
+man2 dung1 lou6	文東路a
+man2 faat3 gaai1	文發街a
+man2 fai1 dou6	文輝道a
+man2 fuk1 dou6	文福道a
+man2 gam2 dou6 lou6	文錦渡路a
+man2 haam4 dung1 gaai1	文咸東街a
+man2 haam4 sai1 gaai1	文咸西街a
+man2 hang4 gaai1	文恆街a
+man2 jing1 gaai1	文英街a
+man2 jyun2 gaai1	文苑街a
+man2 kuk1 lei5	文曲里a
+man2 lai5 lou6	文禮路a
+man2 lam4 lou6	文林路a
+man2 ming4 lei5	文明里a
+man2 se5 lei5	文社里a
+man2 seon6 hong6	文順巷a
+man2 sing4 gaai1	文成街a
+man2 waa4 lei5	文華里a
+man2 wai3 gaai1	文蔚街a
+man2 wan6 dou6	文運道a
+man2 wui6 gaai1	文匯街a
+man2 zat1 lou6	文質路a
+man4 bou2 gaai1	民寶街k
+man4 coeng1 gaai1	文昌街k
+man4 coeng4 gaai1	民祥街k
+man4 dak1 lou6	民德路k
+man4 dung1 lou6	文東路k
+man4 faat3 gaai1	文發街k
+man4 fai1 dou6	文輝道k
+man4 fai1 gaai1	民輝街k
+man4 fuk1 dou6	文福道k
+man4 fung1 ging3	民豐徑k
+man4 gam2 dou6 lou6	文錦渡路k
+man4 gat1 gaai1	民吉街k
+man4 gwong1 gaai1	民光街k
+man4 haam4 dung1 gaai1	文咸東街k
+man4 haam4 sai1 gaai1	文咸西街k
+man4 hang4 gaai1	文恆街k
+man4 hap6 ging3	民合徑k
+man4 hong1 gaai1	民康街k
+man4 jing1 gaai1	文英街k
+man4 jiu6 gaai1	民耀街k
+man4 jyu6 gaai1	民裕街k
+man4 jyun2 gaai1	文苑街k
+man4 kuk1 lei5	文曲里k
+man4 lai5 lou6	文禮路k
+man4 lam4 lou6	文林路k
+man4 lok6 gaai1	民樂街k
+man4 ming4 lei5	文明里k
+man4 ngok6 gaai1	民樂街a
+man4 saang1 gaai1	民生街a
+man4 san1 gaai1	民新街k
+man4 sang1 gaai1	民生街a
+man4 se5 lei5	文社里k
+man4 seon6 hong6	文順巷k
+man4 sing4 gaai1	文成街k
+man4 siu6 gaai1	民兆街k
+man4 taai3 gaai1	民泰街k
+man4 waa4 lei5	文華里k
+man4 wai3 gaai1	文蔚街k
+man4 wan6 dou6	文運道k
+man4 wui6 gaai1	文匯街k
+man4 zat1 lou6	文質路k
+man4 ziu3 gaai1	民照街k
+man5 gaai1	閩街k
+mat6 dei6 san4 gaai1	勿地臣街k
+mat6 waa4 gaai1	物華街k
+mau5 daan1 gaai1	牡丹街a
+mau5 daan1 ging3	牡丹徑a
+mau5 daan1 lou6	牡丹路a
+mau6 jip6 lou6	貿業路k
+mau6 lam4 gaai1	茂林街k
+mau6 lo4 gaai1	茂蘿街k
+mau6 taai3 lou6	貿泰路k
+mau6 tin4 lei5	茂田里k
+mei5 ceng1 lou6	美青路a
+mei5 cing1 lou6	美青路k
+mei5 dak1 gaai1	美德街k
+mei5 dung1 gaai1	美東街k
+mei5 fai1 gaai1	美輝街k
+mei5 fong1 gaai1	美芳街k
+mei5 fu1 wui4 syun4 cyu3	美孚迴旋處k
+mei5 fu1 wui4 syun4 cyu5	美孚迴旋處a
+mei5 fuk1 gaai1	美福街k
+mei5 ging2 gaai1	美景街k
+mei5 ging2 ging3	美景徑k
+mei5 gwok3 siu2 zan3 daai6 gaai1	美國小鎮大街k
+mei5 gwong1 gaai1	美光街k
+mei5 jyu6 gaai1	美裕街k
+mei5 jyun4 gaai1	美源街k
+mei5 lai6 dou6	美荔道k
+mei5 lei6 dou6	美利道k
+mei5 lok6 lei5	美樂里k
+mei5 mun5 lei5	美滿里k
+mei5 ngok6 lei5	美樂里a
+mei5 on1 gaai1	美安街k
+mei5 san1 lei5	美新里k
+mei5 san4 lei5	美臣里k
+mei5 sin6 tung4 dou6	美善同道k
+mei5 sin6 tung4 lei5	美善同里k
+mei5 tin4 lou6	美田路k
+mei5 waa4 gaai1	美華街k
+mei5 waan4 gaai1	美環街k
+mei5 wo4 wai4	美禾圍k
+mei5 wu4 lou6	美湖路k
+min4 dang1 ging3	棉登徑k
+min4 faa1 lou6	棉花路k
+min4 faat3 gaai1	綿發街k
+min5 din1 toi4	緬甸臺k
+min5 din6 toi4	緬甸臺a
+min6 fong2 gaai1	麵房街a
+min6 fong2 lei5	麵房里a
+min6 fong4 gaai1	麵房街k
+min6 fong4 lei5	麵房里k
+ming4 ceoi3 gaai1	明趣街k
+ming4 ceoi3 ging3	明翠徑k
+ming4 fai1 lou6	明暉路k
+ming4 fung6 gaai1	鳴鳳街k
+ming4 jan4 lei5	明仁里k
+ming4 jyun4 sai1 gaai1	明園西街k
+ming4 kam4 lou6	鳴琴路k
+ming4 leon4 gaai1	明倫街k
+ming4 ngai6 gaai1	明藝街k
+ming4 on1 gaai1	明安街k
+ming4 sing4 gaai1	名成街k
+ming4 wai3 ging3	明蔚徑k
+ming4 zi3 gaai1	明智街k
+ming5 jin4 lou6	銘賢路k
+miu2 dung1 gaai1	廟東街k
+miu2 gong1 gaai1	廟崗街k
+miu4 pou2 ging3	苗圃徑k
+miu4 zung1 ging3	苗鍾徑k
+mo1 dei6 dou6	麼地道k
+mo1 dei6 gwong2 coeng4	麼地廣場k
+mo1 dei6 lei5	麼地里k
+mo1 deon6 toi4	摩頓臺k
+mo1 lei5 san4 saan1 dou6	摩理臣山道k
+mo1 lei6 san4 gaai1	摩利臣街k
+mo1 lei6 san4 gaai1 haang4 jan4 tin1 kiu4	摩利臣街行人天橋a
+mo1 lei6 san4 gaai1 hang4 jan4 tin1 kiu4	摩利臣街行人天橋a
+mo1 lei6 san4 gaai1 hang6 jan4 tin1 kiu4	摩利臣街行人天橋a
+mo1 lei6 san4 gaai1 hong4 jan4 tin1 kiu4	摩利臣街行人天橋a
+mo1 lo4 haa5 gaai1	摩羅下街a
+mo1 lo4 haa6 gaai1	摩羅下街k
+mo1 lo4 miu2 gaai1	摩羅廟街k
+mo1 lo4 miu2 gaau1 gaa1 gaai1	摩羅廟交加街k
+mo1 lo4 soeng5 gaai1	摩羅上街a
+mo1 lo4 soeng6 gaai1	摩羅上街a
+mo1 sing1 ling5 dou6	摩星嶺道k
+mo1 sing1 ling5 ging3	摩星嶺徑k
+mo4 deon6 toi4	摩頓臺a
+mo4 lei5 san4 saan1 dou6	摩理臣山道a
+mo4 lei6 san4 gaai1	摩利臣街a
+mo4 lo4 haa6 gaai1	摩羅下街a
+mo4 lo4 miu2 gaai1	摩羅廟街a
+mo4 lo4 miu2 gaau1 gaa1 gaai1	摩羅廟交加街a
+mo4 sing1 ling5 dou6	摩星嶺道a
+mo4 sing1 ling5 ging3	摩星嶺徑a
+mok6 lei5 zi1 daai6 dou6	莫里茲大道k
+mok6 ze1 ce4 lou6	莫遮輋路k
+mong6 daat6 gaai1	望達街k
+mong6 faat3 gaai1	望發街k
+mong6 lung4 gaai1	望隆街k
+mong6 wing4 gaai1	望榮街k
+mou2 dung1 lam4 dou6	帽東林道k
+mou2 faan6 lei5	模範里a
+mou4 faan6 lei5	模範里k
+mou4 wu4 gaai1	蕪湖街k
+mou4 wu4 gaai1 haa5 tung1 dou6	蕪湖街下通道a
+mou4 wu4 gaai1 haa6 tung1 dou6	蕪湖街下通道k
+mou5 jing1 lou6	武英路k
+mou6 lai5 dou6	慕禮道k
+mui2 dou6	梅道a
+mui2 faa1 gu2 dou6	梅花古道a
+mui2 fong1 gaai1	梅芳街a
+mui2 hing1 gaai1	梅馨街a
+mui2 syu6 haang1 lou6	梅樹坑路a
+mui2 wo1 cung1 hau2 gaai1	梅窩涌口街a
+mui2 wo1 maa5 tau4 lou6	梅窩碼頭路a
+mui2 zi2 lam4 lou6	梅子林路a
+mui4 coeng4 dou6	煤場道k
+mui4 dou6	梅道k
+mui4 faa1 gu2 dou6	梅花古道k
+mui4 fong1 gaai1	梅芳街k
+mui4 gwai3 gaai1	玫瑰街k
+mui4 gwai3 ging3	玫瑰徑k
+mui4 gwai3 lei5	玫瑰里k
+mui4 hing1 gaai1	梅馨街k
+mui4 syu6 haang1 lou6	梅樹坑路k
+mui4 wo1 cung1 hau2 gaai1	梅窩涌口街k
+mui4 wo1 hoeng1 si6 wui5 lou6	梅窩鄉事會路a
+mui4 wo1 hoeng1 si6 wui6 lou6	梅窩鄉事會路a
+mui4 wo1 hoi2 ban1 coeng4 long4	梅窩海濱長廊a
+mui4 wo1 hoi2 ban1 zoeng2 long4	梅窩海濱長廊a
+mui4 wo1 maa5 tau4 lou6	梅窩碼頭路k
+mui4 zi2 lam4 lou6	梅子林路k
+muk6 ceoi3 gaai1	沐翠街k
+muk6 cong2 gaai1	木廠街k
+muk6 hung4 gaai1	沐虹街k
+muk6 jyun4 gaai1	沐元街k
+muk6 leon4 gaai1	睦鄰街k
+muk6 long5 gaai1	沐朗街k
+muk6 ning4 gaai1	沐寧街k
+muk6 oi3 gaai1	牧愛街k
+muk6 on1 gaai1	沐安街k
+muk6 sing1 gaai1	木星街k
+muk6 sing4 dou6	睦誠道k
+muk6 sing4 ging3	睦誠徑k
+muk6 taai3 gaai1	沐泰街k
+muk6 zeon3 gaai1	沐縉街k
+mun5 faat3 lei5	滿發里k
+mung4 dak6 laak6 daai6 dou6	蒙特勒大道k
+mung4 dak6 lak6 daai6 dou6	蒙特勒大道a
+mung4 dak6 loi4 ging3	蒙特萊徑k
+mung4 nei4 kaa1 ging3	蒙尼卡徑k
+mung4 nei4 kaat1 ging3	蒙尼卡徑a
+naai5 lou6 san4 gaai1	奶路臣街k
+naam4 aa1 dou2 gaa1 lok6 ging3	南丫島家樂徑k
+naam4 aa1 dou2 gaa1 ngok6 ging3	南丫島家樂徑a
+naam4 bin1 wai4 lou6	南邊圍路k
+naam4 coeng1 gaai1	南昌街k
+naam4 cung1 gaau1 jau4 ging3	南涌郊遊徑k
+naam4 daai6 zeoi6 gaau1 jau4 ging3	南大嶼郊遊徑k
+naam4 ding1 gaak3 ji5 lou6	南丁格爾路k
+naam4 fung1 dou6	南風道k
+naam4 fung1 ging3	南風徑k
+naam4 ging1 gaai1	南京街k
+naam4 gok2 dou6	南角道a
+naam4 gok3 dou6	南角道k
+naam4 haang1 cyun1 lou6	南坑村路k
+naam4 haang1 keoi4 mou6 wai4 sau1 dou6 lou6	南坑渠務維修道路k
+naam4 hing3 dung1 lou6	南慶東路k
+naam4 hing3 sai1 lou6	南慶西路k
+naam4 hoi2 pong4 lou6	南海傍路k
+naam4 hong1 gaai1	南康街k
+naam4 lei5	南里k
+naam4 long5 saan1 dou6	南朗山道k
+naam4 ngaam4 zaan2 dou6	南巖棧道a
+naam4 ngaam4 zaan6 dou6	南巖棧道k
+naam4 ning4 gaai1	南寧街k
+naam4 on1 gaai1	南安街k
+naam4 on1 lei5	南安里k
+naam4 saan1 cyun1 dou6	南山邨道k
+naam4 saan1 ging3	南山徑k
+naam4 saan1 gu2 dou6	南山古道k
+naam4 saan1 lei5	南山里k
+naam4 saan1 lou6	南山路k
+naam4 saan1 san1 cyun1 lou6	南山新村路k
+naam4 saang1 wai4 lou6	南生圍路a
+naam4 sang1 wai4 lou6	南生圍路a
+naam4 sing6 gaai1	南盛街k
+naam4 tau4 gaai1	南頭街k
+naam4 waan1 dou6	南灣道k
+naam4 waan1 fong1	南灣坊k
+naam4 waan1 ging3	南灣徑k
+naam4 waan1 seoi6 dou6	南灣隧道k
+naam4 waan4 lou6	南環路k
+naam4 wai4 lou6	南圍路k
+naam4 wan6 lou6	南運路k
+naap6 paak3 ging3	納柏徑k
+naap6 saa1 taai3 ji5 daai6 dou6	納沙泰爾大道k
+nai4 cung1 syu6 muk6 jin4 zaap6 ging3	泥涌樹木研習徑k
+nam5 waan1 lou6	稔灣路k
+nap1 tau4 gaau1 wui6 cyu3	凹頭交匯處k
+nap1 tau4 gaau1 wui6 cyu5	凹頭交匯處a
+nap1 tau4 wui4 syun4 cyu3	凹頭迴旋處k
+nap1 tau4 wui4 syun4 cyu5	凹頭迴旋處a
+nei4 laak6 saan1 gaau1 jau4 ging3	彌勒山郊遊徑k
+nei4 lak6 saan1 gaau1 jau4 ging3	彌勒山郊遊徑a
+nei4 si1 ging3	尼斯徑k
+ng4 cung4 gaai1	吳松街k
+ng4 gaa1 wai5 hok6 seot6 long4	吳家瑋學術廊k
+ng5 fong1 gaai1	五芳街k
+ng5 fuk1 lei5	五福里k
+ng5 gwai3 fong1	五桂坊k
+ng5 lau5 lou6	五柳路k
+ng5 wo4 lou6	五和路k
+ng5 wo6 lou6	五和路a
+ng5 zau1 lou6	五洲路k
+ng5 zau1 naam4 lou6	五洲南路k
+ngaa1 ban1 lei6 dou6	雅賓利道a
+ngaa1 coeng4 dou6	雅翔道a
+ngaa1 laan4 lei5	雅蘭里a
+ngaa1 lai6 dou6	雅麗道a
+ngaa1 sik1 si6 dou6	雅息士道a
+ngaa1 wan6 lou6	雅運路a
+ngaa1 zuk1 gaai1	雅竹街a
+ngaa4 cin4 long5 dou6	衙前塱道k
+ngaa4 cin4 wai4 dou6	衙前圍道k
+ngaa4 jing1 zau1 gaai1	牙鷹洲街k
+ngaa5 ban1 lei6 dou6	雅賓利道k
+ngaa5 coeng4 dou6	雅翔道k
+ngaa5 laan4 lei5	雅蘭里k
+ngaa5 lai6 dou6	雅麗道k
+ngaa5 sik1 si6 dou6	雅息士道k
+ngaa5 wan6 lou6	雅運路k
+ngaa5 zuk1 gaai1	雅竹街k
+ngaan6 guk1 mai4 ging3	雁谷迷徑k
+ngan4 ci4 dou6	銀池道k
+ngan4 cyun4 ging3	銀泉徑k
+ngan4 fung6 gaai1	銀鳳街k
+ngan4 gaap3 lou6	銀岬路k
+ngan4 gwong3 waan1 lou6	銀鑛灣路k
+ngan4 haang4 gaai1	銀行街a
+ngan4 hang4 gaai1	銀行街a
+ngan4 hang6 gaai1	銀行街a
+ngan4 hang6 ging3	銀杏徑k
+ngan4 hang6 lou6	銀杏路k
+ngan4 ho4 ging3	銀河徑k
+ngan4 hon3 gaai1	銀漢街k
+ngan4 hong4 gaai1	銀行街a
+ngan4 jing2 lou6	銀影路k
+ngan4 jyut6 lei5	銀月里k
+ngan4 lyun4 lou6	銀巒路k
+ngan4 mok6 gaai1	銀幕街k
+ngan4 ou3 lou6	銀澳路k
+ngan4 sek6 gaai1	銀石街k
+ngan4 sin3 waan1 dou6	銀綫灣道k
+ngan4 sing1 ging3	銀星徑k
+ngan4 sing4 gaai1	銀城街k
+ngan4 syu6 gaai1	銀樹街k
+ngan4 toi4 lou6	銀臺路k
+ngan4 wan6 lou6	銀運路k
+ngan4 wu4 lou6	銀湖路k
+ngan4 zuk1 lei5	銀竹里k
+ngau4 ci4 waan1 gaai1	牛池灣街k
+ngau4 gu2 ling5 ging3	牛牯嶺徑k
+ngau4 gu2 ling5 haang4 saan1 ging3	牛牯嶺行山徑a
+ngau4 gu2 ling5 hang4 saan1 ging3	牛牯嶺行山徑a
+ngau4 gu2 ling5 hang6 saan1 ging3	牛牯嶺行山徑a
+ngau4 gu2 ling5 hong4 saan1 ging3	牛牯嶺行山徑a
+ngau4 pei2 saa1 gaai1	牛皮沙街a
+ngau4 pei4 saa1 gaai1	牛皮沙街k
+ngau4 taam4 mei5 lou6	牛潭尾路k
+ngau4 tau4 gok2 dou6	牛頭角道a
+ngau4 tau4 gok3 dou6	牛頭角道k
+ngau4 wu4 tok3 gaai1	牛湖托街k
+ngau4 zeon1 dou6	牛津道k
+ngau4 zeon1 ging3	牛津徑k
+ngoi6 ging2 lou6	外景路k
+ngok6 ceoi3 gaai1	樂翠街a
+ngok6 dou6	樂道a
+ngok6 dung1 gaai1	樂東街a
+ngok6 fung1 ging3	樂楓徑a
+ngok6 ging2 gaai1	樂景街a
+ngok6 ging2 toi4	樂景臺a
+ngok6 gu2 dou6	樂古道a
+ngok6 haa4 fong1	樂霞坊a
+ngok6 ji4 gaai1	樂怡街a
+ngok6 jip6 lou6	樂業路a
+ngok6 jyun4 daai6 mun4 dou6	樂園大門道a
+ngok6 jyun4 ging3	樂園徑a
+ngok6 kwai4 ging3	樂葵徑a
+ngok6 kwan4 gaai1	樂群街a
+ngok6 lai5 gaai1	樂禮街a
+ngok6 lam4 lou6	樂林路a
+ngok6 lin4 ging3	樂蓮徑a
+ngok6 man4 dou6	樂民道a
+ngok6 ming4 gaai1	樂鳴街a
+ngok6 seon3 ging3	樂信徑a
+ngok6 sin6 dou6	樂善道a
+ngok6 sin6 mei5 dou6	樂善美道a
+ngok6 sing4 gaai1	樂城街a
+ngok6 tin1 gaai1	樂天街a
+ngok6 tou4 gaai1	樂濤街a
+ngok6 waa4 gaai1	樂華街a
+ngok6 wo4 gaai1	樂和街a
+ngok6 wut6 dou6	樂活道a
+ngong4 ham3 lou6	昂磡路k
+ngong4 peng4 lou6	昂平路a
+ngong4 ping4 lou6	昂平路k
+ngong4 syun4 lou6	昂船路k
+ngong4 wan6 lou6	昂運路k
+ngou4 coeng4 dou6	翺翔道k
+nim6 zou2 gaai1	念祖街k
+nin4 ceon1 gaai1	年春街k
+nin4 fung1 lou6	年豐路k
+nin4 ming4 lou6	年明路k
+nin4 waa4 lou6	年華路k
+ning4 bo1 gaai1	寧波街k
+ning4 fu3 gaai1	寧富街k
+ning4 jyun5 gaai1	寧遠街k
+ning4 taai3 lou6	寧泰路k
+ning4 waa4 gaai1	寧華街k
+nip6 go1 seon3 saan1 dou6	聶歌信山道k
+nok6 sam1 baak3 leon4 lou6	諾森伯倫路k
+nok6 si6 fat6 toi4	諾士佛臺k
+nung4 pou2 dou6	農圃道k
+o1 bou3 lin4 dou6	柯布連道k
+o1 gung1 ngaam4 cyun1 dou6	阿公岩村道a
+o1 gung1 ngaam4 cyun1 lei5	阿公岩村里a
+o1 gung1 ngaam4 dou6	阿公岩道a
+o1 si6 din1 dou6	柯士甸道k
+o1 si6 din1 dou6 sai1	柯士甸道西k
+o1 si6 din1 lou6	柯士甸路k
+o1 si6 din1 saan1 dou6	柯士甸山道k
+o1 si6 din6 dou6	柯士甸道a
+o1 si6 din6 dou6 sai1	柯士甸道西a
+o1 si6 din6 lou6	柯士甸路a
+o1 si6 din6 saan1 dou6	柯士甸山道a
+oi1 waa4 gaai1	埃華街k
+oi3 dak1 gaai1	愛德街k
+oi3 dak1 lei5	愛德里k
+oi3 ding1 bou2 gwong2 coeng4	愛丁堡廣場k
+oi3 dit6 zeoi6 gaai1	愛秩序街k
+oi3 dit6 zeoi6 waan1 dou6	愛秩序灣道k
+oi3 ging2 gaai1	愛景街k
+oi3 ji6 gaai1	愛義街k
+oi3 jin4 gaai1	愛賢街k
+oi3 jung5 gaai1	愛勇街k
+oi3 kam4 dou6	愛琴道k
+oi3 kan4 dou6	愛勤道k
+oi3 kwan4 dou6	愛群道k
+oi3 lai5 gaai1	愛禮街k
+oi3 lai5 lei5	愛禮里k
+oi3 man4 gaai1	愛民街k
+oi3 ming4 lei5	愛明里k
+oi3 seon3 dou6	愛信道k
+on1 bong1 lou6	安邦路k
+on1 bou3 lei5	安埔里k
+on1 bou3 lou6	安埔路k
+on1 ceoi3 gaai1	安翠街k
+on1 ci4 lou6	安慈路k
+on1 ciu1 gaai1	鞍超街k
+on1 coeng4 lou6	安祥路k
+on1 cyun4 gaai1	安全街k
+on1 daat6 fong1	安達坊k
+on1 daat6 san4 dou6	安達臣道k
+on1 dak1 dou6	安德道k
+on1 ding6 dou6	安定道k
+on1 dou2 ging3	安島徑k
+on1 dung1 gaai1	安東街k
+on1 fai1 gaai1	安徽街k
+on1 fu3 dou6	安富道k
+on1 fuk1 gaai1	安福街k
+on1 geoi1 gaai1	安居街k
+on1 ging2 gaai1	安景街k
+on1 hing1 lei5	安興里k
+on1 hing3 lei5	安興里a
+on1 hing3 toi4	安慶臺k
+on1 hong1 lou6	安康路k
+on1 hou6 lei5	安浩里k
+on1 jan1 gaai1	安茵街k
+on1 jat6 gaai1	安逸街k
+on1 jin4 gaai1	安賢街k
+on1 jip6 gaai1	安業街k
+on1 jiu6 gaai1	安耀街k
+on1 juk6 lou6	安育路k
+on1 jyun4 gaai1	鞍源街k
+on1 kwan4 gaai1	安群街k
+on1 laan4 gaai1	安蘭街k
+on1 lai6 gaai1	安麗街k
+on1 loeng4 lei5	安良里k
+on1 lok6 mun4 gaai1	安樂門街k
+on1 luk6 gaai1	鞍祿街k
+on1 man4 fong1	安民坊k
+on1 ming4 gaai1	安明街k
+on1 muk6 gaai1	安睦街k
+on1 muk6 lei5	安睦里k
+on1 ngok6 mun4 gaai1	安樂門街a
+on1 ning4 ging3	安寧徑k
+on1 ning4 lei5	安寧里k
+on1 peng4 gaai1	安平街a
+on1 ping4 gaai1	安平街k
+on1 saan1 lei5	鞍山里k
+on1 sam1 gaai1	安心街k
+on1 sau3 dou6	安秀道k
+on1 seon3 gaai1	安信街k
+on1 seon3 ging3	安信徑k
+on1 sin6 dou6	安善道k
+on1 sing4 gaai1	鞍誠街k
+on1 syu3 bei3 gaai1	安庶庇街k
+on1 taai3 gaai1	安泰街k
+on1 taai3 lou6	安泰路k
+on1 tin4 gaai1	安田街k
+on1 waa4 gaai1	安華街k
+on1 wan6 dou6	安運道k
+on1 wik6 dou6	安域道k
+on1 wing4 gaai1	安榮街k
+on1 wo4 lei5	安和里k
+on1 wo6 lei5	安和里a
+on1 zeon3 gaai1	鞍駿街k
+on1 zeon3 lei5	安駿里k
+on1 zing6 dou6	安靜道k
+on1 zit6 gaai1	安捷街k
+on1 zit6 lei5	安捷里k
+on1 zuk1 gaai1	安足街k
+ou3 bei1 lei6 gaai1	奧卑利街k
+ou3 bui3 tong4 ging3	澳背塘徑k
+ou3 bui6 tong4 ging3	澳背塘徑a
+ou3 ging2 lou6	澳景路k
+ou3 lam4 pat1 hak1 gwong2 coeng4	奧林匹克廣場k
+paai4 cong2 lou6	排廠路k
+paai4 mui4 gei1 dou6	排煤機道k
+paai4 tau4 gaai1	排頭街k
+paak3 dou6	柏道k
+paak3 fai1 ging3	柏暉徑k
+paak3 gaa3 saan1 dou6	柏架山道k
+paak3 git6 lou6	柏傑路k
+paak3 jan1 lou6	珀欣路k
+paak3 lai6 lou6	珀麗路k
+paak3 lam4 lou6	珀林路k
+paak3 syu6 gaai1	柏樹街k
+paak3 tou4 ging3	柏濤徑k
+paan1 ngaam4 coeng4 seoi3 sek6 ging3	攀岩牆碎石徑k
+paang4 cing4 gaai1	鵬程街k
+paau3 toi4 gaai1	炮台街k
+paau3 toi4 lei5	炮台里k
+paau3 toi4 saan1 dou6	炮台山道k
+paau3 zoeng3 gaai1	炮仗街k
+pai1 faat3 si5 coeng4 gaai1	批發市場街k
+pei4 paa4 saan1 lou6	琵琶山路k
+peng4 ding6 dou6	平定道a
+peng4 ding6 dou6 dung1	平定道東a
+peng4 laan4 gaai1	平瀾街a
+peng4 lok6 ging3	平樂徑a
+peng4 on1 kiu4	平安橋a
+peng4 on1 lei5	平安里a
+peng4 sing4 lei5	平成里a
+peng4 tin4 gaai1	平田街a
+peng4 tin4 ging3	平田徑a
+peng4 zi6 gaai1	平治街a
+ping4 ce4 gaak3 tin4	坪輋隔田k
+ping4 ce4 lou6	坪輋路k
+ping4 coeng1 ging3	屏昌徑k
+ping4 ding6 dou6	平定道k
+ping4 ding6 dou6 dung1	平定道東k
+ping4 fai1 ging3	屏輝徑k
+ping4 fuk1 lei5	屏福里k
+ping4 gin6 lei5	屏健里k
+ping4 haa6 lou6	屏廈路k
+ping4 hing1 lei5	屏興里k
+ping4 hing3 lei5	屏興里a
+ping4 hong1 lei5	屏康里k
+ping4 ji6 lou6	屏義路k
+ping4 joeng4 gaau1 wui6 cyu3	坪洋交匯處k
+ping4 joeng4 gaau1 wui6 cyu5	坪洋交匯處a
+ping4 joeng4 lei5	屏楊里k
+ping4 jyu6 ging3	坪愉徑k
+ping4 jyun4 lou6	坪原路k
+ping4 kwai4 lou6	屏葵路k
+ping4 laan4 gaai1	平瀾街k
+ping4 laan6 gaai1	平瀾街a
+ping4 lai6 ging3	屏麗徑k
+ping4 lok6 ging3	平樂徑k
+ping4 long5 lou6	坪朗路k
+ping4 ngok6 ging3	平樂徑a
+ping4 on1 kiu4	平安橋k
+ping4 on1 lei5	平安里k
+ping4 paak3 lei5	屏柏里k
+ping4 saan1 lei5	屏山里k
+ping4 saan1 naam4 bak1 lou6	屏山南北路k
+ping4 saan1 zuk1 lam4 lou6	屏山竹林路k
+ping4 seon3 gaai1	屏信街k
+ping4 sing4 lei5	平成里k
+ping4 tin4 gaai1	平田街k
+ping4 tin4 ging3	平田徑k
+ping4 tong4 bak1 gaai1	屏唐北街k
+ping4 tong4 dung1 gaai1	屏唐東街k
+ping4 tong4 naam4 gaai1	屏唐南街k
+ping4 tong4 sai1 gaai1	屏唐西街k
+ping4 wui5 gaai1	屏會街a
+ping4 wui6 gaai1	屏會街a
+ping4 zau1 hou2 ging2 gaai1	坪洲好景街k
+ping4 zau1 hou3 ging2 gaai1	坪洲好景街a
+ping4 zau1 wing5 on1 gaai1	坪洲永安街k
+ping4 zi6 gaai1	平治街k
+ping4 zuk1 lei5	屏竹里k
+pou2 dou6 kiu4	普渡橋k
+pou2 hing3 fong1	普慶坊k
+pou2 jan4 gaai1	普仁街k
+pou2 ji6 gaai1	普義街k
+pou2 jik1 gaai1	普益街k
+pou2 jik1 lei5	普益里k
+pou2 jik1 san1 gaai1	普益新街k
+pou2 lok6 dou6	普樂道k
+pou2 lok6 lei5	普樂里k
+pou2 mun4 lou6	普門路k
+pou2 ngok6 dou6	普樂道a
+pou2 ngok6 lei5	普樂里a
+pou2 sin6 gaai1	普善街k
+pou2 tung1 dou6	普通道k
+pou2 ziu3 lou6	普照路k
+pou4 ci4 lei5	蒲慈里k
+pou4 fei1 ging3	蒲飛徑k
+pou4 fei1 lou6	蒲飛路k
+pou4 fong1 lei5	蒲芳里k
+pou4 ging2 lei5	蒲景里k
+pou4 gong1 cyun1 dou6	蒲崗村道k
+pou4 gong1 lei5	蒲崗里k
+pou4 hang4 lei5	蒲蘅里k
+pou4 jing1 lei5	蒲英里k
+pou4 loeng4 lei5	蒲良里k
+pou4 lou5 jin4 ging3	蒲魯賢徑k
+pou4 tai4 gaai1	菩提街k
+pou4 tin4 lei5	蒲田里k
+pou4 toi4 gaau1 jau4 ging3	蒲台郊遊徑k
+pou4 wai6 lei5	蒲蕙里k
+pui3 wing4 lei5	沛榮里k
+pui4 dak1 gaai1	培德街k
+pui4 jin4 lei5	培賢里k
+pui4 lok6 si6 dou6	裴樂士道k
+pui4 man4 gaai1	培民街k
+pui4 ngok6 si6 dou6	裴樂士道a
+pui4 sing4 lei5	培成里k
+pui4 sing4 lou6	培成路k
+pui4 zeng3 dou6	培正道a
+pui4 zing3 dou6	培正道k
+pun3 cung1 lou6	泮涌路k
+pun4 lung4 dou6	蟠龍道k
+pung4 loi4 ging3	蓬萊徑k
+pung4 loi4 lou6	蓬萊路k
+saa1 bou3 cyun1 lou6	沙埔村路k
+saa1 fuk1 dou6	沙福道k
+saa1 gok2 gaai1	沙角街a
+saa1 gok2 mei5 bak1	沙角尾北a
+saa1 gok2 mei5 lou6	沙角尾路a
+saa1 gok3 gaai1	沙角街k
+saa1 gok3 mei5 bak1	沙角尾北k
+saa1 gok3 mei5 lou6	沙角尾路k
+saa1 gong1 wai4 san1 lou6	沙江圍新路k
+saa1 haa5 ging3	沙下徑a
+saa1 haa5 lou6	沙下路a
+saa1 haa6 ging3	沙下徑k
+saa1 haa6 lou6	沙下路k
+saa1 ho4 lou6	沙河路k
+saa1 laan4 lou6	沙欄路k
+saa1 lik1 gung1 lou6	沙瀝公路k
+saa1 ling5 dou6	沙嶺道k
+saa1 lo4 dung6 lou6	沙羅洞路k
+saa1 man2 dou6 ging3	莎文杜徑a
+saa1 man4 dou6 ging3	莎文杜徑k
+saa1 on1 gaai1	沙安街k
+saa1 pou2 dou6	沙浦道k
+saa1 syun1 dou6	沙宣道k
+saa1 tau4 gok2 gung1 lou6	沙頭角公路a
+saa1 tau4 gok3 gung1 lou6	沙頭角公路k
+saa1 tin4 aau1 dou6	沙田㘭道k
+saa1 tin4 aau2 dou6	沙田㘭道a
+saa1 tin4 aau3 dou6	沙田坳道k沙田㘭道a
+saa1 tin4 ce1 zaam6 wai4	沙田車站圍k
+saa1 tin4 hoeng1 si6 wui5 lou6	沙田鄉事會路a
+saa1 tin4 hoeng1 si6 wui6 lou6	沙田鄉事會路a
+saa1 tin4 keoi1 daan1 ce1 zyu2 gon3 sin3	沙田區單車主幹綫k
+saa1 tin4 ling5 lou6	沙田嶺路k
+saa1 tin4 ling5 seoi6 dou6	沙田嶺隧道k
+saa1 tin4 lou6	沙田路k
+saa1 tin4 tau4 lou6	沙田頭路k
+saa1 tin4 wai4 lou6	沙田圍路k
+saa1 tin4 zeng3 gaai1	沙田正街a
+saa1 tin4 zing3 gaai1	沙田正街k
+saa1 waan1 ging3	沙灣徑k
+saa1 zau1 lei5 lou6	沙洲里路k
+saa1 zeng2 lou6	沙井路k
+saa1 zeoi2 dou6	沙咀道k
+saa1 zeoi2 dou6 tin1 kiu4	沙咀道天橋k
+saa1 zeoi2 gaai1	沙咀街k
+saam1 baan2 gaai1	三板街k
+saam1 bei1 fong1	三陂坊k
+saam1 do1 lei5	三多里k
+saam1 dung6 uk1 lou6	三棟屋路k
+saam1 gaa1 lei5	三家里k
+saam1 gok2 gaai1	三角街a
+saam1 gok3 gaai1	三角街k
+saam1 mun4 zai2 lou6	三門仔路k
+saam1 mun4 zi2 lou6	三門仔路a
+saam1 sing3 gaai1	三聖街k
+saam1 wo4 lou6	三和路k
+saam1 wo6 lou6	三和路a
+saam1 zuk1 gaai1	三祝街k
+saan1 bin1 lou6	山邊路k
+saan1 bin1 toi4	山邊臺k
+saan1 bui3 ho4 dung1 lou6	山貝河東路k
+saan1 bui3 lou6	山貝路k
+saan1 cyun1 dou6	山村道k
+saan1 cyun1 ging3	山村徑k
+saan1 cyun1 toi4	山村臺k
+saan1 deng2 dou6	山頂道a
+saan1 ding2 dou6	山頂道k
+saan1 dou6	山道k
+saan1 dou6 tin1 kiu4	山道天橋k
+saan1 dung1 gaai1	山東街k
+saan1 guk1 dou6	山谷道k
+saan1 gwong1 dou6	山光道k
+saan1 haa5 lou6	山下路a
+saan1 haa6 lou6	山下路k
+saan1 jin4 lou6	山賢路k
+saan1 lam4 dou6	山林道k
+saan1 liu4 haa5 lou6	山寮下路a
+saan1 liu4 haa6 lou6	山寮下路k
+saan1 liu4 lou6	山寮路k
+saan1 mei5 gaai1	山尾街k
+saan1 ming4 gaai1	山明街k
+saan1 naam4 lou6	山南路k
+saan1 sai1 gaai1	山西街k
+saan1 si5 gaai1	山市街k
+saan1 tong4 lou6	山塘路k
+saan1 zeoi2 cyun1 lou6	山咀村路k
+saan2 sek6 waan1 bak1 lou6	散石灣北路a
+saan2 sek6 waan1 lou6	散石灣路a
+saan3 sek6 waan1 bak1 lou6	散石灣北路k
+saan3 sek6 waan1 lou6	散石灣路k
+saan3 tau4 gaai1	汕頭街k
+saang1 mat6 fo1 gei6 lou6	生物科技路a
+saap3 dung1 gaai1	霎東街k
+saap3 sai1 gaai1	霎西街k
+saau1 gei1 waan1 dou6	筲箕灣道k
+saau1 gei1 waan1 dung1 daai6 gaai1	筲箕灣東大街k
+sai1 bin1 gaai1	西邊街k
+sai1 cing1 gaai1	西菁街k
+sai1 cing1 ging3	西菁徑k
+sai1 coeng4 gaai1	西祥街k
+sai1 coeng4 gaai1 bak1	西祥街北k
+sai1 cou2 waan1 lou6	西草灣路k
+sai1 cyun1 lou6	西邨路k
+sai1 faat3 dou6	茜發道k
+sai1 gaai1	西街k
+sai1 gau2 lung4 gung1 lou6	西九龍公路k
+sai1 gau2 lung4 zau2 long4	西九龍走廊k
+sai1 gau2 lung4 zau2 long4 sai1	西九龍走廊西k
+sai1 guk1 dou6	西谷道k
+sai1 gung3 daai6 gaai1	西貢大街k
+sai1 gung3 dou6	西貢道k
+sai1 gung3 gaai1	西貢街k
+sai1 gung3 gung1 lou6	西貢公路k
+sai1 gung3 hoeng1 si6 wui5 lei5	西貢鄉事會里a
+sai1 gung3 hoeng1 si6 wui6 lei5	西貢鄉事會里a
+sai1 gung3 hoi2 pong4 gaai1	西貢海傍街k
+sai1 gung3 hoi2 pong4 gwong2 coeng4	西貢海傍廣場k
+sai1 gung3 ji1 guk6 gaai1	西貢醫局街k
+sai1 gung3 jyun4 zau1 gaai1	西貢元洲街k
+sai1 gung3 maan6 ji4 lou6	西貢萬宜路k
+sai1 gung3 sai1 waan1 lou6	西貢西灣路k
+sai1 gung3 zeng3 gaai1	西貢正街a
+sai1 gung3 zing3 gaai1	西貢正街k
+sai1 hing1 lei5	西興里k
+sai1 hing3 lei5	西興里a
+sai1 hong1 lei5	西康里k
+sai1 jik6 lou6	西翼路k
+sai1 joeng4 coi3 bak1 gaai1	西洋菜北街k
+sai1 joeng4 coi3 lei5	西洋菜里k
+sai1 joeng4 coi3 naam4 gaai1	西洋菜南街k
+sai1 jyu6 gaai1	西裕街k
+sai1 jyu6 ging3	西裕徑k
+sai1 jyun4 lei5	西源里k
+sai1 kai1 lou6	西溪路k
+sai1 keoi1 hoi2 dai2 seoi6 dou6	西區海底隧道k
+sai1 lau2 gok3 lou6	西樓角路a
+sai1 lau4 gok2 lou6	西樓角路a
+sai1 lau4 gok3 lou6	西樓角路k
+sai1 maa5 tau4 dou6	西碼頭道k
+sai1 mei5 dou6	西尾道k
+sai1 mo1 dou6	西摩道k
+sai1 mo4 dou6	西摩道a
+sai1 mung4 ging3	西蒙徑k
+sai1 ning4 gaai1	西寧街k
+sai1 on1 gaai1	西安街k
+sai1 on1 lei5	西安里k
+sai1 saa1 lou6	西沙路k
+sai1 sai2 ce1 coeng4 lou6	西洗車場路k
+sai1 si5 gaai1	西市街k
+sai1 siu1 fong4 gaai1	西消防街k
+sai1 tai4	西堤k
+sai1 tai4 gaai1	西堤街k
+sai1 waa4 lei5	西華里k
+sai1 waan1 ho4 gaai1	西灣河街k
+sai1 waan1 lou6	西灣路k
+sai1 waan1 paau3 toi4 san4 wan6 ging3	西灣炮台晨運徑k
+sai1 waan1 toi4	西灣臺k
+sai1 waang4 hong6	西橫巷k
+sai1 wu4 lei5	西湖里k
+sai2 ji1 gaai1	洗衣街k
+sai3 go1 lou6	世歌路k
+sai3 saan1 lou6	細山路k
+sai3 wan6 dou6	世運道k
+sam1 ci4 gaai1	深慈街k
+sam1 cung1 cyun1 lou6	深涌村路k
+sam1 cung1 lou6	深涌路k
+sam1 fung1 lou6	深豐路k
+sam1 ging1 gaan2 lam4	心經簡林k
+sam1 gong2 sai1 bou6 tung1 dou6	深港西部通道k
+sam1 hong1 lou6	深康路k
+sam1 maa4 sat6 dou6	森麻實道k
+sam1 maa4 sat6 ging3	森麻實徑k
+sam1 seoi2 gok2 ging3	深水角徑a
+sam1 seoi2 gok3 ging3	深水角徑k
+sam1 seoi2 waan1 dou6	深水灣道k
+sam1 seoi2 waan1 ging3	深水灣徑k
+sam1 sing6 lou6	深盛路k
+sam1 waan1 dou6	深灣道k
+sam1 waan1 lou6	深灣路k
+sam1 waan1 maa5 tau4 ging3	深灣碼頭徑k
+sam1 wat1 dou6	深屈道k
+sam1 wong6 dou6	深旺道k
+sam1 zan3 gaai1	深圳街k
+sam1 zan3 waan1 gung1 lou6 daai6 kiu4	深圳灣公路大橋k
+sam1 zeng2 cyun1 lou6	深井村路k
+sam1 zeng2 diu3 jyu2 waan1 maa5 tau4	深井釣魚灣碼頭k
+sam1 zeng2 diu3 jyu4 waan1 maa5 tau4	深井釣魚灣碼頭a
+sam1 zeng2 gaau1 wui6 cyu3	深井交匯處k
+sam1 zeng2 gaau1 wui6 cyu5	深井交匯處a
+sam1 zeng2 gung1 zung3 maa5 tau4	深井公眾碼頭k
+san1 aa3 fong1	新亞坊k
+san1 aa3 lou6	新亞路k
+san1 bak1 se5 gaai1	新北社街k
+san1 bou2 gaai1	新寶街k
+san1 ceng1 gaai1	新青街a
+san1 cing1 gaai1	新青街k
+san1 cing1 seoi2 waan1 dou6	新清水灣道k
+san1 coeng4 gaai1	新祥街k
+san1 coi4 gaai1	新財街k
+san1 cyun1 gaai1	新村街k
+san1 daat6 lei5	新達里k
+san1 dak1 gaai1	新德街k
+san1 faat3 gaai1	新發街k
+san1 fui1 gaai1	新灰街k
+san1 fuk1 lou6	新福路k
+san1 fung1 lou6	新豐路k
+san1 gaai1	新街k
+san1 gaai1 si5 gaai1	新街市街k
+san1 gaai1 si5 lei5	新街市里k
+san1 gei1 gaai1	新基街k
+san1 gei1 kiu4	新基橋k
+san1 gin6 gaai1	新健街k
+san1 gung1 gaai1	新功街k
+san1 haa6 gaai1	新廈街k
+san1 hap6 lei5	新合里k
+san1 hei2 cyun1 gaai1	新起村街k
+san1 heoi1 ging3	新墟徑k
+san1 hing1 gaai1	新興街k
+san1 hing1 hau6 gaai1	新興後街k
+san1 hing1 hoi2 pong4 gaai1	新興海傍街k
+san1 hing3 gaai1	新興街a
+san1 hing3 hau6 gaai1	新興後街a
+san1 hing3 hoi2 pong4 gaai1	新興海傍街a
+san1 hing3 lou6	新慶路k
+san1 hong1 gaai1	新康街k
+san1 jik1 lei5	新益里k
+san1 jip6 gaai1	新業街k
+san1 kan4 gaai1	新勤街k
+san1 kwai4 gaai1	新葵街k
+san1 lau2 gaai1	新樓街a
+san1 lau4 gaai1	新樓街k
+san1 lau5 gaai1	新柳街k
+san1 lei6 gaai1	新利街k
+san1 lik6 gaai1	新力街k
+san1 lok6 gaai1	新樂街k
+san1 maa5 tau4 gaai1	新碼頭街k
+san1 man4 gaai1	新聞街k
+san1 ngok6 gaai1	新樂街a
+san1 ning4 dou6	新寧道k
+san1 noeng4 taam4 lou6	新娘潭路k
+san1 on1 gaai1	新安街k
+san1 peng4 gaai1	新平街a
+san1 ping4 gaai1	新平街k
+san1 saan1 dou6	新山道k
+san1 sai1 gung3 gung1 lou6	新西貢公路k
+san1 sam1 lou6	新深路k
+san1 sau3 gaai1	新秀街k
+san1 sek3 lou6	新錫路a
+san1 sek6 lou6	新錫路a
+san1 seon6 gaai1	新順街k
+san1 si5 gaai1	新市街k
+san1 sing4 gaai1	新成街k
+san1 sing4 lou6	新成路k
+san1 taam4 lou6	新潭路k
+san1 tin4 cyun1 lou6	新田村路k
+san1 tin4 dei6 gaai1	新填地街k
+san1 tin4 gaau1 wui6 cyu3	新田交匯處k
+san1 tin4 gaau1 wui6 cyu5	新田交匯處a
+san1 tin4 gung1 lou6	新田公路k
+san1 uk1 ling5 dai6 cat1 hong6	新屋嶺第七巷k
+san1 uk1 ling5 dai6 jat1 hong6	新屋嶺第一巷k
+san1 uk1 ling5 dai6 ji6 hong6	新屋嶺第二巷k
+san1 uk1 ling5 dai6 luk6 hong6	新屋嶺第六巷k
+san1 uk1 ling5 dai6 ng5 hong6	新屋嶺第五巷k
+san1 uk1 ling5 dai6 saam1 hong6	新屋嶺第三巷k
+san1 uk1 ling5 dai6 sei3 hong6	新屋嶺第四巷k
+san1 waa4 lei5	新華里k
+san1 waa4 on1 lei5	新華安里k
+san1 wai4 gaai1	新圍街k
+san1 wai4 zai2 lou6	新圍仔路k
+san1 wai4 zi2 lou6	新圍仔路a
+san1 wan6 lei5	新運里k
+san1 wan6 lou6	新運路k
+san1 wing4 gaai1	新榮街k
+san1 wo4 lei5	新和里k
+san1 wo6 lei5	新和里a
+san1 wui5 dou6	新會道a
+san1 wui6 dou6	新會道a
+san1 zin6 kiu4	新賤橋k
+san4 kei4 dou6	神奇道k
+sang1 mat6 fo1 gei6 lou6	生物科技路a
+sap1 dei6 gung1 jyun4 lou6	濕地公園路k
+sap6 baat3 hoeng1 gaau1 wui6 cyu3	十八鄉交匯處k
+sap6 baat3 hoeng1 gaau1 wui6 cyu5	十八鄉交匯處a
+sap6 baat3 hoeng1 lou6	十八鄉路k
+sap6 gaan1	十間a
+sap6 gaan3	十間a
+sau1 daa1 laan4 gaai1	修打蘭街a
+sau1 daa2 laan4 gaai1	修打蘭街k
+sau2 jan4 ging3	守仁徑k
+sau3 fung1 gaai1	秀豐街k
+sau3 lai6 gaai1	秀麗街k
+sau3 mau6 ping4 dou6	秀茂坪道k
+sau3 ming4 dou6	秀明道k
+sau3 ngaa1 dou6	秀雅道a
+sau3 ngaa5 dou6	秀雅道k
+sau3 waa4 fong1	秀華坊k
+sau3 zuk1 jyun4 dou6	秀竹園道k
+sau6 fu3 gaai1	壽富街k
+sau6 guk1 lou6	壽菊路k
+sau6 saan1 cyun1 dou6	壽山村道k
+sau6 san4 saan1 dou6 dung1	壽臣山道東k
+sau6 san4 saan1 dou6 sai1	壽臣山道西k
+se1 lei6 gaai1	些利街k
+se5 saan1 lou6	社山路k
+sei3 bei1 fong1	四陂坊k
+sei3 cyun1 gaai1	四川街k
+sei3 fong1 gaai1	四方街k
+sei3 mei5 gaai1	四美街k
+sei3 saan1 gaai1	四山街k
+sek3 gong3 wai4 lou6	錫降圍路a
+sek3 on1 daai6 dou6	錫安大道a
+sek6 bik1 dou6	石壁道k
+sek6 bik1 seoi2 tong4 dou6	石壁水塘道k
+sek6 bou6 lou6	石埗路k
+sek6 bui3 gaai1	石貝街k
+sek6 gin3 gaai1	石建街k
+sek6 gok2 lou6	石角路a
+sek6 gok3 lou6	石角路k
+sek6 gong1 gei1 coeng4 lou6	石崗機場路k
+sek6 gong3 wai4 lou6	錫降圍路a
+sek6 gu2 gaai1	石鼓街k
+sek6 gu2 lung5 dou6	石鼓壟道k
+sek6 gwai3 gaai1	石貴街k
+sek6 hap6 mei5 gaai1	石硤尾街k
+sek6 ho4	石河k
+sek6 jam3 lou6	石蔭路k
+sek6 ji4 lou6	石宜路k
+sek6 jing1 ging3	石英徑k
+sek6 kai1 lei5	石溪里k
+sek6 lau4 dung6 gaai1	石榴洞街k
+sek6 lei4 gaai1	石梨街k
+sek6 lin4 lou6	石蓮路k
+sek6 lung4 gaai1	石龍街k
+sek6 man2	石文a
+sek6 man2 ging3	石文徑a
+sek6 man4	石文k
+sek6 man4 ging3	石文徑k
+sek6 mun4 gaap3 dou6	石門甲道k
+sek6 mun4 gaau1 wui6 cyu3	石門交匯處k
+sek6 mun4 gaau1 wui6 cyu5	石門交匯處a
+sek6 mun4 wui4 syun4 cyu3	石門迴旋處k
+sek6 mun4 wui4 syun4 cyu5	石門迴旋處a
+sek6 on1 daai6 dou6	錫安大道a
+sek6 on1 gaai1	石安街k
+sek6 ou3 cyun1 lou6	石澳村路k
+sek6 ou3 dou6	石澳道k
+sek6 ou3 saan1 zai2 lou6	石澳山仔路k
+sek6 ou3 saan1 zi2 lou6	石澳山仔路a
+sek6 paai4 gaai1	石排街k
+sek6 paai4 tau4 ging3	石排頭徑k
+sek6 paai4 tau4 lou6	石排頭路k
+sek6 paai4 waan1 dou6	石排灣道k
+sek6 saan1 gaai1	石山街k
+sek6 seoi2 keoi4 gaai1	石水渠街k
+sek6 soeng5 lou6	石上路a
+sek6 soeng6 lou6	石上路a
+sek6 tau4 gaai1	石頭街k
+sek6 tin4 lou6	石田路k
+sek6 tong4 gaai1	石塘街k
+sek6 wai4 gok2 lou6	石圍角路a
+sek6 wai4 gok3 lou6	石圍角路k
+sek6 wu4 wai4 lou6	石湖圍路k
+sek6 zaai6 haa5 lou6	石寨下路a
+sek6 zaai6 haa6 lou6	石寨下路k
+sek6 zaan2 lei5	石棧里a
+sek6 zaan6 lei5	石棧里k
+sek6 zai2 bou6 gaai1	石仔埗街k
+sek6 zi2 bou6 gaai1	石仔埗街a
+sek6 zuk1 lou6	石竹路k
+seoi2 bin1 wai4 gaau1 wui6 cyu3	水邊圍交匯處k
+seoi2 bin1 wai4 gaau1 wui6 cyu5	水邊圍交匯處a
+seoi2 bin1 wai4 lou6	水邊圍路k
+seoi2 ce1 gun2 gaai1	水車館街k
+seoi2 ce1 gun2 lei5	水車館里k
+seoi2 ci4 hong6	水池巷k
+seoi2 cong2 gaai1	水廠街k
+seoi2 cyun4 aau3 gaai1	水泉坳街k
+seoi2 fu3 lou6	水庫路k
+seoi2 gaai1	水街k
+seoi2 gun2 lou6	水管路k
+seoi2 haang1 hau2 gaai1	水坑口街k
+seoi2 hong6	水巷k
+seoi2 keoi4 dou6	水渠道k
+seoi2 mou6 dou6 lou6	水務道路k
+seoi2 sin1 ging3	水仙徑k
+seoi2 sing1 gaai1	水星街k
+seoi2 tau4 lou6	水頭路k
+seoi2 tong4 dou6	水塘道k
+seoi2 ziu1 san1 cyun1 lou6	水蕉新村路k
+seoi6 coeng4 gaai1	瑞祥街k
+seoi6 fung1 lei5	穗豐里k
+seoi6 kei4 daai6 dou6	瑞奇大道k
+seoi6 man2 dou6	萃文道a
+seoi6 man2 lei5	萃文里a
+seoi6 man4 dou6	萃文道k
+seoi6 man4 lei5	萃文里k
+seoi6 ning4 gaai1	瑞寧街k
+seoi6 on1 gaai1	瑞安街k
+seoi6 taai3 lou6	瑞泰路k
+seoi6 wan4 lou6	萃雲路k
+seoi6 wo4 gaai1	瑞和街k
+seoi6 wo4 lou6	穗禾路k
+seoi6 wo6 gaai1	瑞和街a
+seon3 dak1 gaai1	信德街k
+seon3 fong1 gaai1	信芳街k
+seon3 ji6 gaai1	信義街k
+seon3 jung6 gaai1	信用街k
+seon6 cing1 gaai1	順清街k
+seon6 coeng1 gaai1	順昌街k
+seon6 daat6 gaai1	順達街k
+seon6 dung1 lou6	順東路k
+seon6 fai1 lou6	順暉路k
+seon6 fu3 gaai1	順富街k
+seon6 fung1 dou6	順風道k
+seon6 fung1 gaai1	順風街k
+seon6 ging2 gaai1	順景街k
+seon6 haang4 lou6	順行路a
+seon6 hang4 lou6	順行路a
+seon6 hang6 lou6	順行路a
+seon6 hing1 gaai1	順興街k
+seon6 hing3 gaai1	順興街a
+seon6 hong4 lou6	順行路a
+seon6 jip6 gaai1	順業街k
+seon6 lei6 cyun1 dou6	順利邨道k
+seon6 leoi5 lou6	順旅路k
+seon6 lin4 lou6	順連路k
+seon6 long5 lou6	順朗路k
+seon6 lung4 gaai1	順隆街k
+seon6 ming4 lou6	順明路k
+seon6 ning4 dou6	順寧道k
+seon6 on1 dou6	順安道k
+seon6 peng4 gaai1	順平街a
+seon6 ping4 gaai1	順平街k
+seon6 taai3 dou6	順泰道k
+seon6 waan4 lou6	順環路k
+seon6 wui6 lou6	順匯路k
+seon6 zi3 gaai1	順緻街k
+seon6 zit6 lou6	順捷路k
+seot6 dak1 gaai1	述德街k
+si1 bat6 gaai1	施弼街k
+si1 fan1 dou6	施勳道k
+si1 go1 mou5 gaai1	詩歌舞街k
+si1 gou1 lou6	思高路k
+si1 hung4 gu2 dou6	獅紅古道k
+si1 jyun4 tai1	思源梯k
+si1 mei5 zek3	獅尾脊k
+si1 taa1 fat6 dou6	施他佛道k
+si1 tou4 bat6 dou6	司徒拔道k
+si1 zi2 saan1 seoi6 dou6 gung1 lou6	獅子山隧道公路k
+si1 zi2 sek6 dou6	獅子石道k
+si2 ciu1 wik6 dou6	史釗域道k
+si2 lok6 seon3 lou6	史樂信路k
+si2 ngok6 seon3 lou6	史樂信路a
+si5 coeng4 gaai1	市場街k
+si6 daan1 deon6 gaai1	士丹頓街k
+si6 daan1 lei6 gaai1	士丹利街k
+si6 daat6 fuk1 seon3 lou6	士達福信路k
+si6 jau4 gaai1	豉油街k
+si6 lam4 jat1 hong6	士林一巷k
+si6 lam4 ji6 hong6	士林二巷k
+si6 lam4 lou6	士林路k
+si6 lam4 sei3 hong6	士林四巷k
+si6 mei5 fei1 lou6	士美菲路k
+si6 taa1 faa1 lei6 gaai1	士他花利街k
+si6 taa1 ling6 dou6	士他令道k
+sik1 on1 gaai1	適安街k
+sim4 lyun4 gaai1	蟬聯街k
+sin6 faat3 dou6	茜發道a
+sin6 leon4 lei5	善鄰里k
+sing1 coeng1 lei5	昇昌里k
+sing1 gaai1	星街k
+sing1 gwong1 daai6 dou6	星光大道k
+sing1 jiu6 gaai1	勝耀街a
+sing1 lei6 dou6	勝利道a
+sing1 peng4 gaai1	昇平街a
+sing1 ping4 gaai1	昇平街k
+sing3 baa1 naa4 ging3	聖巴拿徑k
+sing3 dei6 ngaa4 go1 ging3	聖地牙哥徑k
+sing3 faan4 go1 ging3	聖梵哥徑a
+sing3 faan6 go1 ging3	聖梵哥徑k
+sing3 fat6 laan4 si6 gaai1	聖佛蘭士街k
+sing3 gaa1 lou6	聖家路k
+sing3 go1 laai1 ging3	聖哥拉徑k
+sing3 jiu6 gaai1	勝耀街k
+sing3 joek3 hon6 lei5	聖約翰里k
+sing3 joek6 sat1 ging3	聖若瑟徑k
+sing3 lei6 dou6	勝利道k
+sing3 sap6 zi6 ging3	聖十字徑k
+sing3 si6 tai4 faan2 lei5	聖士提反里k
+sing4 coeng1 dou6	承昌道k
+sing4 cyun4 lou6	成全路k
+sing4 dou1 dou6	成都道k
+sing4 fung1 dou6	承豐道k
+sing4 hing1 gaai1	成興街k
+sing4 hing3 gaai1	成興街a
+sing4 ho4 dou6	城河道k
+sing4 jip6 gaai1	成業街k
+sing4 kai2 dou6	承啓道k承啟道k
+sing4 kai2 dou6 wui4 syun4 cyu3	承啟道迴旋處k
+sing4 kai2 dou6 wui4 syun4 cyu5	承啟道迴旋處a
+sing4 ming4 ging3	誠明徑k
+sing4 mun4 dou6	城門道k
+sing4 mun4 lam4 dou6	城門林道k
+sing4 mun4 lei5	城門里k
+sing4 mun4 seoi6 dou6 gung1 lou6	城門隧道公路k
+sing4 naam4 dou6	城南道k
+sing4 on1 gaai1	成安街k
+sing4 on1 lei5	成安里k
+sing4 sai1 dou6	城西道k
+sing4 si5 faa1 jyun4 dou6	城市花園道k
+sing4 wan6 lou6	成運路k
+sing4 wo4 dou6	成和道k
+sing4 wo4 fong1	成和坊k
+sing4 wo6 dou6	成和道a
+sing4 wo6 fong1	成和坊a
+sing4 wong4 gaai1	城皇街k
+sing6 dak1 gaai1	盛德街k
+sing6 fong1 gaai1	盛芳街k
+sing6 fuk1 gaai1	盛福街k
+sing6 hong1 lei5	盛康里k
+sing6 man4 lei5	盛民里k
+sing6 taai3 dou6	盛泰道k
+sing6 tin4 gaai1	盛田街k
+sit3 laan4 gaai1	泄蘭街k
+siu2 haa6 wai1 ji4 ging3	小夏威夷徑k
+siu2 haang1 hau2 lou6	小坑口路k
+siu2 laam2 cyun1 lou6	小欖村路a
+siu2 laam2 gaau1 wui6 cyu3	小欖交匯處a
+siu2 laam2 lou6	小欖路a
+siu2 laam5 cyun1 lou6	小欖村路k
+siu2 laam5 gaau1 wui6 cyu3	小欖交匯處k
+siu2 laam5 gaau1 wui6 cyu5	小欖交匯處a
+siu2 laam5 lou6	小欖路k
+siu2 laang5 seoi2 lou6	小冷水路k
+siu2 lik1 jyun4 dai6 jat1 hong6	小瀝源第一巷k
+siu2 lik1 jyun4 dai6 ji6 hong6	小瀝源第二巷k
+siu2 lik1 jyun4 dai6 luk6 hong6	小瀝源第六巷k
+siu2 lik1 jyun4 dai6 ng5 hong6	小瀝源第五巷k
+siu2 lik1 jyun4 dai6 saam1 hong6	小瀝源第三巷k
+siu2 lik1 jyun4 dai6 sei3 hong6	小瀝源第四巷k
+siu2 lik1 jyun4 lou6	小瀝源路k
+siu2 maa5 saan1 kiu4	小馬山橋k
+siu2 sai1 waan1 dou6	小西灣道k
+siu2 sik6 lei5	小食里k
+siu2 soeng1 lou6	小商路k
+siu6 coeng4 fong1	兆祥坊k
+siu6 fai1 toi4	肇輝臺k
+siu6 hing1 lei5	兆興里k
+siu6 hing3 lei5	兆興里a
+siu6 hong1 lou6	兆康路k
+siu6 jip6 gaai1	兆業街k
+siu6 leon4 gaai1	兆麟街k
+siu6 wo4 gaai1	兆和街k
+siu6 wo6 gaai1	兆和街a
+so1 aa1 dou6	梭椏道k
+so1 si6 baa1 lei6 dou6	梳士巴利道k
+so1 si6 baa1 lei6 dou6 seoi6 dou6	梳士巴利道隧道k
+soeng1 fung6 gaai1	雙鳳街k
+soeng1 hei2 gaai1	雙喜街k
+soeng1 si1 waan1 lou6	相思灣路k
+soeng1 taam4 sek6 gaan3	雙潭石澗k
+soeng2 si1 waan1 lou6	相思灣路a
+soeng3 si1 waan1 lou6	相思灣路a
+soeng4 daat6 gaai1	常達街k
+soeng4 fu3 gaai1	常富街k
+soeng4 gin6 gaai1	常健街k
+soeng4 hing1 gaai1	常興街k
+soeng4 hing3 gaai1	常興街a
+soeng4 hong1 gaai1	常康街k
+soeng4 ji4 dou6	常怡道k
+soeng4 ji4 dou6 tin1 kiu4	常怡道天橋k
+soeng4 jyut6 dou6	常悅道k
+soeng4 lok6 gaai1	常樂街k
+soeng4 mau6 gaai1	常茂街k
+soeng4 ngok6 gaai1	常樂街a
+soeng4 ning4 lou6	常寧路k
+soeng4 on1 gaai1	常安街k
+soeng4 peng4 gaai1	常平街a
+soeng4 ping4 gaai1	常平街k
+soeng4 sing6 gaai1	常盛街k
+soeng4 sing6 lei5	常盛里k
+soeng4 wo4 gaai1	常和街k
+soeng4 wo6 gaai1	常和街a
+soeng5 aa3 lei4 bat1 dou6	上亞厘畢道a
+soeng5 gok3 gaai1	上角街a
+soeng5 gok3 saan1 lou6	上角山路a
+soeng5 gou1 taan1 gaai1	上高灘街a
+soeng5 hoeng1 dou6	上鄉道a
+soeng5 hoi2 gaai1	上海街a
+soeng5 jiu4 gaau1 jau4 ging3	上窰郊遊徑a
+soeng5 jyun4 gaai1	上元街a
+soeng5 kwai4 cung1 cyun1 lou6	上葵涌村路a
+soeng5 lo4 lai5 seon3 dou6	上羅禮信道a
+soeng5 seoi2 dung1 hing3 lou6	上水東慶路a
+soeng5 seoi2 wui4 syun4 cyu3	上水迴旋處a
+soeng5 wai4 lei5	上圍里a
+soeng5 wo4 ce4 lou6	上禾輋路a
+soeng6 aa3 lei4 bat1 dou6	上亞厘畢道a
+soeng6 gok3 gaai1	上角街a
+soeng6 gok3 saan1 lou6	上角山路a
+soeng6 gou1 taan1 gaai1	上高灘街a
+soeng6 hoeng1 dou6	上鄉道a
+soeng6 hoi2 gaai1	上海街a
+soeng6 jiu4 gaau1 jau4 ging3	上窰郊遊徑a
+soeng6 jyun4 gaai1	上元街a
+soeng6 kwai4 cung1 cyun1 lou6	上葵涌村路a
+soeng6 lo4 lai5 seon3 dou6	上羅禮信道a
+soeng6 seoi2 dung1 hing3 lou6	上水東慶路a
+soeng6 seoi2 wui4 syun4 cyu3	上水迴旋處a
+soeng6 tai4 ging3	尚堤徑k
+soeng6 wai4 lei5	上圍里a
+soeng6 wo4 ce4 lou6	上禾輋路a
+sok3 gu2 waan1 dai6 jat1 gaai1	索罟灣第一街k
+sok3 gu2 waan1 dai6 ji6 gaai1	索罟灣第二街k
+sok3 gu2 waan1 dai6 saam1 gaai1	索罟灣第三街k
+sou1 hong4 gaai1	蘇杭街k
+sou1 lai4 sai3 daai6 dou6	蘇黎世大道k
+sou2 maa5 gong2 dou6	數碼港道a
+sou3 gun2 bou3 lou6	掃管埔路k
+sou3 gun2 bou3 wui4 syun4 cyu3	掃管埔迴旋處k
+sou3 gun2 bou3 wui4 syun4 cyu5	掃管埔迴旋處a
+sou3 gun2 fat1 cyun1 lou6	掃管笏村路k
+sou3 gun2 fat1 lou6	掃管笏路k
+sou3 maa5 gong2 dou6	數碼港道a
+sung3 wong4 toi4 dou6	宋皇臺道k
+sung4 dak1 gaai1	崇德街k
+sung4 dak1 wai4	崇德圍k
+sung4 gei1 lou6	崇基路k
+sung4 git3 gaai1	崇潔街k
+sung4 hing3 lei5	崇慶里k
+sung4 jan4 gaai1	崇仁街k
+sung4 jan4 wai4	崇仁圍k
+sung4 jin4 lei5	崇賢里k
+sung4 jiu6 gaai1	崇耀街k
+sung4 ling4 gaai1	崇齡街k
+sung4 man2 gaai1	崇文街a
+sung4 man4 gaai1	崇文街k
+sung4 on1 gaai1	崇安街k
+sung4 peng4 gaai1	崇平街a
+sung4 ping4 gaai1	崇平街k
+sung4 saan1 gaai1	崇山街k
+sung4 seon3 gaai1	崇信街k
+sung4 waa4 gaai1	崇華街k
+sung4 wo4 ging3	崇和徑k
+sung4 wo6 ging3	崇和徑a
+sung4 zeng3 lou6	崇正路a
+sung4 zi3 gaai1	崇志街k
+sung4 zing3 lou6	崇正路k
+syu1 guk6 gaai1	書局街k
+syu1 gun2 gaai1	書館街k
+syu1 jyun2 dou6	書院道k
+syu1 lei4 dou6	舒梨道k
+syun1 zi3 san1 gei2 nim6 gwong2 coeng4	孫志新紀念廣場k
+syun4 gaai1	船街k
+syun4 ging2 gaai1	船景街k
+syun4 ou3 gaai1	船澳街k
+syun4 waan1 daam6 seoi2 wu4 gaau1 jau4 ging3	船灣淡水湖郊遊徑a
+syun4 waan1 taam5 seoi2 wu4 gaau1 jau4 ging3	船灣淡水湖郊遊徑a
+syut3 cong2 gaai1	雪廠街k
+taai3 baak6 toi4	太白臺k
+taai3 coeng4 gaai1	太祥街k
+taai3 fu3 gaai1	太富街k
+taai3 fung1 gaai1	泰豐街k
+taai3 fung1 lou6	太豐路k
+taai3 gu2 sing4 dou6	太古城道k
+taai3 gu2 waan1 dou6	太古灣道k
+taai3 hong1 gaai1	太康街k
+taai3 jyu6 lou6	太裕路k
+taai3 jyun4 gaai1	太原街k
+taai3 lei6 gaai1	泰利街k
+taai3 lok6 gaai1	太樂街k
+taai3 man4 gaai1	泰民街k
+taai3 mau6 lou6	太茂路k
+taai3 ngok6 gaai1	太樂街a
+taai3 ning4 gaai1	太寧街k
+taai3 on1 gaai1	太安街k
+taai3 peng4 dou6	太平道a
+taai3 peng4 saan1 gaai1	太平山街a
+taai3 ping4 dou6	太平道k
+taai3 ping4 saan1 gaai1	太平山街k
+taai3 wing4 lou6	太榮路k
+taai3 wo4 gaai1	太和街k
+taai3 wo4 kiu4	太和橋k
+taai3 wo6 gaai1	太和街a
+taai3 wo6 kiu4	太和橋a
+taai3 zi2 dou6 dung1	太子道東k
+taai3 zi2 dou6 sai1	太子道西k
+taai3 zi2 dou6 sai1 tin1 kiu4	太子道西天橋k
+taai3 zi2 toi4	太子台k
+taam4 gung1 dou6	譚公道k
+taam4 gung1 miu2 dou6	譚公廟道k
+taam4 lei5	譚里k
+taam4 san4 dou6	譚臣道k
+taan3 saan1 lou6	炭山路k
+tai2 juk6 dou6	體育道k
+tai2 juk6 ging3	體育徑k
+tai4 bun6 ging3	堤畔徑k
+teng5 gaai1	艇街k
+tim1 fuk1 dou6	添福道k
+tim1 maa5 gaai1	添馬街k
+tim1 mei5 dou6	添美道k
+tim1 waa4 dou6	添華道k
+tin1 bou2 gaai1	天寶街k
+tin1 ci4 lou6	天慈路k
+tin1 coeng4 lou6	天祥路k
+tin1 dei6 jan2 lou6	天地人路a
+tin1 dei6 jan4 lou6	天地人路k
+tin1 fai1 lou6	天暉路k
+tin1 fuk1 lou6	天福路k
+tin1 gwong1 dou6	天光道k
+tin1 hau6 lou6	天后路k
+tin1 hau6 miu2 dou6	天后廟道k
+tin1 hei2 gaai1	天喜街k
+tin1 ho4 lou6	天河路k
+tin1 hoeng1 gaai1	天香街k
+tin1 jan1 lou6	天恩路k
+tin1 jing2 lou6	天影路k
+tin1 jip6 lou6	天業路k
+tin1 jiu6 lou6	天耀路k
+tin1 jyut6 lou6	天月路k
+tin1 kwai4 lou6	天葵路k
+tin1 lok6 lei5	天樂里k
+tin1 lung4 lou6	天龍路k
+tin1 man2 toi4 dou6	天文臺道a
+tin1 man2 toi4 wai4	天文臺圍a
+tin1 man4 toi4 dou6	天文臺道k
+tin1 man4 toi4 wai4	天文臺圍k
+tin1 mei5 gaai1	天美街k
+tin1 ngok6 lei5	天樂里a
+tin1 paak3 lou6	天柏路k
+tin1 peng4 lei5	天平里a
+tin1 peng4 lou6	天平路a
+tin1 ping4 lei5	天平里k
+tin1 ping4 lou6	天平路k
+tin1 sau3 lou6	天秀路k
+tin1 seoi2 wai4 sai1 gaau1 wui6 cyu3	天水圍西交匯處k
+tin1 seoi2 wai4 sai1 gaau1 wui6 cyu5	天水圍西交匯處a
+tin1 seoi6 lou6	天瑞路k
+tin1 seon6 lei5	天順里k
+tin1 sing4 lou6	天城路k
+tin1 taan4 gaai1	天壇街k
+tin1 tou4 gaai1	天桃街k
+tin1 waa4 lou6	天華路k
+tin1 wing4 lou6	天榮路k
+tin1 wu4 lou6	天湖路k
+tin1 zai3 lei5 dung1	天際里東k
+tin1 zai3 lei5 sai1	天際里西k
+tin1 zing6 gaai1	天靖街k
+tin1 zuk1 gaai1	天竹街k
+tin4 ging2 lou6	田景路k
+tin4 haa6 lou6	田廈路k
+tin4 sam1 gaai1	田心街k
+tin4 sam1 lou6	田心路k
+tin4 sek6 lou6	田石路k
+tin4 waan1 gaai1	田灣街k
+tin4 waan1 ging3	田灣徑k
+tin4 waan1 hoi2 pong4 dou6	田灣海旁道k
+tin4 waan1 saan1 dou6	田灣山道k
+tin4 waan1 san1 gaai1	田灣新街k
+tin4 zau1 lou6	田洲路k
+ting4 ce1 coeng4 lou6	停車場路k
+ting4 wo4 lei5	庭和里k
+ting4 wo6 lei5	庭和里a
+tit3 haang4 lei5	鐵行里a
+tit3 hang4 lei5	鐵行里a
+tit3 hang6 lei5	鐵行里a
+tit3 hong4 lei5	鐵行里a
+tit3 syu6 gaai1	鐵樹街k
+tong2 cong2 gaai1	糖廠街a
+tong2 gaai1	糖街a
+tong2 seoi2 dou6	糖水道a
+tong2 seoi2 dou6 tin1 kiu4	糖水道天橋a
+tong4 bin1 ging3	塘邊徑k
+tong4 bing2 jyun4 gwong2 coeng4	唐炳源廣場k
+tong4 cong2 gaai1	糖廠街k
+tong4 dak1 gaai1	唐德街k
+tong4 gaai1	糖街k
+tong4 hang1 lou6	塘亨路k
+tong4 jam3 gaai1	棠蔭街k
+tong4 jan2 san1 cyun1 gaau1 wui6 cyu3	唐人新村交匯處a
+tong4 jan2 san1 cyun1 lou6	唐人新村路a
+tong4 jan2 san1 cyun1 sai1 lou6	唐人新村西路a
+tong4 jan4 san1 cyun1 gaau1 wui6 cyu3	唐人新村交匯處k
+tong4 jan4 san1 cyun1 gaau1 wui6 cyu5	唐人新村交匯處a
+tong4 jan4 san1 cyun1 lou6	唐人新村路k
+tong4 jan4 san1 cyun1 sai1 lou6	唐人新村西路k
+tong4 jin4 gaai1	唐賢街k
+tong4 jin4 lei5	唐賢里k
+tong4 mei5 dou6	塘尾道k
+tong4 ming4 gaai1	唐明街k
+tong4 seoi2 dou6	糖水道k
+tong4 seoi2 dou6 tin1 kiu4	糖水道天橋k
+tong4 taai3 lou6	唐泰路k
+tong4 zeon3 gaai1	唐俊街k
+tou2 gwaa1 waan1 dou6	土瓜灣道k
+tou3 lou6 gong2 gung1 lou6	吐露港公路k
+tou4 jyun4 gaai1	桃源街k
+tou4 lai6 lou6	桃勵路k
+tou4 lei5 toi4	桃李臺k
+tou4 lok6 lou6	陶樂路k
+tou4 ngok6 lou6	陶樂路a
+tou4 syu1 gun2 dou6	圖書館道k
+tou4 wik6 dou6	陶域道k
+tung1 coi3 gaai1	通菜街k
+tung1 ming4 gaai1	通明街k
+tung1 zau1 gaai1	通州街k
+tung1 zau1 sai1 gaai1	通州西街k
+tung2 jat1 maa5 tau4 dou6	統一碼頭道k
+tung4 faat3 fong1	同發坊k
+tung4 fuk1 lou6	同福路k
+tung4 gwan1 ging3	童軍徑k
+tung4 jan4 gaai1	同仁街k
+tung4 lo4 waan1 dou6	銅鑼灣道k
+tung4 lo4 waan1 saan1 lou6	銅鑼灣山路k
+tung4 lo4 waan1 tin1 kiu4	銅鑼灣天橋k
+tung4 lok6 gaai1	同樂街k
+tung4 lok6 ging3	同樂徑k
+tung4 man2 gaai1	同文街a
+tung4 man4 gaai1	同文街k
+tung4 mau6 fong1	同茂坊k
+tung4 ngok6 gaai1	同樂街a
+tung4 ngok6 ging3	同樂徑a
+tung4 sau3 fong1	同秀坊k
+tung4 wo4 gaai1	同和街k
+tung4 wo6 gaai1	同和街a
+tung4 zi2 gaai1	童子街k
+tyun4 ceng1 lei5	屯青里a
+tyun4 cing1 lei5	屯青里k
+tyun4 faat3 lou6	屯發路k
+tyun4 fu3 lou6	屯富路k
+tyun4 gwai3 lou6	屯貴路k
+tyun4 hap6 gaai1	屯合街k
+tyun4 hei2 lou6	屯喜路k
+tyun4 hing1 lou6	屯興路k
+tyun4 hing3 lou6	屯興路a
+tyun4 jan4 gaai1	屯仁街k
+tyun4 ji6 gaai1	屯義街k
+tyun4 ji6 kiu4	屯義橋k
+tyun4 lei6 gaai1	屯利街k
+tyun4 lung4 gaai1	屯隆街k
+tyun4 mun4 ging3	屯門徑k
+tyun4 mun4 gung1 lou6	屯門公路k
+tyun4 mun4 hoeng1 si6 wui5 lou6	屯門鄉事會路a
+tyun4 mun4 hoeng1 si6 wui6 lou6	屯門鄉事會路a
+tyun4 mun4 zi3 cek3 laap6 gok2 lin4 zip3 lou6 naam4 min6 lin4 zip3 lou6 zyu2 sin3	屯門至赤鱲角連接路南面連接路主線a
+tyun4 mun4 zi3 cek3 laap6 gok3 lin4 zip3 lou6 naam4 min2 lin4 zip3 lou6 zyu2 sin3	屯門至赤鱲角連接路南面連接路主線a
+tyun4 mun4 zi3 cek3 laap6 gok3 lin4 zip3 lou6 naam4 min6 lin4 zip3 lou6 zyu2 sin3	屯門至赤鱲角連接路南面連接路主線k
+tyun4 on1 lei5	屯安里k
+tyun4 seon6 gaai1	屯順街k
+tyun4 sing6 gaai1	屯盛街k
+tyun4 wui6 gaai1	屯匯街k
+uk1 laan4 si6 gaai1	屋蘭士街k
+uk1 laan4 si6 lei5	屋蘭士里k
+waa2 mei4 ging3	畫眉徑a
+waa4 ceoi3 gaai1	華翠街k
+waa4 ci4 ging3	華池徑k
+waa4 coeng1 gaai1	華昌街k
+waa4 faat3 gaai1	華發街k
+waa4 fu3 dou6	華富道k
+waa4 fuk1 gaai1	華福街k
+waa4 fung1 gaai1	華豐街k
+waa4 ging2 gaai1	華景街k
+waa4 ging2 saan1 lou6	華景山路k
+waa4 gwai3 dou6	華貴道k
+waa4 haa6 gaai1	華廈街k
+waa4 hing1 lei5	華興里k
+waa4 hing3 lei5	華興里a
+waa4 hong1 gaai1	華康街k
+waa4 jiu4 lou6	華瑤路k
+waa4 jung4 lou6	華容路k
+waa4 jyun4 ging3	華員徑k
+waa4 laan4 lou6	華蘭路k
+waa4 lai6 ging3	華荔徑k
+waa4 lam4 ging3	華林徑k
+waa4 lei5	華里k
+waa4 leon4 gaai1	華倫街k
+waa4 lok6 ging3	華樂徑k
+waa4 lung4 ging3	華隆徑k
+waa4 ming4 lei5	華明里k
+waa4 ming4 lou6	華明路k
+waa4 ngok6 ging3	華樂徑a
+waa4 on1 lei5	華安里k
+waa4 seon3 gaai1	華信街k
+waa4 si1 wik6 ging3	華思域徑k
+waa4 sing1 gaai1	華星街k
+waa4 taai3 lou6	華泰路k
+waa4 ting4 gaai1	華庭街k
+waa4 wing5 haang4 jan4 ging3	華永行人徑a
+waa4 wing5 hang4 jan4 ging3	華永行人徑a
+waa4 wing5 hang6 jan4 ging3	華永行人徑a
+waa4 wing5 hong4 jan4 ging3	華永行人徑a
+waa4 zi2 ging3	華梓徑k
+waai4 dak1 lei5	懷德里k
+waai4 jan4 gaai1	懷仁街k
+waai4 ji6 gaai1	懷義街k
+waai4 sin6 gaai1	懷善街k
+waai4 syu6 gaai1	槐樹街k
+waai4 wai6 dou6	懷惠道k
+waak6 mei4 ging3	畫眉徑a
+waan1 bun6 ging3	灣畔徑k
+waan1 ging2 gaai1	灣景街k
+waan1 zai2 dou6	灣仔道k
+waan1 zai2 gaau1 wui6 cyu3	灣仔交匯處k
+waan1 zai2 gaau1 wui6 cyu5	灣仔交匯處a
+waan1 zai2 hap6 dou6	灣仔峽道k
+waan1 zai2 zi6 jin4 gaau3 juk6 ging3	灣仔自然教育徑k
+waan1 zi2 dou6	灣仔道a
+waan1 zi2 gaau1 wui6 cyu3	灣仔交匯處a
+waan1 zi2 hap6 dou6	灣仔峽道a
+waan1 zi2 zi6 jin4 gaau3 juk6 ging3	灣仔自然教育徑a
+waan4 bou2 daai6 dou6	環保大道k
+waan4 ceoi3 dou6	環翠道k
+waan4 ceoi3 lei5	環翠里k
+waan4 daat6 gaai1	環達街k
+waan4 faat3 gaai1	環發街k
+waan4 fung6 gaai1	環鳳街k
+waan4 gok2 dou6	環角道a
+waan4 gok2 ging3	環角徑a
+waan4 gok3 dou6	環角道k
+waan4 gok3 ging3	環角徑k
+waan4 hing1 gaai1	環興街k
+waan4 hing3 gaai1	環興街a
+waan4 hoi2 gaai1	環海街k
+waan4 kau4 lei5	環球里k
+waan4 lok6 gaai1	環樂街k
+waan4 ngok6 gaai1	環樂街a
+waan4 on1 gaai1	環安街k
+waan4 ou3 lou6	環澳路k
+waan4 saan1 lou6	環山路k
+waan4 sing4 daai6 dou6	環城大道k
+waan4 wu4 ging3	環湖徑k
+waan4 wui4 bak1 lou6	環迴北路k
+waan4 wui4 dung1 lou6	環迴東路k
+waan4 wui4 sai1 lou6	環迴西路k
+waan6 soeng2 dou6	幻想道k
+waang4 bok3 gaai1	橫壆街k
+waang4 lung4 gaai1	橫龍街k
+waang4 peng4 saan1 naam4 lou6	橫平山南路a
+waang4 ping4 saan1 naam4 lou6	橫平山南路k
+waang4 tau4 ham3 bak1 dou6	橫頭磡北道k
+waang4 tau4 ham3 dung1 dou6	橫頭磡東道k
+waang4 tau4 ham3 naam4 dou6	橫頭磡南道k
+waang4 tau4 ham3 zung1 dou6	橫頭磡中道k
+waang4 tau4 ham3 zung3 dou6	橫頭磡中道a
+waang4 toi4 saan1 saan2 cyun1 lou6	橫台山散村路a
+waang4 toi4 saan1 saan3 cyun1 lou6	橫台山散村路k
+waang4 wo1 zai2 gaai1	橫窩仔街k
+waang4 wo1 zi2 gaai1	橫窩仔街a
+waang4 zau1 lou6	橫洲路k
+wai1 fei1 lou6 dou6	威非路道k
+wai1 lei6 maa4 gaai1	威利麻街k
+wai1 ling4 deon6 gaai1	威靈頓街k
+wai3 jin4 ging3	薈然徑k
+wai4 dik6 ngaa1 ging3	維狄雅徑a
+wai4 dik6 ngaa5 ging3	維狄雅徑k
+wai4 jyun4 dou6	維園道k
+wai4 kek6 gaai1	圍乪街k
+wai5 cing4 gaai1	偉晴街k
+wai5 faat3 dou6	偉發道k
+wai5 ging2 gaai1	偉景街k
+wai5 jip6 gaai1	偉業街k
+wai5 jip6 gaai1 tin1 kiu4	偉業街天橋k
+wai5 leon4 gaai1	偉倫街k
+wai5 lok6 gaai1	偉樂街k
+wai5 ming4 gaai1	偉明街k
+wai5 ngok6 gaai1	偉樂街a
+wai5 seon6 lou6	偉順路k
+wai5 zi3 gaai1	偉智街k
+wai5 zi3 lei5	偉智里k
+wai6 ceoi3 dou6	慧翠道k
+wai6 cyun4 lou6	蕙荃路k
+wai6 dung1 lou6	惠東路k
+wai6 fuk1 dou6	惠福道k
+wai6 fung1 gaai1	惠風街k
+wai6 hang1 gaai1	惠亨街k
+wai6 jik6 seon3 ging3	衛奕信徑k
+wai6 jik6 seon3 ging3 dai6 baat3 dyun6	衞奕信徑第八段k衞奕迅徑第八段k
+wai6 jik6 seon3 ging3 dai6 gau2 dyun6	衛奕信徑第九段k衞奕信徑第九段k
+wai6 jik6 seon3 ging3 dai6 sap6 dyun6	衞奕信徑第十段k
+wai6 lei5 dou6	衛理道k
+wai6 lei5 ging3	衛理徑k
+wai6 man4 lou6	惠民路k
+wai6 on1 gaai1	惠安街k
+wai6 peng4 fong1	衛平坊a
+wai6 ping4 fong1	衛平坊k
+wai6 seon3 dou6	衛信道k
+wai6 sing1 gaai1	衛星街k
+wai6 sing4 dou6	衛城道k
+wai6 sing4 lei5	衛城里k
+wai6 waa4 gaai1	惠華街k
+wai6 waan4 lei5	衛環里k
+wai6 wo4 gaai1	衛和街k
+wai6 wo6 gaai1	衛和街a
+wai6 zau1 dou6	渭州道k
+wan1 doi6 naa4 ging3	溫黛娜徑k
+wan1 doi6 no5 ging3	溫黛娜徑a
+wan1 saa1 dou6	溫莎道k
+wan1 si1 lou4 gaai1	溫思勞街k
+wan4 dei6 lei6 dou6	雲地利道k
+wan4 ging2 dou6	雲景道k
+wan4 haam4 gaai1	雲咸街k
+wan4 hon3 gaai1	雲漢街k
+wan4 hon3 lei5	雲漢里k
+wan4 naam4 lei5	雲南里k
+wan4 waa4 gaai1	雲華街k
+wan6 dung6 coeng4 dou6	運動場道k
+wan6 hang1 lou6	運亨路k
+wan6 jing4 gaai1	運盈街k
+wan6 lung4 lou6	運隆路k
+wan6 sing6 gaai1	運盛街k
+wan6 tau4 fong1	運頭坊k
+wan6 tau4 gaai1	運頭街k
+wan6 tau4 gok2 lei5	運頭角里a
+wan6 tau4 gok3 lei5	運頭角里k
+wan6 tung1 gaai1	運通街k
+wang4 bui3 dou6	宏貝道k
+wang4 daat6 lou6	宏達路k
+wang4 dak1 gaai1	宏德街k
+wang4 faat3 ging3	宏發徑k
+wang4 fu3 gaai1	宏富街k
+wang4 fung1 toi4	宏豐臺k
+wang4 gei1 gaai1	宏基街k
+wang4 gun1 dou6	宏冠道a
+wang4 gun3 dou6	宏冠道k
+wang4 gwong1 dou6	宏光道k
+wang4 hoi1 dou6	宏開道k
+wang4 jip6 dung1 gaai1	宏業東街k
+wang4 jip6 naam4 gaai1	宏業南街k
+wang4 jip6 sai1 gaai1	宏業西街k
+wang4 jyun5 gaai1	宏遠街k
+wang4 lei6 gaai1	宏利街k
+wang4 lok6 gaai1	宏樂街k
+wang4 mau6 gaai1	宏茂街k
+wang4 ngok6 gaai1	宏樂街a
+wang4 on1 dou6	宏安道k
+wang4 taai3 dou6	宏泰道k
+wang4 tung1 gaai1	宏通街k
+wang4 waa4 gaai1	宏華街k
+wang4 zin2 gaai1	宏展街k
+wang4 ziu3 dou6	宏照道k
+wat1 dei6 gaai1	屈地街k
+wat1 san4 dou6	屈臣道k
+wik6 do1 lei6 dou6	域多利道k
+wik6 do1 lei6 wong4 hau6 gaai1	域多利皇后街k
+wing4 ci4 ging3	榮池徑k
+wing4 faat3 lei5	榮發里k
+wing4 fong1 lou6	榮芳路k
+wing4 gwong1 gaai1	榮光街k
+wing4 jan1 dou6	榮欣道k
+wing4 jip6 gaai1	榮業街k
+wing4 waa4 lei5	榮華里k
+wing4 waa4 toi4	榮華臺k
+wing4 zou2 gaai1	榮祖街k
+wing5 coeng4 gaai1	永祥街k
+wing5 cong3 gaai1	永創街k
+wing5 dak1 gaai1	永德街k
+wing5 dak1 lou6	永德路k
+wing5 ding6 dou6	永定道k
+wing5 dung1 gaai1	永東街k
+wing5 fuk1 gaai1	永福街k
+wing5 fung1 gaai1	永豐街k
+wing5 fung1 sai1 gaai1	永豐西街k
+wing5 gat1 gaai1	永吉街k
+wing5 gei1 lou6	永基路k
+wing5 gin3 lou6	永建路k
+wing5 haau3 gaai1	永孝街k
+wing5 hing1 gaai1	永興街k
+wing5 hing3 gaai1	永興街a
+wing5 hong1 gaai1	永康街k
+wing5 jin4 gaai1	永賢街k
+wing5 jip6 gaai1	永業街k
+wing5 jiu6 gaai1	永耀街k
+wing5 laap6 gaai1	永立街k
+wing5 lei6 gaai1	永利街k
+wing5 lok6 gaai1	永樂街k
+wing5 lok6 lei5	永樂里k
+wing5 lung4 gaai1	永隆街k
+wing5 ming4 gaai1	永明街k
+wing5 ngok6 gaai1	永樂街a
+wing5 ngok6 lei5	永樂里a
+wing5 ning4 gaai1	永寧街k
+wing5 oi3 dou6	永愛道k
+wing5 on1 gaai1	永安街k
+wing5 on1 waang4 gaai1	永安橫街k
+wing5 peng4 gaai1	永平街a
+wing5 ping4 gaai1	永平街k
+wing5 saang1 gaai1	永生街a
+wing5 sang1 gaai1	永生街a
+wing5 sau6 sing3 mou5 kiu4	永授聖母橋k
+wing5 seon6 gaai1	永順街k
+wing5 sing1 lei5	永星里k
+wing5 taai3 dou6	永泰道k
+wing5 wo4 gaai1	永和街k
+wing5 wo6 gaai1	永和街a
+wing5 wun4 sing3 mou5 kiu4	永援聖母橋k
+wing6 lai5 lou6	穎禮路k
+wing6 zuk1 gaai1	穎竹街k
+wo1 daa1 lou5 dou6	窩打老道a
+wo1 daa2 lou5 dou6	窩打老道k
+wo1 mei5 hung4 min4 lou6	窩美紅棉路k
+wo1 zai2 gaai1	窩仔街k
+wo1 zi2 gaai1	窩仔街a
+wo4 ce4 gaai1	禾輋街k
+wo4 cung1 gaai1	和衷街k
+wo4 dek2 gaai1	禾笛街k
+wo4 fu3 dou6	和富道k
+wo4 fuk1 dou6	和福道k
+wo4 fung1 gaai1	和豐街k和風街k
+wo4 gaa1 lau2 lou6	和家樓路a
+wo4 gaa1 lau4 lou6	和家樓路k
+wo4 ging3 saan1 lou6	禾徑山路k
+wo4 hap6 gaai1	和合街k
+wo4 hap6 sek6 lou6	和合石路k
+wo4 hing1 lou6	和興路k
+wo4 hing3 lou6	和興路a
+wo4 hoeng1 gaai1	禾香街k
+wo4 hong1 ging3	和康徑k
+wo4 ji4 hap6 dou6	和宜合道k
+wo4 ji4 hap6 gaau1 wui6 cyu3	和宜合交匯處k
+wo4 ji4 hap6 gaau1 wui6 cyu5	和宜合交匯處a
+wo4 ji4 hap6 lei5	和宜合里k
+wo4 kwai4 lei5	禾葵里k
+wo4 liu4 haang1 lou6	禾寮坑路k
+wo4 lung4 gaai1	和隆街k
+wo4 ming4 lei5	和鳴里k
+wo4 muk6 lou6	和睦路k
+wo4 mun5 gaai1	和滿街k
+wo4 peng4 ging3	和平徑a
+wo4 peng4 san1 cyun1 lei5	和平新村里a
+wo4 ping4 ging3	和平徑k
+wo4 ping4 san1 cyun1 lei5	和平新村里k
+wo4 seoi6 gaai1	禾穗街k
+wo4 seon6 lei5	和順里k
+wo4 sing6 gaai1	禾盛街k
+wo4 soeng5 deon1 gaai1	禾上墩街a
+wo4 soeng6 deon1 gaai1	禾上墩街a
+wo4 taai3 gaai1	和泰街k
+wo4 tong4 zeoi2 gaai1	禾塘咀街k
+wo4 wik6 dou6	和域道k
+wo6 cung1 gaai1	和衷街a
+wo6 fu3 dou6	和富道a
+wo6 fuk1 dou6	和福道a
+wo6 fung1 gaai1	和豐街a和風街a
+wo6 gaa1 lau4 lou6	和家樓路a
+wo6 hap6 gaai1	和合街a
+wo6 hap6 sek6 lou6	和合石路a
+wo6 hing1 lou6	和興路a
+wo6 hong1 ging3	和康徑a
+wo6 ji4 hap6 dou6	和宜合道a
+wo6 ji4 hap6 gaau1 wui6 cyu3	和宜合交匯處a
+wo6 ji4 hap6 lei5	和宜合里a
+wo6 lung4 gaai1	和隆街a
+wo6 ming4 lei5	和鳴里a
+wo6 muk6 lou6	和睦路a
+wo6 mun5 gaai1	和滿街a
+wo6 ping4 ging3	和平徑a
+wo6 ping4 san1 cyun1 lei5	和平新村里a
+wo6 seon6 lei5	和順里a
+wo6 taai3 gaai1	和泰街a
+wo6 wik6 dou6	和域道a
+wok6 gaa1 dou6	獲嘉道k
+wong4 bou3 gaai1	黃埔街k
+wong4 daai6 sin1 dou6	黃大仙道k
+wong4 gam1 wing6 taan1 ging3	黃金泳灘徑k
+wong4 gong1 wai4 lou6	黃崗圍路k
+wong4 guk1 lou6	黃菊路k
+wong4 hau6 gaai1	皇后街k
+wong4 hau6 saan1 ging3	皇后山徑k
+wong4 ji4 aau3 lou6	黃宜坳路k
+wong4 lung4 dou6	皇龍道k
+wong4 lung4 haang1 dou6	黃龍坑道k
+wong4 lung4 haang1 gaau1 jau4 ging3	黃龍坑郊遊徑k
+wong4 maa4 gok2 dou6	黃麻角道a
+wong4 maa4 gok2 ging3	黃麻角徑a
+wong4 maa4 gok3 dou6	黃麻角道k
+wong4 maa4 gok3 ging3	黃麻角徑k
+wong4 nai4 cung1 dou6	黃泥涌道k
+wong4 nai4 cung1 hap6 dou6	黃泥涌峽道k
+wong4 nai4 cung1 hap6 tin1 kiu4	黃泥涌峽天橋k
+wong4 nai4 deon1 cyun1 lou6	黃泥墩村路k
+wong4 sek6 gaa1 lok6 ging3	黃石家樂徑k
+wong4 sek6 gaa1 ngok6 ging3	黃石家樂徑a
+wong4 sek6 syu6 muk6 jin4 zaap6 ging3	黃石樹木研習徑k
+wong4 uk1 lei5	王屋里k
+wong4 zuk1 gaai1	黃竹街k
+wong4 zuk1 haang1 dou6	黃竹坑道k
+wong4 zuk1 haang1 dou6 tin1 kiu4	黃竹坑道天橋k
+wong4 zuk1 haang1 ging3	黃竹坑徑k
+wong4 zuk1 joeng4 cyun1 ging3	黃竹洋村徑k
+wong4 zuk1 joeng4 gaai1	黃竹洋街k
+wong4 zuk1 saan1 gu2 dou6	黃竹山古道k
+wong4 zyu1 lou6	皇珠路k
+wong6 gok2 dou6	旺角道a
+wong6 gok3 dou6	旺角道k
+wong6 jin4 gaai1	旺賢街k
+wong6 tai4 gaai1	旺堤街k
+wu1 gaau1 tang4 gaau1 jau4 ging3	烏蛟騰郊遊徑k
+wu1 gaau1 tang4 lou6	烏蛟騰路k
+wu1 kai1 saa1 cyun1 dai6 baat3 hong6	烏溪沙村第八巷k
+wu1 kai1 saa1 cyun1 dai6 cat1 hong6	烏溪沙村第七巷k
+wu1 kai1 saa1 cyun1 dai6 jat1 hong6	烏溪沙村第一巷k
+wu1 kai1 saa1 cyun1 dai6 ji6 hong6	烏溪沙村第二巷k
+wu1 kai1 saa1 cyun1 dai6 luk6 hong6	烏溪沙村第六巷k
+wu1 kai1 saa1 cyun1 dai6 ng5 hong6	烏溪沙村第五巷k
+wu1 kai1 saa1 cyun1 dai6 saam1 hong6	烏溪沙村第三巷k
+wu1 kai1 saa1 cyun1 dai6 sei3 hong6	烏溪沙村第四巷k
+wu1 kai1 saa1 lou6	烏溪沙路k
+wu4 bak1 gaai1	湖北街k
+wu4 bun6 gaai1	湖畔街k
+wu4 ceoi3 lou6	湖翠路k
+wu4 coeng1 gaai1	湖昌街k
+wu4 dip6 guk1 dou6	蝴蝶谷道k
+wu4 dip6 saan1 ging3	蝴蝶山徑k
+wu4 dip6 saan1 lou6	蝴蝶山路k
+wu4 fai1 gaai1	湖暉街k
+wu4 ging2 dou6	湖景道k
+wu4 ging2 lou6	湖景路k
+wu4 gwong1 gaai1	湖光街k
+wu4 hong1 gaai1	湖康街k
+wu4 jyut6 gaai1	湖月街k
+wu4 naam4 gaai1	湖南街k
+wu4 on1 gaai1	湖安街k
+wu4 saan1 lou6	湖山路k
+wu4 sau3 gaai1	湖秀街k
+wui5 ji5 dou6	會議道a
+wui5 so2 gaai1	會所街a
+wui6 coeng4 dou6	匯翔道k
+wui6 ging2 dou6	匯景道k
+wui6 ji5 dou6	會議道a
+wui6 man4 dou6	匯民道k
+wui6 on1 lei5	匯安里k
+wui6 so2 gaai1	會所街a
+wun2 jiu4 lou6	碗窰路k
+wun2 saa1 gaai1	浣紗街k
+wut6 dou6	活道k
+zaa1 din1 fong1	渣甸坊k
+zaa1 din1 gaai1	渣甸街k
+zaa1 din6 fong1	渣甸坊a
+zaa1 din6 gaai1	渣甸街a
+zaa1 waa4 dou6	渣華道k
+zaai6 kek6 lou6	寨乪路k
+zaak6 coeng4 gaai1	澤祥街k
+zaak6 fung1 gaai1	澤豐街k
+zaak6 jan1 lou6	澤欣路k
+zaak6 on1 dou6	澤安道k
+zaak6 on1 dou6 naam4	澤安道南k
+zaan3 dyun1 lou6	贊端路k
+zaan3 sin6 lei5	贊善里k
+zaap6 coeng4 gaai1	集祥街k
+zaap6 fai1 gaai1	集輝街k
+zaap6 fuk1 lou6	集福路k
+zaat3 saan1 dou6	扎山道k
+zak1 san4 dou6	昃臣道k
+zam3 daai6 kiu4	浸大橋k
+zam3 wui5 daai6 hok6 dou6	浸會大學道a
+zam3 wui6 daai6 hok6 dou6	浸會大學道a
+zan1 gwong1 lei5	真光里k
+zan1 ji6 lei5	真義里k
+zan1 sin6 lou6	真善路k
+zan3 bin1 gaai1	圳邊街k
+zan3 ci3 lei5 bak1	振翅里北k
+zan3 ci3 lei5 naam4	振翅里南k
+zan3 hing1 dai6 jat1 gaai1	振興第一街k
+zan3 hing1 dai6 ji6 gaai1	振興第二街k
+zan3 hing1 dai6 luk6 gaai1	振興第六街k
+zan3 hing1 dai6 ng5 gaai1	振興第五街k
+zan3 hing1 dai6 saam1 gaai1	振興第三街k
+zan3 hing1 dai6 sei3 gaai1	振興第四街k
+zan3 hing1 lou6	振興路k
+zan3 hing3 dai6 jat1 gaai1	振興第一街a
+zan3 hing3 dai6 ji6 gaai1	振興第二街a
+zan3 hing3 dai6 luk6 gaai1	振興第六街a
+zan3 hing3 dai6 ng5 gaai1	振興第五街a
+zan3 hing3 dai6 saam1 gaai1	振興第三街a
+zan3 hing3 dai6 sei3 gaai1	振興第四街a
+zan3 hing3 lou6	振興路a
+zan3 hoi2 lou6	鎮海路k
+zan3 jip6 lou6	振業路k
+zan3 koeng4 lou6	振強路k
+zan3 koeng5 lou6	振強路a
+zan3 waa4 dou6	振華道k
+zan3 waan4 lou6	震寰路k
+zan3 wing4 gaai1	振榮街k
+zang1 zeoi2 lou6	曾嘴路a
+zau1 tau4 naam4 lou6	洲頭南路k
+zau1 tau4 sai1 lou6	洲頭西路k
+zau2 gaai1	酒街k
+ze1 daa1 dou6	遮打道a
+ze1 daa2 dou6	遮打道k
+ze6 fei2 dou6	謝斐道k
+zeng1 zi3 toi4	精緻臺a
+zeng2 coi4 gaai1	井財街k
+zeng3 daai6 gaai1	正大街a
+zeng3 dak1 gaai1	正德街a
+zeng3 fai1 gaai1	正暉街a
+zeng3 gaai1	正街a
+zeng3 ji6 dou6	正義道a
+zeoi6 jyu2 dou6	聚魚道k
+zeoi6 jyu4 dou6	聚魚道a
+zeoi6 man2 gaai1	聚文街a
+zeoi6 man4 gaai1	聚文街k
+zeoi6 naam4 dou6	嶼南道k
+zeoi6 sing1 lou6	聚星路k
+zeon1 tai4 ging3	津堤徑k
+zeon3 coeng1 gaai1	駿昌街k
+zeon3 coi4 gaai1	駿才街k
+zeon3 dak1 lou6	進德路k
+zeon3 faat3 gaai1	駿發街k
+zeon3 gaau3 wai4	進教圍k
+zeon3 ging2 lou6	駿景路k
+zeon3 gwong1 gaai1	駿光街k
+zeon3 jat6 gaai1	駿日街k
+zeon3 jin4 fong1	俊賢坊k
+zeon3 jing4 gaai1	駿盈街k
+zeon3 jip6 gaai1	駿業街k
+zeon3 jip6 lei5	駿業里k
+zeon3 jyu6 lou6	駿裕路k
+zeon3 jyun4 gaai1	晉源街k
+zeon3 kwan4 lou6	駿群路k
+zeon3 ming4 lou6	駿明路k
+zeon3 ping4 lou6	駿坪路k
+zeon3 sing1 gaai1	駿昇街k
+zeon3 wan6 bak1 lou6	駿運北路k
+zeon3 wan6 lou6	駿運路k
+zeon3 wan6 lou6 gaau1 wui6 cyu3	駿運路交匯處k
+zeon3 wan6 lou6 gaau1 wui6 cyu5	駿運路交匯處a
+zeon3 wan6 naam4 lou6	駿運南路k
+zeon3 wang4 gaai1	駿宏街k
+zeon3 wing4 lei5	俊榮里k
+zi1 gu2 toi4	芝古臺k
+zi1 maa4 haang1 lou6	芝麻坑路k
+zi1 maa4 waan1 dou6	芝麻灣道k
+zi1 seon3 dou6	資訊道k
+zi2 ging1 bak1 lou6	紫荊北路k
+zi2 ging1 dung1 lou6	紫荊東路k
+zi2 ging1 naam4 lou6	紫荊南路k
+zi2 ging1 sai1 lou6	紫荊西路k
+zi2 laan4 ging3	紫蘭徑k
+zi2 lo4 laan4 saan1 ging3	紫羅蘭山徑k
+zi2 loi4 lei5	紫來里k
+zi2 mei4 gaai1	紫薇街k
+zi2 taan4 lou6	紫檀路k
+zi2 tang4 lou6	紫藤路k
+zi2 tin4 lou6	紫田路k
+zi2 wai1 lou6	紫葳路k
+zi3 coeng1 lou6	智昌路k
+zi3 fai1 ging3	志輝徑k
+zi3 fong1 gaai1	智芳街k
+zi3 fu3 dou6	置富道k
+zi3 fu3 ging3	置富徑k
+zi3 fuk1 wai4	置福圍k
+zi3 gaa1 lei5	置嘉里k
+zi3 jan4 gaai1	志仁街k
+zi3 jin4 lei5	智賢里k
+zi3 lin4 dou6	志蓮道k
+zi3 ming4 gaai1	智明街k
+zi3 ngong4 lou6	志昂路k
+zi3 seon6 lei5	智順里k
+zi3 si6 daat6 dou6	志士達道k
+zi3 sin6 gaai1	至善街k
+zi3 sing6 lou6	志盛路k
+zi3 waa4 lei5	置華里k
+zi3 wing4 ging3	置榮徑k
+zi3 wo4 gaai1	志和街k
+zi3 wo6 gaai1	志和街a
+zi6 ho4 lou6	治河路k
+zi6 jau4 dou6	自由道k
+zi6 man4 gaai1	治民街k
+zik1 coi4 lei5	積財里k
+zik1 cyun4 gaai1	積存街k
+zik1 dak1 lei5	積德里k
+zik1 fai1 gaai1	積輝街k
+zik1 fu3 gaai1	積富街k
+zik1 fuk1 gaai1	積福街k
+zik1 luk6 lei5	積祿里k
+zik1 sau6 lei5	積壽里k
+zik1 seon3 gaai1	積信街k
+zik1 taai3 lei5	積泰里k
+zik1 wan6 gaai1	積運街k
+zim1 saa1 zeoi2 gaai1 fong1 fuk1 lei6 wui5 gwong2 coeng4	尖沙咀街坊福利會廣場a
+zim1 saa1 zeoi2 gaai1 fong1 fuk1 lei6 wui6 gwong2 coeng4	尖沙咀街坊福利會廣場a
+zim1 saan1 seoi6 dou6	尖山隧道k
+zim1 uk1 lou6	詹屋路k
+zin2 mau6 ging3	展貿徑k
+zin6 kiu4	賤橋k
+zing1 zi3 toi4	精緻臺k
+zing3 daai6 gaai1	正大街k
+zing3 dak1 gaai1	正德街k
+zing3 fai1 gaai1	正暉街k
+zing3 gaai1	正街k
+zing3 ji6 dou6	正義道k
+zing6 jyun5 gaai1	靖遠街k
+zing6 on1 gaai1	靜安街k
+zing6 saan1 gaai1	靖山街k
+zing6 sau1 lei5	靜修里k
+zit3 ging3	哲徑k
+zit3 gong1 gaai1	浙江街k
+zit6 syun4 gaai1	捷船街k
+ziu1 fai1 ging3	朝暉徑k
+ziu1 fai1 lou6	朝暉路k
+ziu1 ging3 lou6	蕉徑路k
+ziu1 gwong1 gaai1	朝光街k
+ziu3 taam4 ging3	照潭徑k
+zo3 deon1 dou6	佐敦道k
+zo3 deon1 guk1 bak1 dou6	佐敦谷北道k
+zo3 deon1 lei5	佐敦里k
+zo3 zi6 lei5	佐治里k
+zoek2 kiu4 gaai1	雀橋街a
+zoek2 zai2 kiu4	雀仔橋a
+zoek3 kiu4 gaai1	雀橋街k
+zoek3 luk6 gaai1	爵祿街k
+zoek3 zai2 kiu4	雀仔橋k
+zoek3 zi2 kiu4	雀仔橋a
+zoeng1 bou2 zai2 lou6	張保仔路k
+zoeng1 bou2 zi2 lou6	張保仔路a
+zoeng1 daai6 lou6	樟大路k
+zoeng1 gaam3 cyun4 gei2 nim6 gwong2 coeng4	張鑑泉紀念廣場k
+zoeng1 gwan1 ou3 dou6	將軍澳道k
+zoeng1 gwan1 ou3 hoi2 ban1 gung1 jyun4	將軍澳海濱公園k
+zoeng1 gwan1 ou3 naam4 hoi2 ban1 coeng4 long4 bak1 kiu4	將軍澳南海濱長廊北橋a
+zoeng1 gwan1 ou3 naam4 hoi2 ban1 zoeng2 long4 bak1 kiu4	將軍澳南海濱長廊北橋a
+zoeng1 gwan1 ou3 seoi6 dou6	將軍澳隧道k
+zoeng1 gwan1 ou3 seoi6 dou6 gung1 lou6	將軍澳隧道公路k
+zoeng1 gwan1 ou3 waa4 jan2 wing5 jyun5 fan4 coeng4 tung1 dou6	將軍澳華人永遠墳場通道a
+zoeng1 gwan1 ou3 waa4 jan4 wing5 jyun5 fan4 coeng4 tung1 dou6	將軍澳華人永遠墳場通道k
+zoeng1 syu6 taan1 lou6	樟樹灘路k
+zoeng2 bak1 lou6	長北路a
+zoeng2 cing1 gung1 lou6	長青公路a
+zoeng2 cing1 seoi6 dou6	長青隧道a
+zoeng2 daat6 lou6	長達路a
+zoeng2 faat3 gaai1	長發街a
+zoeng2 fai1 lou6	長輝路a
+zoeng2 fu3 gaai1	長富街a
+zoeng2 gang1 lei5	長庚里a
+zoeng2 gin6 lou6	長健路a
+zoeng2 gwai3 lou6	長貴路a
+zoeng2 haang1 lou6	長坑路a
+zoeng2 hong1 gaai1	長康街a
+zoeng2 hou2 gaai1	長好街a
+zoeng2 jan4 hong6	長仁巷a
+zoeng2 ji6 gaai1	長義街a
+zoeng2 jyu6 gaai1	長裕街a
+zoeng2 jyun4 lou6	長源路a
+zoeng2 lai6 gaai1	長荔街a
+zoeng2 lik1 mei5 gaai1	長瀝尾街a
+zoeng2 lok6 gaai1	長樂街a
+zoeng2 lung4 gaai1	長隆街a
+zoeng2 mau6 gaai1	長茂街a
+zoeng2 ning4 gaai1	長寧街a
+zoeng2 on1 lei5	長安里a
+zoeng2 saa1 daai6 kiu4	長沙大橋a
+zoeng2 saa1 gaai1	長沙街a
+zoeng2 saa1 waan1 dou6	長沙灣道a
+zoeng2 saa1 waan1 ging3	長沙灣徑a
+zoeng2 saan1 seoi6 dou6	長山隧道a
+zoeng2 sek6 lou6	長碩路a
+zoeng2 seon6 gaai1	長順街a
+zoeng2 sing4 gaai1	長城街a
+zoeng2 sing6 gaai1	長盛街a
+zoeng2 waan4 gaai1	長環街a
+zoeng2 wong6 dou6	長旺道a
+zoeng2 zau1 dung1 tai4 lou6	長洲東堤路a
+zoeng2 zau1 gaau3 tong4 lou6	長洲教堂路a
+zoeng2 zau1 ji1 jyun2 lou6	長洲醫院路a
+zoeng2 zau1 saan1 ding2 dou6	長洲山頂道a
+zoeng2 zau1 saan1 ding2 dou6 sai1	長洲山頂道西a
+zoeng2 zau1 sai1 tai4 dou6	長洲西堤道a
+zoeng2 zau1 tai2 juk6 lou6	長洲體育路a
+zoeng2 zeon3 lou6	長俊路a
+zoeng2 zi3 hong6	長智巷a
+zoeng3 gwan1 ou3 dou6	將軍澳道a
+zoeng3 gwan1 ou3 hoi2 ban1 gung1 jyun4	將軍澳海濱公園a
+zoeng3 gwan1 ou3 seoi6 dou6	將軍澳隧道a
+zoeng3 gwan1 ou3 seoi6 dou6 gung1 lou6	將軍澳隧道公路a
+zoeng3 gwan1 ou3 waa4 jan4 wing5 jyun5 fan4 coeng4 tung1 dou6	將軍澳華人永遠墳場通道a
+zoeng3 soeng5 gaau1 jau4 ging3	嶂上郊遊徑a
+zoeng3 soeng6 gaau1 jau4 ging3	嶂上郊遊徑a
+zoeng6 bei6 saan1 lou6	象鼻山路k
+zoeng6 saan1 cyun1 dung1 lou6	象山邨東路k
+zoeng6 saan1 cyun1 sai1 lou6	象山邨西路k
+zoeng6 syu6 gaai1	橡樹街k
+zoi2 dak1 gaai1	載德街a
+zoi3 dak1 gaai1	載德街k
+zok3 bok3 haang1 lou6	作壆坑路k
+zong1 si6 deon1 dou6	莊士敦道k
+zou1 bei3 lei6 gaai1	租庇利街k
+zou2 lei4 ngaa1 dou6	棗梨雅道a
+zou2 lei4 ngaa5 dou6	棗梨雅道k
+zou2 wo4 lou6	早禾路k
+zuk1 gok2 lou6	竹角路a
+zuk1 gok3 lou6	竹角路k
+zuk1 gou1 waan1 gung1 lou6	竹篙灣公路k
+zuk1 jau4 lou6	竹攸路k
+zuk1 joeng4 lou6	竹洋路k
+zuk1 jyun4 dou6	竹園道k
+zuk1 tou4 ging3	竹桃徑k
+zuk1 wan6 gaai1	祝運街k
+zung1 gaan1 dou6	中間道a
+zung1 gaan1 lou6	中間路a
+zung1 gaan3 dou6	中間道a
+zung1 gaan3 lou6	中間路a
+zung1 ging2 dou6	中景道k
+zung1 gong2 dou6	中港道k
+zung1 haau3 gaai1	忠孝街k
+zung1 ham3 gok2 dou6	舂磡角道a
+zung1 ham3 gok3 dou6	舂磡角道k
+zung1 hap6 dou6	中峽道k
+zung1 hing1 gaai1	中興街k
+zung1 hing1 san1 gaai1	中興新街k
+zung1 hing3 gaai1	中興街a
+zung1 hing3 san1 gaai1	中興新街a
+zung1 hok6 lou6	中學路k
+zung1 ji6 gaai1	忠義街k
+zung1 jin4 lei5	忠賢里k
+zung1 jing1 gaai1	中英街k
+zung1 joeng1 dou6	中央道k
+zung1 keoi1 haang4 jan4 tin1 kiu4 zung1 waan4 hai6 tung2	中區行人天橋中環系統a
+zung1 keoi1 hang4 jan4 tin1 kiu4 zung1 waan4 hai6 tung2	中區行人天橋中環系統a
+zung1 keoi1 hang6 jan4 tin1 kiu4 zung1 waan4 hai6 tung2	中區行人天橋中環系統a
+zung1 keoi1 hong4 jan4 tin1 kiu4 zung1 waan4 hai6 tung2	中區行人天橋中環系統a
+zung1 leoi4 ging3	棕櫚徑k
+zung1 man4 gaai1	忠民街k
+zung1 sam1 lei5	中心里k
+zung1 seng1 ging3	鐘聲徑a
+zung1 seon3 gaai1	忠信街k
+zung1 sing1 ging3	鐘聲徑k
+zung1 syu6 gaai1	棕樹街k
+zung1 uk1 cyun1 kiu4	鍾屋村橋k
+zung1 waan4 kap6 waan1 zai2 jiu2 dou6	中環及灣仔繞道k
+zung1 waan4 kap6 waan1 zai2 jiu2 dou6 seoi6 dou6	中環及灣仔繞道隧道k
+zung1 waan4 kap6 waan1 zi2 jiu2 dou6	中環及灣仔繞道a
+zung1 waan4 kap6 waan1 zi2 jiu2 dou6 seoi6 dou6	中環及灣仔繞道隧道a
+zung1 waan4 waan1 zai2 jiu2 dou6	中環灣仔繞道k
+zung1 waan4 waan1 zi2 jiu2 dou6	中環灣仔繞道a
+zung1 waan4 zi3 bun3 saan1 zi6 dung6 fu4 sau2 din6 tai1 hai6 tung2	中環至半山自動扶手電梯系統k
+zung1 wui6 gaai1	中匯街k
+zung1 zeng3 gaai1	忠正街a
+zung1 zing3 gaai1	忠正街k
+zung2 zik6 dou6	種植道a
+zung3 fong1 gaai1	眾坊街k
+zung3 ging2 dou6	中景道a
+zung3 gong2 dou6	中港道a
+zung3 hap6 dou6	中峽道a
+zung3 hing1 gaai1	中興街a
+zung3 hing1 san1 gaai1	中興新街a
+zung3 hok6 lou6	中學路a
+zung3 jing1 gaai1	中英街a
+zung3 joeng1 dou6	中央道a
+zung3 on1 gaai1	眾安街k
+zung3 sam1 lei5	中心里a
+zung3 waan4 kap6 waan1 zai2 jiu2 dou6	中環及灣仔繞道a
+zung3 waan4 kap6 waan1 zai2 jiu2 dou6 seoi6 dou6	中環及灣仔繞道隧道a
+zung3 waan4 waan1 zai2 jiu2 dou6	中環灣仔繞道a
+zung3 waan4 zi3 bun3 saan1 zi6 dung6 fu4 sau2 din6 tai1 hai6 tung2	中環至半山自動扶手電梯系統a
+zung3 wui6 gaai1	中匯街a
+zung3 zik6 dou6	種植道a
+zung6 jin4 lou6	仲賢路k
+zung6 ngaa1 lou6	頌雅路a
+zung6 ngaa5 lou6	頌雅路k
+zung6 si6 gaai1	重士街a
+zung6 waa4 lou6	重華路a
+zyu2 kiu4 lou6	主橋路k
+zyu2 lou6	主路k

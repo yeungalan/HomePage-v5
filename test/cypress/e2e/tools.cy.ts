@@ -18,8 +18,9 @@
  *  - The IC card reader decodes its example card (stations, amounts,
  *    purchases, the commuter pass) and saves the history as CSV.
  *  - The Cantonese input works like an input method in its text box: a
- *    candidate window for the letters typed (Jyutping, Yale, lazy sounds),
- *    Space, numbers and arrows to pick, Shift for English, and Copy.
+ *    candidate window for the letters typed (Jyutping, Yale, lazy sounds,
+ *    English place names), Space, numbers and arrows to pick, Shift for
+ *    English, learned words, and Copy.
  *
  * Decoding RAW files, running ffmpeg and reading a real IC card are left to
  * manual testing: they need a real GPU, download the 32 MB ffmpeg core or
@@ -343,6 +344,7 @@ describe('Small tools', () => {
     visitHydrated('/projects/tools/cantonese-input', {
       onBeforeLoad(win) {
         win.localStorage.removeItem('tools.cantonese.settings.v2')
+        win.localStorage.removeItem('tools.cantonese.learned.v1')
       },
     })
     const text = () => cy.get('[data-testid=cantonese-text]')
@@ -351,7 +353,7 @@ describe('Small tools', () => {
     // The dictionary is fetched when the page opens.
     cy.contains('Loading the dictionary').should('not.exist')
     text().type('neihou')
-    options().first().should('contain.text', '你好').and('contain.text', 'nei5 hou2')
+    options().first().should('contain.text', '你好')
     // Space picks the highlighted candidate and closes the window.
     text().type(' ').should('have.value', '你好')
     box().should('not.exist')
@@ -390,18 +392,31 @@ describe('Small tools', () => {
     // Yale with tone marks.
     cy.get('#cantonese-scheme').select('yale')
     text().type('néihhóu')
-    options().first().should('contain.text', '你好').and('contain.text', 'neih5 hou2')
+    options().first().should('contain.text', '你好')
     options().first().click()
     text().should('have.value', '你好你食咗飯未？唔該我abc ok.你好')
     cy.window().should((win) => {
       expect(JSON.parse(win.localStorage.getItem('tools.cantonese.settings.v2') ?? '{}').scheme).to.eq('yale')
+      // Picked words are remembered, to come first next time.
+      expect(JSON.parse(win.localStorage.getItem('tools.cantonese.learned.v1') ?? '{}')['你好']).to.be.gte(2)
     })
+    cy.get('#cantonese-scheme').select('auto')
+
+    // Place names by their English name, and the next word guessed from the one before.
+    text().type('mongkok')
+    options().first().should('contain.text', '旺角')
+    text().type('{esc}')
+    text().type('ngoseung')
+    options().first().should('contain.text', '我想')
+    text().type('{esc}')
 
     cy.window().then((win) => {
       cy.stub(win.navigator.clipboard, 'writeText').as('writeText').resolves()
     })
     cy.contains('button', 'Copy').click()
     cy.get('@writeText').should('have.been.calledWith', '你好你食咗飯未？唔該我abc ok.你好')
+    cy.contains('button', /^Forget picked words/).click()
+    cy.window().should((win) => expect(win.localStorage.getItem('tools.cantonese.learned.v1')).to.eq(null))
     cy.contains('button', 'Copied').should('be.visible')
   })
 })

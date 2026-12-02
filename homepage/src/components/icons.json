@@ -34,6 +34,9 @@
       "bell-ringing-line": {
         "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M15 18a3 3 0 1 1-6 0m8.657-15a9 9 0 0 1 2.35 2.887M4 5.873A9 9 0 0 1 6.343 3M6 10v3.528a2 2 0 0 1-.211.894l-1.717 3.433a.1.1 0 0 0 .09.145h15.676a.1.1 0 0 0 .09-.145l-1.717-3.433a2 2 0 0 1-.211-.894V10a6 6 0 0 0-12 0\"/>"
       },
+      "book-2-line": {
+        "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"m19 17l-.553 1.106a2 2 0 0 0 0 1.788L19 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11a1 1 0 0 1 1 1zm0 4H7.01a2 2 0 1 1 0-4H19m0 0h-2m-7-9h4\"/>"
+      },
       "bookmark-line": {
         "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" d=\"M6 6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v14.066a.5.5 0 0 1-.777.416l-4.946-3.297a.5.5 0 0 0-.554 0l-4.946 3.297A.5.5 0 0 1 6 20.066z\"/>"
       },
@@ -91,6 +94,9 @@
       },
       "delete-2-line": {
         "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2\" d=\"m5 6l.876 13.133A2 2 0 0 0 7.87 21h8.258a2 2 0 0 0 1.995-1.867L19 6M8 6l.772-2.316A1 1 0 0 1 9.721 3h4.558a1 1 0 0 1 .949.684L16 6m-6 5v5m4-5v5M4 6h16\"/>"
+      },
+      "delete-back-line": {
+        "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2\" d=\"m10.172 14.829l5.656-5.657m0 5.657l-5.656-5.657m-7.948 3.275l3.223 6.447A2 2 0 0 0 7.237 20H19a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H7.236a2 2 0 0 0-1.789 1.106l-3.223 6.447a1 1 0 0 0 0 .894Z\"/>"
       },
       "discord-fill": {
         "body": "<path fill=\"currentColor\" d=\"M15.003 4c.93 0 1.924.406 2.777.764c1.26.528 1.968 1.635 2.517 2.852c.891 1.975 1.51 4.608 1.724 6.61c.102.95.127 1.906-.056 2.548c-.266.928-1.396 1.49-2.174 1.924c-.877.49-1.869.96-2.341 1.197a1 1 0 1 1-.894-1.79c.212-.106.486-.239.791-.39l-.58-.608c-1.39.571-3.028.893-4.767.893s-3.376-.322-4.766-.893l-.58.608c.288.142.537.262.793.39a1 1 0 0 1-.895 1.79c-.783-.392-1.574-.77-2.34-1.197c-.777-.434-1.908-.996-2.173-1.924c-.184-.642-.159-1.598-.057-2.548c.214-2.002.833-4.635 1.724-6.61c.549-1.217 1.257-2.324 2.516-2.852C7.058 4.414 8.072 4 9 4c.603 0 1.076.555.989 1.147A14 14 0 0 1 11.999 5c.692 0 1.367.05 2.015.147A1.01 1.01 0 0 1 15.003 4M8.75 10.5a1.75 1.75 0 1 0 0 3.5a1.75 1.75 0 0 0 0-3.5m6.5 0a1.75 1.75 0 1 0 0 3.5a1.75 1.75 0 0 0 0-3.5\"/>"
@@ -169,6 +175,9 @@
       },
       "instagram-line": {
         "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M16.5 7.5h.002M15 12a3 3 0 1 1-6 0a3 3 0 0 1 6 0m-7 8h8a4 4 0 0 0 4-4V8a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v8a4 4 0 0 0 4 4\"/>"
+      },
+      "keyboard-line": {
+        "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M7 9h1m3.5 0h1M16 9h1M7 12h1m3.5 0h1m3.5 0h1M7 15h10M4 19h16a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1\"/>"
       },
       "left-line": {
         "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M14.657 17.657L9 12l5.657-5.657\"/>"
@@ -263,6 +272,9 @@
       },
       "refresh-1-line": {
         "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"m19.96 10.41l-1.708-.382c-.107-.024-.169.12-.077.181l2.673 1.801a.098.098 0 0 0 .154-.081A9.003 9.003 0 0 0 3.307 9.67A9 9 0 0 0 19.487 17\"/>"
+      },
+      "refresh-2-line": {
+        "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M3.811 8.264A9 9 0 0 1 14.33 3.307a9 9 0 0 1 6.672 8.622c0 .08-.088.126-.154.082l-2.678-1.804c-.091-.062-.03-.205.078-.181L20 10.41m.189 5.327c-1.789 3.932-6.208 6.112-10.519 4.956a9 9 0 0 1-6.672-8.622c0-.08.088-.126.154-.082l2.678 1.805c.091.061.03.204-.078.18L4 13.59\"/>"
       },
       "refresh-anticlockwise-1-line": {
         "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"m4.04 10.41l1.708-.382c.108-.024.17.12.077.181L3.152 12.01a.098.098 0 0 1-.154-.081q.004-.588.085-1.163a9.003 9.003 0 0 1 17.61-1.096A9 9 0 0 1 4.513 17\"/>"

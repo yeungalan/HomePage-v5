@@ -9,7 +9,7 @@ export interface ToolEntry {
   /** URL segment under /projects/tools/. */
   slug: string;
   /** i18n key prefix: `tools.<key>.title`, `tools.<key>.description`, … */
-  key: 'recorder' | 'raw' | 'converter' | 'pdf' | 'timer' | 'speedometer' | 'qr' | 'ic';
+  key: 'recorder' | 'raw' | 'converter' | 'pdf' | 'timer' | 'speedometer' | 'qr' | 'ic' | 'cantonese';
   /** MingCute icon shown on the card and page header. */
   icon: string;
   /** Accent colour of the icon tile. */
@@ -91,6 +91,14 @@ export const TOOLS: ToolEntry[] = [
     color: '#0EA5E9',
     category: 'TravelApplication',
     requirements: 'Requires JavaScript, WebUSB (Chrome or Edge on a computer) and a Sony PaSoRi RC-S300 or RC-S380 USB reader.',
+  },
+  {
+    slug: 'cantonese-input',
+    key: 'cantonese',
+    icon: 'mingcute:keyboard-line',
+    color: '#F97316',
+    category: 'UtilitiesApplication',
+    requirements: 'Requires JavaScript.',
   },
 ];
 

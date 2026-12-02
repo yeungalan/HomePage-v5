@@ -17,6 +17,9 @@
  *    the merged file.
  *  - The IC card reader decodes its example card (stations, amounts,
  *    purchases, the commuter pass) and saves the history as CSV.
+ *  - The Cantonese input works like an input method in its text box: a
+ *    candidate window for the letters typed (Jyutping, Yale, lazy sounds),
+ *    Space, numbers and arrows to pick, Shift for English, and Copy.
  *
  * Decoding RAW files, running ffmpeg and reading a real IC card are left to
  * manual testing: they need a real GPU, download the 32 MB ffmpeg core or
@@ -32,6 +35,7 @@ const TOOLS = [
   { path: '/projects/tools/speedometer', title: 'GPS Speedometer', control: 'Start tracking' },
   { path: '/projects/tools/qr-code', title: 'QR Code Generator', control: 'Copy image' },
   { path: '/projects/tools/ic-card-reader', title: 'Japan IC Card Reader', control: 'Read card' },
+  { path: '/projects/tools/cantonese-input', title: 'Cantonese Input', control: 'Copy' },
 ]
 
 const header = (headers: Record<string, string | string[]>, name: string) => [headers[name] ?? []].flat().join(', ')
@@ -334,5 +338,70 @@ describe('Small tools', () => {
     cy.readFile('cypress/downloads/ic-card-history-2026-11-30.csv')
       .should('contain', '2026-11-30,,Train fare,Ticket gate,池袋,品川,-210,2250')
       .and('contain', '2026-11-28,08:15,Purchase,Vending machine,,,-160,1460')
+  })
+  it('types Cantonese into the text through a candidate window, like an input method', () => {
+    visitHydrated('/projects/tools/cantonese-input', {
+      onBeforeLoad(win) {
+        win.localStorage.removeItem('tools.cantonese.settings.v2')
+      },
+    })
+    const text = () => cy.get('[data-testid=cantonese-text]')
+    const box = () => cy.get('[data-testid=cantonese-candidates]')
+    const options = () => box().find('[role=option]')
+    // The dictionary is fetched when the page opens.
+    cy.contains('Loading the dictionary').should('not.exist')
+    text().type('neihou')
+    options().first().should('contain.text', '你好').and('contain.text', 'nei5 hou2')
+    // Space picks the highlighted candidate and closes the window.
+    text().type(' ').should('have.value', '你好')
+    box().should('not.exist')
+
+    // Run together, with lei for nei: the whole sentence comes first, and
+    // punctuation commits it in full width.
+    text().type('leisikzofaanmei')
+    options().first().should('contain.text', '你食咗飯未').and('contain.text', 'Sentence')
+    text().type('?').should('have.value', '你好你食咗飯未？')
+
+    // The arrows move the highlight; a number picks from the page.
+    text().type('mgoi')
+    options().first().should('contain.text', '唔該')
+    text().type('{rightarrow}')
+    options().eq(1).should('have.attr', 'aria-selected', 'true')
+    text().type('1').should('have.value', '你好你食咗飯未？唔該')
+    // Picking a word leaves the rest of the letters to go on with.
+    text().type('ngodeiheoi')
+    box().contains('[role=option] [lang=zh-HK]', /^我$/).click()
+    text().should('have.value', '你好你食咗飯未？唔該我deiheoi')
+    box().find('span.font-mono').should('have.text', 'deiheoi')
+    // Esc drops the letters still being typed.
+    text().type('{esc}').should('have.value', '你好你食咗飯未？唔該我')
+    // Enter keeps the letters as typed.
+    text().type('abc{enter}').should('have.value', '你好你食咗飯未？唔該我abc')
+    box().should('not.exist')
+
+    // A tap of Shift switches to English and back.
+    text().type('{shift}')
+    cy.get('[data-testid=cantonese-mode]').should('contain.text', 'English')
+    text().type(' ok.').should('have.value', '你好你食咗飯未？唔該我abc ok.')
+    box().should('not.exist')
+    text().type('{shift}')
+    cy.get('[data-testid=cantonese-mode]').should('contain.text', 'Chinese')
+
+    // Yale with tone marks.
+    cy.get('#cantonese-scheme').select('yale')
+    text().type('néihhóu')
+    options().first().should('contain.text', '你好').and('contain.text', 'neih5 hou2')
+    options().first().click()
+    text().should('have.value', '你好你食咗飯未？唔該我abc ok.你好')
+    cy.window().should((win) => {
+      expect(JSON.parse(win.localStorage.getItem('tools.cantonese.settings.v2') ?? '{}').scheme).to.eq('yale')
+    })
+
+    cy.window().then((win) => {
+      cy.stub(win.navigator.clipboard, 'writeText').as('writeText').resolves()
+    })
+    cy.contains('button', 'Copy').click()
+    cy.get('@writeText').should('have.been.calledWith', '你好你食咗飯未？唔該我abc ok.你好')
+    cy.contains('button', 'Copied').should('be.visible')
   })
 })

@@ -34,6 +34,7 @@ const PAGES: { path: string; heading: RegExp }[] = [
   { path: '/projects/tools/speedometer', heading: /^# GPS Speedometer$/m },
   { path: '/projects/tools/qr-code', heading: /^# QR Code Generator$/m },
   { path: '/projects/tools/ic-card-reader', heading: /^# Japan IC Card Reader$/m },
+  { path: '/projects/tools/cantonese-input', heading: /^# Cantonese Input$/m },
   { path: '/friends', heading: /^# Friends$/m },
   { path: '/goals', heading: /^# \d{4} Goals$/m },
   { path: '/world', heading: /^# Places I visited$/m },

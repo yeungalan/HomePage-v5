@@ -179,6 +179,13 @@ const TOOL_DETAILS: Record<string, string[]> = {
     'Saves the history as CSV (UTF-8 with a byte order mark, so spreadsheet apps read the Japanese names).',
     'An example card shows what a read looks like without a reader. Nothing is uploaded; the card is read in the browser.',
   ],
+  'cantonese-input': [
+    'An input method for Cantonese in the browser, used like the ones in Windows and macOS: type romanized Cantonese straight into a large text box, and a candidate window opens at the letters (underlined while they are being typed) with words and characters in Traditional Chinese. Space picks the highlighted candidate and 1–9 pick by number, the arrow keys move, - and = (or Page Up and Page Down) turn the page, Enter keeps the letters as typed and Esc drops them. A tap of Shift, or the 中/英 button, switches between Chinese and English; , . ? and other punctuation go in as full-width marks. Copy the text with one button.',
+    "Reads Jyutping, Yale (with tone marks, tone numbers or the low-tone h), Cantonese Pinyin (教院式, entering tones 7, 8, 9), Sidney Lau and the Hong Kong government's spelling of places and family names (Tsim Sha Tsui, Cheung, Hong Kong), one of them or all at once. Tones are optional (the number keys can type tones instead of picking); syllables can run together (ngodeiheoisikfaan) or be split with apostrophes, and the last syllable can be left unfinished.",
+    'Offers the whole input as a sentence, read as the most likely chain of words (word frequencies, a unigram model), next to the candidates for its start.',
+    'Fuzzy matching, each kind a setting: the lazy sounds of Hong Kong Cantonese (n and l, ng and no initial, gw/kw and g/k, -ng and -n, -k and -t), similar vowels (aa and a, ou and o, eo and oe), similar tones (2 and 5, 3 and 6, 4 and 6) and wrong tone numbers, and typos (a letter missing, doubled, swapped or wrong). Exact matches rank first.',
+    'The dictionary (about 27,000 characters and 110,000 words, with frequencies) comes from Rime Cantonese by CanCLID (CC BY 4.0) and is fetched once, about 1 MB compressed. Everything runs in the browser; the settings are remembered there and the text is not stored.',
+  ],
 };
 
 export const toolMarkdown = (slug: string): MarkdownPage | null => {

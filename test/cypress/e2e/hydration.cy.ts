@@ -35,6 +35,8 @@ const ROUTES = [
   '/projects/tools/qr-code',
   '/projects/tools/ic-card-reader',
   '/projects/tools/cantonese-input',
+  '/projects/tools/unit-converter',
+  '/projects/tools/time-zone-converter',
   '/tags/homelab',
   '/world',
 ]

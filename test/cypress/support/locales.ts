@@ -77,4 +77,6 @@ export const ROUTES = [
   '/projects/tools/speedometer',
   '/projects/tools/qr-code',
   '/projects/tools/ic-card-reader',
+  '/projects/tools/unit-converter',
+  '/projects/tools/time-zone-converter',
 ]

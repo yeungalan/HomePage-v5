@@ -15,6 +15,7 @@ import { INFRASTRUCTURE_CONFIG, UPTIME_SLA, UPTIME_STATUS_PAGE_URL } from '@/dat
 import { FOOTER_LINKS, HEADER_MENU_CONFIG } from '@/data/navigation';
 import { PROJECTS_DATA } from '@/data/projects';
 import { TOOLS, getTool, toolHref } from '@/data/tools';
+import { ALL_UNITS, CATEGORIES } from '@/components/tools/units/units';
 import { QUOTES_BY_LOCALE } from '@/data/quotes';
 import { FLIGHT_ROUTES } from '@/data/routes';
 import { getSocialLinksArray, type SocialPlatform } from '@/data/social';
@@ -186,6 +187,25 @@ const TOOL_DETAILS: Record<string, string[]> = {
     'Fuzzy matching: the lazy sounds of Hong Kong Cantonese (n and l, ng and no initial, ng for 唔, gw/kw and g/k, -ng and -n, -k and -t), similar vowels (aa and a, ou and o, eo and oe), similar tones (2 and 5, 3 and 6, 4 and 6) and wrong tone numbers, and typos (a letter missing, doubled, swapped or wrong). Exact matches rank first.',
     'Place names: Hong Kong districts, areas and every MTR and Light Rail station, about 4,400 Hong Kong streets, all countries and common cities, by their Cantonese reading or by typing the English name (mongkok → 旺角, causewaybay → 銅鑼灣, tokyo → 東京, japan → 日本).',
     'The dictionary (about 27,000 characters and 110,000 words) comes from Rime Cantonese by CanCLID (CC BY 4.0). Word frequencies mix its frequency list with the Hong Kong Cantonese Corpus (HKCanCor, CC BY 4.0, spoken) and the Cantonese-Traditional Chinese Parallel Corpus (CTCPC, CC0, written colloquial), which also give the word pairs. Station names are MTR open data; street names are © OpenStreetMap contributors (ODbL). The files are fetched once, about 1.2 MB compressed. Everything runs in the browser and the text is not stored.',
+  ],
+  'unit-converter': [
+    `Converts between ${ALL_UNITS.length} units in ${CATEGORIES.length} categories: length, area, volume, weight, temperature, speed, time, data size, data rate, pressure, energy, power, angle and fuel economy. In each category the units are grouped as metric, imperial and US, Hong Kong, Chinese and Japanese, and other.`,
+    'Type in either box, a number or a sum (5*12, 1/3, (2+3)^2; full-width digits work too), and the other box shows the conversion. Every unit of the category is listed with the value, to copy or to pick as the unit to convert to; feet and inches, stone and pounds, and pounds and ounces are also shown combined. A button swaps the two units.',
+    'The search box finds a unit by its symbol, name or a common spelling in any category (mph, 坪, catty), or reads a whole conversion such as "5 ft to cm", "100 km/h in mph" or "3.5 坪 m2".',
+    'Results are shown to 4, 6, 8 or 12 significant digits; whole numbers keep all their digits and very large or small values use an exponent. Factors are exact where a definition exists (the international yard and pound, US and imperial gallons, the Hong Kong catty and chek, the Japanese shaku of 10/33 m); temperatures convert with their offsets, and litres per 100 km as the inverse of km/L.',
+    'The category, units, value and precision are remembered in the browser.',
+    ...CATEGORIES.map(
+      (category) =>
+        `${t(`tools.units.cat.${category.id}`)}: ${category.units.map((unit) => `${t(`tools.units.unit.${unit.id}`)} (${unit.symbol})`).join(', ')}.`,
+    ),
+  ],
+  'time-zone-converter': [
+    'Shows the time in up to 12 places side by side: cities by their English, Chinese or Japanese names (about 120, plus every IANA time zone by its city), abbreviations such as PT, ET, GMT, CET, JST, HKT or AEST, and UTC offsets such as UTC+5:30. Each row has the local time, the zone\'s name, abbreviation and UTC offset, the difference from the first place and the date, highlighted when it is a different day.',
+    'Each place has a 24-hour track shaded from night to day. Drag any handle (in 15-minute steps) or use the arrow keys, Page Up and Down, Home and End on it, and every place follows. The first place is the reference, whose date can be picked; Now returns to the current time, which then keeps ticking.',
+    'Typing a time in the search box (3pm, 15:30, noon, 下午3點, 午後3時半) shows it in the reference place; a time with a place (3pm tokyo, 15:00 in PT) shows it there.',
+    'Suggests the best time to meet: the longest stretch of the reference day that is within office hours (9:00 to 18:00) everywhere, else within waking hours (8:00 to 22:00). From there it can show that time, copy the times in every place, download a calendar event (.ics) or open Google Calendar.',
+    'The time difference view says how far each place is ahead of or behind the reference and when that difference next changes, gives a table of every pair, and lists each zone\'s next daylight saving time change (date, local time, how far the clocks move and the new offset). The table view lists the reference day hour by hour in every place, coloured by office hours, waking hours and night; picking a row shows that time.',
+    'Also: a 24-hour clock setting, a link that opens the same places (and time), copying the times as text, an .ics for the selected hour, and an edit mode to reorder places, remove them or choose the reference. Time zone data and names come from the browser (Intl), so daylight saving time follows the IANA time zone database. The places are remembered in the browser.',
   ],
 };
 

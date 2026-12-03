@@ -9,7 +9,7 @@ export interface ToolEntry {
   /** URL segment under /projects/tools/. */
   slug: string;
   /** i18n key prefix: `tools.<key>.title`, `tools.<key>.description`, … */
-  key: 'recorder' | 'raw' | 'converter' | 'pdf' | 'timer' | 'speedometer' | 'qr' | 'ic' | 'cantonese';
+  key: 'recorder' | 'raw' | 'converter' | 'pdf' | 'timer' | 'speedometer' | 'qr' | 'ic' | 'cantonese' | 'units' | 'timezone';
   /** MingCute icon shown on the card and page header. */
   icon: string;
   /** Accent colour of the icon tile. */
@@ -99,6 +99,22 @@ export const TOOLS: ToolEntry[] = [
     color: '#F97316',
     category: 'UtilitiesApplication',
     requirements: 'Requires JavaScript.',
+  },
+  {
+    slug: 'unit-converter',
+    key: 'units',
+    icon: 'mingcute:ruler-line',
+    color: '#65A30D',
+    category: 'UtilitiesApplication',
+    requirements: 'Requires JavaScript.',
+  },
+  {
+    slug: 'time-zone-converter',
+    key: 'timezone',
+    icon: 'mingcute:world-2-line',
+    color: '#3B82F6',
+    category: 'UtilitiesApplication',
+    requirements: 'Requires JavaScript and the time zone data of the Internationalization API (any current browser).',
   },
 ];
 

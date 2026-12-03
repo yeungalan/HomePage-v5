@@ -21,6 +21,11 @@
  *    candidate window for the letters typed (Jyutping, Yale, lazy sounds,
  *    English place names), Space, numbers and arrows to pick, Shift for
  *    English, learned words, and Copy.
+ *  - The unit converter converts both ways, reads sums and "5 ft to cm", lists
+ *    every unit and remembers the choice.
+ *  - The time zone converter shows a moment in every place, moves it with the
+ *    keyboard and typed times, adds places, suggests a time to meet, lists the
+ *    differences and the day hour by hour, and opens shared links.
  *
  * Decoding RAW files, running ffmpeg and reading a real IC card are left to
  * manual testing: they need a real GPU, download the 32 MB ffmpeg core or
@@ -37,6 +42,8 @@ const TOOLS = [
   { path: '/projects/tools/qr-code', title: 'QR Code Generator', control: 'Copy image' },
   { path: '/projects/tools/ic-card-reader', title: 'Japan IC Card Reader', control: 'Read card' },
   { path: '/projects/tools/cantonese-input', title: 'Cantonese Input', control: 'Copy' },
+  { path: '/projects/tools/unit-converter', title: 'Unit Converter', control: 'Temperature' },
+  { path: '/projects/tools/time-zone-converter', title: 'Time Zone Converter', control: 'Now' },
 ]
 
 const header = (headers: Record<string, string | string[]>, name: string) => [headers[name] ?? []].flat().join(', ')
@@ -413,5 +420,153 @@ describe('Small tools', () => {
     cy.contains('button', 'Copy').click()
     cy.get('@writeText').should('have.been.calledWith', '你好你食咗飯未？唔該我食飯abc ok.你好')
     cy.contains('button', 'Copied').should('be.visible')
+  })
+  it('converts units both ways, reads sums and searches, and remembers the choice', () => {
+    visitHydrated('/projects/tools/unit-converter', {
+      onBeforeLoad(win) {
+        win.localStorage.removeItem('tools.units.v1')
+      },
+    })
+    const box = (side: 'From' | 'To') => cy.contains('label', new RegExp(`^${side}$`)).parent().find('input')
+    const unit = (side: 'from' | 'to') => cy.get(`select[aria-label="Unit to convert ${side}"]`)
+    const valueIn = (id: string) => cy.get(`li[data-unit="${id}"] [data-testid=unit-value]`)
+
+    // Metres to feet to start with; either box can be typed in.
+    box('From').type('{selectall}0.3048')
+    box('To').should('have.value', '1')
+    box('To').type('{selectall}12')
+    box('From').should('have.value', '3.6576')
+    valueIn('cm').should('have.text', '365.76')
+
+    // Sums, and inches to feet exactly.
+    unit('from').select('in')
+    unit('to').select('ft')
+    box('From').type('{selectall}5*12')
+    box('To').should('have.value', '5')
+    cy.contains('= 60 in').should('be.visible')
+    valueIn('ftIn').should('have.text', '5 ft 0 in')
+    box('From').type('{selectall}abc')
+    cy.contains('Not a number').should('be.visible')
+
+    // Swapping keeps the value and turns the units round.
+    box('From').type('{selectall}1')
+    cy.get('button[aria-label="Swap the units"]').click()
+    unit('from').should('have.value', 'ft')
+    box('To').should('have.value', '12')
+
+    // Temperatures convert with their offset.
+    cy.contains('[role=radio]', 'Temperature').click()
+    box('From').type('{selectall}100')
+    box('To').should('have.value', '212')
+    valueIn('k').should('have.text', '373.15')
+
+    // A typed conversion in the search box, picked with Enter.
+    cy.get('input[aria-label="Search units"]').type('5 ft to cm')
+    cy.get('[role=listbox] [role=option]').first().should('contain.text', '152.4')
+    cy.get('input[aria-label="Search units"]').type('{enter}')
+    cy.contains('[role=radio]', 'Length').should('have.attr', 'aria-checked', 'true')
+    unit('from').should('have.value', 'ft')
+    unit('to').should('have.value', 'cm')
+    box('To').should('have.value', '152.4')
+
+    // Units by their local name: 坪 is a tsubo.
+    cy.get('input[aria-label="Search units"]').type('坪')
+    cy.get('[role=listbox] [role=option]').first().should('contain.text', 'Tsubo').click()
+    cy.contains('[role=radio]', 'Area').should('have.attr', 'aria-checked', 'true')
+    unit('from').should('have.value', 'tsubo')
+    valueIn('m2').should('have.text', '16.528926')
+
+    cy.reload()
+    cy.contains('[role=radio]', 'Area').should('have.attr', 'aria-checked', 'true')
+    unit('from').should('have.value', 'tsubo')
+    box('From').should('have.value', '5')
+  })
+
+  it('converts a moment between time zones, by dragging, keys and typed times', () => {
+    // Thu 3 Dec 2026, 9:28 am in Los Angeles: 2:28 am on Friday in Tokyo.
+    cy.clock(Date.UTC(2026, 11, 3, 17, 28), ['Date'])
+    visitHydrated('/projects/tools/time-zone-converter', {
+      onBeforeLoad(win) {
+        win.localStorage.setItem(
+          'tools.timezone.v1',
+          JSON.stringify({ places: [{ zone: 'America/Los_Angeles', abbr: 'PT' }, { zone: 'Asia/Tokyo', abbr: 'JST' }], hour12: true }),
+        )
+      },
+    })
+    const clock = (place: string) => cy.get(`li[data-place="${place}"] [data-time]`)
+    clock('abbr:PT').should('have.attr', 'data-time', '09:28').and('have.attr', 'data-date', '2026-12-03')
+    clock('abbr:JST').should('have.attr', 'data-time', '02:28').and('have.attr', 'data-date', '2026-12-04')
+    cy.get('li[data-place="abbr:JST"]').should('contain.text', 'UTC+9 (+17 h)')
+    cy.get('[data-testid=best-time]').invoke('text').should('match', /Best time: 4:00\sPM – 6:00\sPM in PT/)
+    cy.contains('button', 'Now').should('have.attr', 'aria-pressed', 'true')
+
+    // The arrow keys on a track step a quarter of an hour, and every place follows.
+    cy.get('li[data-place="abbr:JST"] [role=slider]').focus().type('{rightarrow}')
+    clock('abbr:JST').should('have.attr', 'data-time', '02:30')
+    clock('abbr:PT').should('have.attr', 'data-time', '09:30')
+    cy.contains('button', 'Now').should('have.attr', 'aria-pressed', 'false')
+    // Clicking on a track sets the time there.
+    cy.get('li[data-place="abbr:PT"] [role=slider]').then(($track) => {
+      const rect = $track[0].getBoundingClientRect()
+      cy.wrap($track).click(rect.width / 2, rect.height / 2)
+    })
+    clock('abbr:PT').should('have.attr', 'data-time', '12:00')
+    clock('abbr:JST').should('have.attr', 'data-time', '05:00')
+
+    // A typed time is shown in the first place; with a place, in that place.
+    const search = () => cy.get('input[aria-label="Add a place or set a time"]')
+    search().type('3pm')
+    cy.get('[role=listbox] [role=option]').first().should('contain.text', 'in PT')
+    search().type('{enter}')
+    clock('abbr:PT').should('have.attr', 'data-time', '15:00')
+    clock('abbr:JST').should('have.attr', 'data-time', '08:00').and('have.attr', 'data-date', '2026-12-04')
+    search().type('9am JST{enter}')
+    clock('abbr:JST').should('have.attr', 'data-time', '09:00')
+    clock('abbr:PT').should('have.attr', 'data-time', '16:00')
+
+    // Cities are added as new rows.
+    search().type('london')
+    cy.get('[role=listbox] [role=option]').first().should('contain.text', 'London').and('contain.text', 'United Kingdom')
+    search().type('{enter}')
+    clock('london').should('have.attr', 'data-time', '00:00').and('have.attr', 'data-date', '2026-12-04')
+
+    // The 24-hour clock.
+    cy.contains('button', 'More').click()
+    cy.contains('[role=menuitemcheckbox]', '24-hour clock').click()
+    clock('abbr:PT').should('have.text', '16:00')
+
+    // How far apart the places are, and when that changes.
+    cy.contains('[role=tab]', 'Time difference').click()
+    cy.get('li[data-place="abbr:JST"] [data-diff]').should('have.attr', 'data-diff', '1020')
+    cy.get('li[data-place="abbr:JST"]').should('contain.text', 'JST is 17 hours ahead of PT.').and('contain.text', 'the difference is +16 h')
+    cy.contains('Clocks go forward 1 hour on').should('exist')
+
+    // The first place's day hour by hour; picking a row shows that time.
+    cy.contains('[role=tab]', 'Table').click()
+    cy.get('[role=tabpanel] tbody tr').should('have.length', 24)
+    cy.get('tbody tr[data-current]').should('contain.text', '16:00')
+    cy.get('tbody tr').eq(7).click()
+    cy.contains('[role=tab]', 'Converter').click()
+    clock('abbr:PT').should('have.attr', 'data-time', '07:00')
+
+    // Edit: remove a place; the list is remembered.
+    cy.contains('button', 'Edit').click()
+    cy.get('button[aria-label="Remove London"]').click()
+    cy.get('li[data-place="london"]').should('not.exist')
+    cy.contains('button', 'Done').click()
+    cy.window().should((win) => {
+      expect(JSON.parse(win.localStorage.getItem('tools.timezone.v1') ?? '{}').places).to.have.length(2)
+    })
+  })
+
+  it('opens a shared time zone link', () => {
+    visitHydrated('/projects/tools/time-zone-converter?p=hong-kong,Europe/Vilnius,UTC%2B05:30&t=2026-07-01T04:00Z')
+    cy.get('li[data-place="hong-kong"] [data-time]').should('have.attr', 'data-time', '12:00')
+    cy.get('li[data-place="Europe/Vilnius"] [data-time]').should('have.attr', 'data-time', '07:00')
+    cy.get('li[data-place="UTC+05:30"] [data-time]').should('have.attr', 'data-time', '09:30')
+    cy.get('li[data-place="Europe/Vilnius"]').should('contain.text', 'Vilnius')
+    // The link's places aren't saved over the visitor's own, and the address is tidied.
+    cy.location('search').should('eq', '')
+    cy.contains('button', 'Now').should('have.attr', 'aria-pressed', 'false')
   })
 })

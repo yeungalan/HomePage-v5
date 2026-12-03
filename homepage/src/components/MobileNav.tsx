@@ -7,7 +7,7 @@ import Link from "next/link";
 import { useSitePathname } from "@/hooks/use-site-pathname";
 import { clsxm } from "@/lib/helper";
 import { useTranslation } from "@/i18n";
-import { type MenuItem } from "@/data/navigation";
+import { isSubMenuItemActive, type MenuItem } from "@/data/navigation";
 import { Z_INDEX } from "@/constants/spacing";
 import { HEADER_COLORS } from "@/constants/colors";
 
@@ -152,9 +152,8 @@ export function MobileNav({ menuConfig, forceDarkMode = false }: MobileNavProps)
                     {/* Menu Items */}
                     <div className="flex-1 overflow-y-auto px-5 pb-6 pt-2">
                       {menuConfig.map((section, idx) => {
-                        const subItemActive = section.subMenu?.find(
-                          (item) =>
-                            item.path === pathname || pathname.slice(1) === item.path
+                        const subItemActive = section.subMenu?.find((item) =>
+                          isSubMenuItemActive(item, pathname)
                         );
 
                         const isActive =
@@ -200,8 +199,7 @@ export function MobileNav({ menuConfig, forceDarkMode = false }: MobileNavProps)
                             {section.subMenu && section.subMenu.length > 0 && (
                               <div className="grid grid-cols-2 gap-x-4 gap-y-1 mt-2 ml-7 mb-1">
                                 {section.subMenu.map((item) => {
-                                  const isSubItemActive =
-                                    pathname === item.path || pathname.slice(1) === item.path;
+                                  const isSubItemActive = isSubMenuItemActive(item, pathname);
                                   return (
                                     <Link
                                       key={item.path}

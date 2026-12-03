@@ -81,6 +81,13 @@ export const HEADER_MENU_CONFIG: MenuItem[] = [
 ];
 
 /**
+ * Whether a submenu entry is the current page or one of its subpages, so
+ * "Projects" stays selected on /projects/tools/qr-code and the other tools.
+ */
+export const isSubMenuItemActive = (item: SubMenuItem, pathname: string): boolean =>
+  item.path === pathname || (item.path.startsWith('/') && pathname.startsWith(`${item.path}/`));
+
+/**
  * Footer quick links configuration
  */
 export const FOOTER_LINKS: FooterLink[] = [

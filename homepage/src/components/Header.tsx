@@ -7,7 +7,7 @@ import { useSitePathname } from '@/hooks/use-site-pathname';
 import { MobileNav } from './MobileNav';
 import { clsxm } from '@/lib/helper';
 import { useTranslation } from '@/i18n';
-import { HEADER_MENU_CONFIG, type MenuItem, type SubMenuItem } from '@/data/navigation';
+import { HEADER_MENU_CONFIG, isSubMenuItemActive, type MenuItem, type SubMenuItem } from '@/data/navigation';
 import { Z_INDEX } from '@/constants/spacing';
 import { HEADER_COLORS } from '@/constants/colors';
 import { popoverVariants, staggerItemVariants } from '@/constants/motion';
@@ -212,9 +212,7 @@ const DesktopNav = ({
           : 'text-zinc-800 dark:text-zinc-200'
       )}>
         {HEADER_MENU_CONFIG.map((section) => {
-          const subItemActive = section.subMenu?.find(item => 
-            item.path === pathname || pathname.slice(1) === item.path
-          );
+          const subItemActive = section.subMenu?.find((item) => isSubMenuItemActive(item, pathname));
 
           const isActive = pathname === section.path ||
             (pathname.startsWith(`${section.path}/`) &&

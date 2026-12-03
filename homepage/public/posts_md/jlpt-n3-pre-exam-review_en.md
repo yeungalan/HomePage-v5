@@ -12,13 +12,13 @@ AI_SUMMARY=This post is Alan's last grammar review before the JLPT N3, transcrib
 
 # JLPT N3 Pre-Exam Grammar Review: N5 to N3, Level by Level
 
-In the last days before the N3, going over what I have already learned is worth more than chasing new grammar. The N3 does not only test N3 grammar: particles, giving and receiving, and conditionals from N5 and N4 are often where the marks are lost.
+The N3 is coming up. For the last stretch before the exam, I have decided to stop chasing new grammar and go back over everything I have already learned. The N3 does not only test N3 grammar, and I think the N5 and N4 basics, such as particles, giving and receiving, and conditionals, are exactly where small mistakes cost marks.
 
-I recently came across three grammar charts by **KUMO 日本語教育** that sum up ten key grammar points each for N5, N4 and N3. I have turned them into text and **arranged them by level, from easiest to hardest**, as one final round of review before the exam. N3 is what this exam is about, so I added an example sentence to every N3 item.
+I recently came across three grammar charts by **KUMO 日本語教育** that sum up ten key grammar points each for N5, N4 and N3. I have turned them into text and **arranged them by level, from easiest to hardest**, as my own final round of review. N3 is the level I am sitting, so I added an example sentence to every N3 item.
 
-For more detail on how each pattern connects and more examples, see my earlier [JLPT N4 Grammar Notes](/posts/jlpt_n4) and [JLPT N3 Grammar Notes](/posts/jlpt_n3).
+I wrote up how each pattern connects, with more examples, in my earlier [JLPT N4 Grammar Notes](/posts/jlpt_n4) and [JLPT N3 Grammar Notes](/posts/jlpt_n3).
 
-> <span data-icon="mingcute:notebook-line"></span> **Source:** KUMO 日本語教育, "JLPT N5 文法重點總整理", "JLPT N4 文法重點總整理" and "JLPT N3 必考題 文法整理①". The N3 chart comes in two parts; this post covers the first.
+> <span data-icon="mingcute:notebook-line"></span> **Source:** KUMO 日本語教育, "JLPT N5 文法重點總整理", "JLPT N4 文法重點總整理" and "JLPT N3 必考題 文法整理①". The N3 chart comes in two parts; this time I have covered the first.
 
 ---
 
@@ -352,15 +352,15 @@ For more detail on how each pattern connects and more examples, see my earlier [
 
 ## 4. Last Check: Grammar That Appears at More Than One Level
 
-Putting the three charts side by side shows that some grammar appears in both N4 and N3, and that some ideas come back at a higher level in a new form. These are the ones most likely to be tested against each other, and the ones most worth one more look before the exam:
+Once I put the three charts side by side, I noticed that some grammar appears in both N4 and N3, and that some ideas come back at a higher level in a new form. These are the most likely to be tested against each other, and the ones I most want to check once more before the exam:
 
 - **～ようになります (N4) → ～ようになる (N3):** the same pattern, for a change in ability or state.
-- **～ことにします (N4) ↔ ～ことになる (N3):** ことにする is your own decision; ことになる is an outcome decided by circumstances or by someone else.
+- **～ことにします (N4) ↔ ～ことになる (N3):** ことにする is one's own decision; ことになる is an outcome decided by circumstances or by someone else.
 - **～のに (N4, N3) ↔ ～くせに (N3):** both mean "even though", but くせに carries contempt or blame and sounds harsher.
 - **～ために (N4, N3) ↔ ～ように (N3):** ために follows a volitional verb and keeps the same subject in both clauses; ように follows a non-volitional verb, the potential form or the negative.
 - **～ようです (N4) → ～ようだ (N3):** "it seems" based on the situation; N3 adds the simile use (まるで～のようだ).
 - **～ほど～ない (N4) → ～ほど (N3):** N4 only has "not as ～ as"; N3 adds "to the extent of ～".
-- **あげます・もらいます・くれます (N5) → ～てあげます・～てもらいます・～てくれます (N4):** first get clear which way the thing moves, then apply the same direction to doing favours.
+- **あげます・もらいます・くれます (N5) → ～てあげます・～てもらいます・～てくれます (N4):** the direction the thing moves decides the verb, and the same direction carries over to doing favours.
 - **～ので (N4) ↔ ～おかげで・～せいで (N3):** ので is a neutral reason; おかげで goes with good results and せいで with bad ones.
 
-In the last few days, go through each level's tables once and turn back to your notes for anything you are unsure of. Good luck in the exam!
+Over the next few days I will go through each level's tables once and turn back to my notes for anything I am unsure of. Here's hoping the exam goes well!

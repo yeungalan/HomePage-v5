@@ -12,7 +12,10 @@ import { HEADER_MENU_CONFIG } from '@/data/navigation';
  *   Posts → Projects → Friends → Architecture, wrapping around).
  * - Any key press switches into "keyboard mode": every visible button and link
  *   gets a small hint badge on its right edge. Typing that hint clicks it.
- *   Section links always use their number (1–7); everything else gets letters.
+ *   Section links use their number (1–7); everything else gets letters. Each
+ *   number goes to one link only, so when a page links to a section more than
+ *   once (the header and the footer), the header's link takes the number and
+ *   the others get letters.
  * - Letters are handed out once per page, over every control on it in page
  *   order, not just the ones on screen. So a control keeps its letter however
  *   far you scroll, and coming back to the page gives the same letters again.
@@ -42,6 +45,9 @@ const CLICKABLE_SELECTOR = [
   '[role="menuitem"]',
   'summary',
 ].join(',');
+
+/** The site's navigation menus (header, mobile drawer); their links hold the section numbers. */
+const MENU_SELECTOR = '[data-keyboard-nav-menu]';
 
 /** How far the mouse must travel before we assume the user went back to it. */
 const MOUSE_EXIT_DISTANCE = 8;
@@ -181,8 +187,31 @@ const assignLetters = (labels: Labels, controls: HTMLElement[]) => {
   labels.byElement = new Map(controls.map((el, i) => [el, labels.pool[i]]));
 };
 
+interface Control {
+  el: HTMLElement;
+  rect: DOMRect;
+  section?: string;
+}
+
+/**
+ * The link that shows each section's number, so no number appears twice: the
+ * one in a site menu if there is one, else the first in page order. Picked
+ * over the whole page, like the letters, so it doesn't move while scrolling.
+ */
+const numberHolders = (controls: Control[]) => {
+  const holders = new Map<string, HTMLElement>();
+  for (const inMenuOnly of [true, false]) {
+    for (const { el, section } of controls) {
+      if (!section || holders.has(section)) continue;
+      if (inMenuOnly && !el.closest(MENU_SELECTOR)) continue;
+      holders.set(section, el);
+    }
+  }
+  return new Map([...holders].map(([section, el]) => [el, String(SECTIONS.indexOf(section) + 1)]));
+};
+
 const collectHints = (labels: Labels): Hint[] => {
-  const found: { el: HTMLElement; rect: DOMRect; section?: string }[] = [];
+  const found: Control[] = [];
   document.querySelectorAll<HTMLElement>(CLICKABLE_SELECTOR).forEach((el) => {
     if (el.closest('[data-keyboard-nav-overlay]')) return;
     if (el.getAttribute('href') === '#') return;
@@ -196,10 +225,11 @@ const collectHints = (labels: Labels): Hint[] => {
     found.push({ el, rect, section: sectionPathOf(el) });
   });
 
-  assignLetters(labels, found.filter((f) => !f.section).map((f) => f.el));
+  const numbers = numberHolders(found);
+  assignLetters(labels, found.filter((f) => !numbers.has(f.el)).map((f) => f.el));
 
-  return found.flatMap(({ el, rect, section }) => {
-    const label = section ? String(SECTIONS.indexOf(section) + 1) : labels.byElement.get(el);
+  return found.flatMap(({ el, rect }) => {
+    const label = numbers.get(el) ?? labels.byElement.get(el);
     if (!label || !isOnScreen(el, rect)) return [];
     return [{ el, label, ...anchorOf(rect) }];
   });

@@ -169,6 +169,36 @@ describe('Keyboard navigation', () => {
     })
   })
 
+  it('never shows the same hint twice while scrolling', () => {
+    // The home page links to Posts and Friends from the header, its quick
+    // links and its footer; every one of them used to show the section number.
+    visitReady('/')
+    showHints()
+    cy.wait(800)
+    cy.document().then((doc) => {
+      const bottom = doc.documentElement.scrollHeight
+      for (let y = 0; y <= bottom; y += 200) {
+        cy.window().then((win) => win.scrollTo(0, y))
+        cy.wait(150)
+        cy.get(HINTS).should(($badges) => {
+          const labels = [...$badges].map((b) => b.textContent ?? '')
+          const repeated = labels.filter((label, i) => labels.indexOf(label) !== i)
+          expect(repeated, `hints shown twice at scroll ${y}`).to.deep.equal([])
+        })
+      }
+    })
+    // The header link keeps the number; the quick link to Posts gets a letter.
+    cy.get('nav a[href="/posts"]').filter(':visible').first().then(($a) => {
+      hintFor($a).should('have.text', '4')
+    })
+    cy.get('a[href="/posts"]').not('nav a').first().as('quickLink')
+    // Scroll it to mid-screen, clear of the fixed header.
+    cy.get('@quickLink').scrollIntoView({ offset: { top: -300, left: 0 } })
+    cy.get<HTMLElement>('@quickLink').then(($a) => {
+      hintFor($a).invoke('text').should('match', /^[a-z]+$/i)
+    })
+  })
+
   it('shows no hints until the keyboard is used', () => {
     visitReady('/')
     cy.get('[data-keyboard-nav-overlay]').should('not.exist')

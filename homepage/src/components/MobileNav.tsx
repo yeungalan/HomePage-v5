@@ -99,6 +99,7 @@ export function MobileNav({ menuConfig, forceDarkMode = false }: MobileNavProps)
                 {/* Menu Content */}
                 <Dialog.Content asChild>
                   <motion.div
+                    data-keyboard-nav-menu
                     initial={{ y: "100%" }}
                     animate={{ y: 0 }}
                     exit={{ y: "100%" }}

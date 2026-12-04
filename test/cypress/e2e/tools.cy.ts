@@ -22,7 +22,8 @@
  *    English place names), Space, numbers and arrows to pick, Shift for
  *    English, learned words, and Copy.
  *  - The unit converter converts both ways, reads sums and "5 ft to cm", lists
- *    every unit and remembers the choice.
+ *    every unit and remembers the choice; its extras convert mAh to Wh at a
+ *    voltage (with the airline limits), watts to amps and cups to grams.
  *  - The time zone converter shows a moment in every place, moves it with the
  *    keyboard and typed times, adds places, suggests a time to meet, lists the
  *    differences and the day hour by hour, and opens shared links.
@@ -480,6 +481,73 @@ describe('Small tools', () => {
     cy.contains('[role=radio]', 'Area').should('have.attr', 'aria-checked', 'true')
     unit('from').should('have.value', 'tsubo')
     box('From').should('have.value', '5')
+  })
+
+  it('converts with the extras: mAh to Wh at a voltage with airline limits, watts to amps, cups to grams', () => {
+    visitHydrated('/projects/tools/unit-converter', {
+      onBeforeLoad(win) {
+        win.localStorage.removeItem('tools.units.v1')
+      },
+    })
+    const box = (side: 'From' | 'To') => cy.contains('label', new RegExp(`^${side}$`)).parent().find('input')
+    const unit = (side: 'from' | 'to') => cy.get(`select[aria-label="Unit to convert ${side}"]`)
+    const condition = () => cy.get('[data-testid=units-condition]')
+    const rule = (name: string) => cy.get(`[data-testid=flight-rules] [data-rule=${name}]`)
+
+    // A 10,000 mAh power bank at its 3.7 V cell voltage holds 37 Wh: fine to fly.
+    cy.contains('[role=radio]', 'Battery').click()
+    unit('from').should('have.value', 'mah')
+    unit('to').should('have.value', 'wh')
+    box('From').type('{selectall}10000')
+    box('To').should('have.value', '37')
+    condition().find('select').should('have.value', 'liion')
+    rule('ok').should('have.attr', 'data-active', 'true')
+    cy.contains('This battery holds 37 Wh.').should('be.visible')
+
+    // At USB's 5 V it would be 50 Wh; a typed voltage shows as Custom.
+    condition().find('select').select('usb')
+    box('To').should('have.value', '50')
+    condition().find('input').type('{selectall}10')
+    box('To').should('have.value', '100')
+    condition().find('select').should('have.value', 'custom')
+    rule('ok').should('have.attr', 'data-active', 'true')
+
+    // 30,000 mAh at 3.7 V is 111 Wh: only with the airline's approval.
+    condition().find('select').select('liion')
+    box('From').type('{selectall}30000')
+    box('To').should('have.value', '111')
+    rule('approval').should('have.attr', 'data-active', 'true')
+    rule('ok').should('not.have.attr', 'data-active')
+
+    // mAh to Ah doesn't depend on the voltage.
+    unit('to').select('ah')
+    box('To').should('have.value', '30')
+    cy.get('[data-testid=condition-unused]').should('be.visible')
+
+    // A 1,200 W hair dryer on Japan's 100 V mains draws 12 A.
+    cy.contains('[role=radio]', 'Watts and amps').click()
+    cy.get('[data-testid=flight-rules]').should('not.exist')
+    condition().find('select').select('jp')
+    box('From').type('{selectall}1200')
+    box('To').should('have.value', '12')
+
+    // The search box reaches the extras: a US cup of flour in grams.
+    cy.get('input[aria-label="Search units"]').type('1 cup to g')
+    cy.get('[role=listbox] [role=option]').first().should('contain.text', '125.39177').and('contain.text', 'Cooking')
+    cy.get('input[aria-label="Search units"]').type('{enter}')
+    cy.contains('[role=radio]', 'Cooking').should('have.attr', 'aria-checked', 'true')
+    unit('from').should('have.value', 'cup-us')
+    unit('to').should('have.value', 'g')
+    box('To').should('have.value', '125.39177')
+    condition().find('select').select('water')
+    box('To').should('have.value', '236.58824')
+
+    // The ingredient and the voltage are remembered.
+    cy.reload()
+    cy.contains('[role=radio]', 'Cooking').should('have.attr', 'aria-checked', 'true')
+    condition().find('select').should('have.value', 'water')
+    cy.contains('[role=radio]', 'Watts and amps').click()
+    condition().find('select').should('have.value', 'jp')
   })
 
   it('converts a moment between time zones, by dragging, keys and typed times', () => {

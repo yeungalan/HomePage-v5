@@ -189,7 +189,8 @@ const TOOL_DETAILS: Record<string, string[]> = {
     'The dictionary (about 27,000 characters and 110,000 words) comes from Rime Cantonese by CanCLID (CC BY 4.0). Word frequencies mix its frequency list with the Hong Kong Cantonese Corpus (HKCanCor, CC BY 4.0, spoken) and the Cantonese-Traditional Chinese Parallel Corpus (CTCPC, CC0, written colloquial), which also give the word pairs. Station names are MTR open data; street names are © OpenStreetMap contributors (ODbL). The files are fetched once, about 1.2 MB compressed. Everything runs in the browser and the text is not stored.',
   ],
   'unit-converter': [
-    `Converts between ${ALL_UNITS.length} units in ${CATEGORIES.length} categories: length, area, volume, weight, temperature, speed, time, data size, data rate, pressure, energy, power, angle and fuel economy. In each category the units are grouped as metric, imperial and US, Hong Kong, Chinese and Japanese, and other.`,
+    `Converts between ${ALL_UNITS.length} units in ${CATEGORIES.length} categories: length, area, volume, weight, temperature, speed, time, data size, data rate, pressure, energy, power, angle and fuel economy, plus four extras. In each of the first 14 the units are grouped as metric, imperial and US, Hong Kong, Chinese and Japanese, and other.`,
+    'The extras convert between kinds of quantity that need one more number, picked from typical values or typed: battery charge to energy at a voltage (mAh to Wh: Wh = mAh × V ÷ 1000), power to current at a voltage (W = V × A), cooking volumes to weights at an ingredient\'s density (g = mL × density) and pixels to print sizes at a resolution (px = in × dpi). For batteries it also says whether one can fly under IATA\'s limits for lithium-ion batteries: up to 100 Wh in cabin baggage, 100 to 160 Wh only with the airline\'s approval, nothing larger; spare batteries and power banks never in checked bags.',
     'Type in either box, a number or a sum (5*12, 1/3, (2+3)^2; full-width digits work too), and the other box shows the conversion. Every unit of the category is listed with the value, to copy or to pick as the unit to convert to; feet and inches, stone and pounds, and pounds and ounces are also shown combined. A button swaps the two units.',
     'The search box finds a unit by its symbol, name or a common spelling in any category (mph, 坪, catty), or reads a whole conversion such as "5 ft to cm", "100 km/h in mph" or "3.5 坪 m2".',
     'Results are shown to 4, 6, 8 or 12 significant digits; whole numbers keep all their digits and very large or small values use an exponent. Factors are exact where a definition exists (the international yard and pound, US and imperial gallons, the Hong Kong catty and chek, the Japanese shaku of 10/33 m); temperatures convert with their offsets, and litres per 100 km as the inverse of km/L.',
@@ -197,6 +198,13 @@ const TOOL_DETAILS: Record<string, string[]> = {
     ...CATEGORIES.map(
       (category) =>
         `${t(`tools.units.cat.${category.id}`)}: ${category.units.map((unit) => `${t(`tools.units.unit.${unit.id}`)} (${unit.symbol})`).join(', ')}.`,
+    ),
+    ...CATEGORIES.flatMap(({ id, condition }) =>
+      condition
+        ? [
+            `${t(`tools.units.cat.${id}`)}, ${t(`tools.units.presetLabel.${id}`).toLowerCase()}: ${condition.presets.map((preset) => `${t(`tools.units.presets.${preset.id}`)} (${preset.value} ${condition.symbol})`).join(', ')}.`,
+          ]
+        : [],
     ),
   ],
   'time-zone-converter': [

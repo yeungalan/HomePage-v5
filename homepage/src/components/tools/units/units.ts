@@ -8,6 +8,12 @@
  * Factors are exact by definition unless noted (the international yard and
  * pound of 1959, US and imperial gallons, the Hong Kong catty and chek of the
  * Weights and Measures Ordinance, the Japanese shaku of 1891 at 10/33 m).
+ *
+ * The extras at the end convert between kinds of quantity that need one more
+ * number, their condition: charge to energy at a voltage (mAh to Wh), current
+ * to power at a voltage (A to W), volume to weight at a density (cups to
+ * grams) and pixels to length at a resolution (px to cm). Their `scaled` units
+ * are multiplied by the condition on the way to the base unit.
  */
 
 export type CategoryId =
@@ -25,9 +31,25 @@ export type CategoryId =
   | 'power'
   | 'angle'
   | 'fuel'
+  | 'battery'
+  | 'current'
+  | 'cooking'
+  | 'pixels'
 
-/** Where a unit is listed: units of a system are grouped together in the menus. */
-export type UnitGroup = 'metric' | 'imperial' | 'asian' | 'other'
+/** Where a unit is listed: units of a system (or, in the extras, of a kind) are grouped together in the menus. */
+export type UnitGroup =
+  | 'metric'
+  | 'imperial'
+  | 'asian'
+  | 'other'
+  | 'charge'
+  | 'energy'
+  | 'power'
+  | 'current'
+  | 'volume'
+  | 'weight'
+  | 'screen'
+  | 'print'
 
 export interface Unit {
   id: string
@@ -40,12 +62,24 @@ export interface Unit {
   fromBase?: (value: number) => number
   /** Other spellings people type in the search box (lower case). */
   aliases?: string[]
+  /** Its factor is multiplied by the category's condition (volts, grams per millilitre, dots per inch). */
+  scaled?: boolean
+}
+
+/** The one more number an extra category needs, with typical values to pick from. */
+export interface Condition {
+  id: 'voltage' | 'density' | 'resolution'
+  symbol: string
+  default: number
+  /** Names live in the i18n catalogues under `tools.units.presets.<id>`. */
+  presets: { id: string; value: number }[]
 }
 
 export interface Category {
   id: CategoryId
   icon: string
   units: Unit[]
+  condition?: Condition
 }
 
 const linear = (id: string, symbol: string, factor: number, group: UnitGroup, aliases?: string[]): Unit => ({
@@ -54,6 +88,11 @@ const linear = (id: string, symbol: string, factor: number, group: UnitGroup, al
   factor,
   group,
   aliases,
+})
+
+const scaled = (id: string, symbol: string, factor: number, group: UnitGroup, aliases?: string[]): Unit => ({
+  ...linear(id, symbol, factor, group, aliases),
+  scaled: true,
 })
 
 const HK_CHEK = 0.371475
@@ -322,6 +361,128 @@ export const CATEGORIES: Category[] = [
       { id: 'mpg-uk', symbol: 'mpg (UK)', group: 'imperial', factor: MILE / 1000 / UK_GALLON, aliases: ['uk mpg', 'imperial mpg'] },
     ],
   },
+  // Extras: conversions that need one more number.
+  {
+    // Base: watt-hours. Charge times voltage is energy.
+    id: 'battery',
+    icon: 'mingcute:battery-charging-line',
+    condition: {
+      id: 'voltage',
+      symbol: 'V',
+      default: 3.7,
+      presets: [
+        { id: 'nimh', value: 1.2 },
+        { id: 'lifepo4', value: 3.2 },
+        { id: 'liion', value: 3.7 },
+        { id: 'liionHv', value: 3.85 },
+        { id: 'usb', value: 5 },
+        { id: 'twoCell', value: 7.4 },
+        { id: 'car', value: 12 },
+      ],
+    },
+    units: [
+      scaled('mah', 'mAh', 1e-3, 'charge', ['milliamp hour', 'milliampere hour', 'milliampere-hour', '毫安時', '毫安']),
+      scaled('ah', 'Ah', 1, 'charge', ['amp hour', 'ampere hour', 'ampere-hour', '安時']),
+      linear('mwh', 'mWh', 1e-3, 'energy', ['milliwatt hour', 'milliwatt-hour']),
+      linear('wh', 'Wh', 1, 'energy', ['watt hour', 'watt-hour']),
+      linear('kwh', 'kWh', 1e3, 'energy', ['kilowatt hour', 'kilowatt-hour', '度']),
+      linear('j', 'J', 1 / 3600, 'energy', ['joule', 'joules']),
+    ],
+  },
+  {
+    // Base: watts. Current times voltage is power (for alternating current,
+    // with a power factor of 1).
+    id: 'current',
+    icon: 'mingcute:plugin-line',
+    condition: {
+      id: 'voltage',
+      symbol: 'V',
+      default: 230,
+      presets: [
+        { id: 'jp', value: 100 },
+        { id: 'tw', value: 110 },
+        { id: 'us', value: 120 },
+        { id: 'hk', value: 220 },
+        { id: 'eu', value: 230 },
+        { id: 'usb', value: 5 },
+        { id: 'car', value: 12 },
+      ],
+    },
+    units: [
+      linear('w', 'W', 1, 'power', ['watt', 'watts']),
+      linear('kw', 'kW', 1e3, 'power', ['kilowatt', 'kilowatts']),
+      scaled('a', 'A', 1, 'current', ['amp', 'amps', 'ampere', 'amperes', '安培']),
+      scaled('ma', 'mA', 1e-3, 'current', ['milliamp', 'milliamps', 'milliampere', '毫安']),
+    ],
+  },
+  {
+    // Base: grams. Volume times density is weight. Densities are typical
+    // values, mostly from the gram weights in Japanese and American cooking
+    // tables (a cup of flour spooned in, 1 gō of rice at 150 g).
+    id: 'cooking',
+    icon: 'mingcute:bowl-line',
+    condition: {
+      id: 'density',
+      symbol: 'g/mL',
+      default: 0.53,
+      presets: [
+        { id: 'water', value: 1 },
+        { id: 'milk', value: 1.03 },
+        { id: 'oil', value: 0.92 },
+        { id: 'butter', value: 0.96 },
+        { id: 'honey', value: 1.42 },
+        { id: 'soy', value: 1.2 },
+        { id: 'flour', value: 0.53 },
+        { id: 'sugar', value: 0.85 },
+        { id: 'brownSugar', value: 0.9 },
+        { id: 'icingSugar', value: 0.5 },
+        { id: 'rice', value: 0.83 },
+        { id: 'salt', value: 1.2 },
+      ],
+    },
+    units: [
+      scaled('ml', 'mL', 1, 'volume', ['ml', 'cc', 'milliliter', 'millilitre']),
+      scaled('l', 'L', 1e3, 'volume', ['l', 'liter', 'litre']),
+      scaled('tsp-metric', 'tsp', 5, 'volume', ['teaspoon', '小さじ', '茶匙']),
+      scaled('tbsp-metric', 'tbsp', 15, 'volume', ['tablespoon', '大さじ', '湯匙']),
+      scaled('cup-metric', 'cup', 250, 'volume', ['metric cup']),
+      scaled('tsp-us', 'tsp', (US_GALLON / 768) * 1e3, 'volume', ['us teaspoon']),
+      scaled('tbsp-us', 'tbsp', (US_GALLON / 256) * 1e3, 'volume', ['us tablespoon']),
+      scaled('floz-us', 'fl oz', (US_GALLON / 128) * 1e3, 'volume', ['floz', 'fluid ounce']),
+      scaled('cup-us', 'cup', (US_GALLON / 16) * 1e3, 'volume', ['cup', 'cups', 'us cup']),
+      scaled('cup-jp', 'cup', 200, 'volume', ['japanese cup', 'カップ']),
+      scaled('go', '合', (JP_SHO / 10) * 1e3, 'volume', ['go', 'gou']),
+      linear('g', 'g', 1, 'weight', ['gram', 'grams']),
+      linear('kg', 'kg', 1e3, 'weight', ['kilo', 'kilogram']),
+      linear('oz', 'oz', 28.349523125, 'weight', ['ounce', 'ounces']),
+      linear('lb', 'lb', 453.59237, 'weight', ['lbs', 'pound', 'pounds']),
+      linear('hk-tael', '兩', (HK_CATTY / 16) * 1e3, 'weight', ['tael', 'taels', 'leung']),
+      linear('hk-catty', '斤', HK_CATTY * 1e3, 'weight', ['catty', 'catties', 'gan']),
+    ],
+  },
+  {
+    // Base: pixels. Length times resolution is pixels.
+    id: 'pixels',
+    icon: 'mingcute:print-line',
+    condition: {
+      id: 'resolution',
+      symbol: 'dpi',
+      default: 300,
+      presets: [
+        { id: 'screen72', value: 72 },
+        { id: 'css96', value: 96 },
+        { id: 'print150', value: 150 },
+        { id: 'print300', value: 300 },
+      ],
+    },
+    units: [
+      linear('px', 'px', 1, 'screen', ['pixel', 'pixels', '像素', 'ピクセル']),
+      scaled('pt', 'pt', 1 / 72, 'print', ['point', 'points', 'pt (type)']),
+      scaled('mm', 'mm', 1 / 25.4, 'print', ['millimeter', 'millimetre']),
+      scaled('cm', 'cm', 1 / 2.54, 'print', ['centimeter', 'centimetre']),
+      scaled('in', 'in', 1, 'print', ['inch', 'inches', '"']),
+    ],
+  },
 ]
 
 export const getCategory = (id: string) => CATEGORIES.find((category) => category.id === id)
@@ -331,21 +492,53 @@ export const getUnit = (category: Category, id: string) => category.units.find((
 /** Every unit with its category, for search. */
 export const ALL_UNITS = CATEGORIES.flatMap((category) => category.units.map((unit) => ({ category, unit })))
 
-export const GROUP_ORDER: UnitGroup[] = ['metric', 'imperial', 'asian', 'other']
+export const GROUP_ORDER: UnitGroup[] = [
+  'metric',
+  'imperial',
+  'asian',
+  'other',
+  'charge',
+  'energy',
+  'power',
+  'current',
+  'volume',
+  'weight',
+  'screen',
+  'print',
+]
 
-export const toBase = (unit: Unit, value: number) => (unit.toBase ? unit.toBase(value) : value * (unit.factor ?? 1))
+/** Base units per one `unit`, given the category's condition (ignored by units that aren't scaled). */
+const factorOf = (unit: Unit, condition: number) => (unit.factor ?? 1) * (unit.scaled ? condition : 1)
 
-export const fromBase = (unit: Unit, value: number) => (unit.fromBase ? unit.fromBase(value) : value / (unit.factor ?? 1))
+export const toBase = (unit: Unit, value: number, condition = 1) =>
+  unit.toBase ? unit.toBase(value) : value * factorOf(unit, condition)
+
+export const fromBase = (unit: Unit, value: number, condition = 1) =>
+  unit.fromBase ? unit.fromBase(value) : value / factorOf(unit, condition)
 
 /**
- * `value` in `from` expressed in `to`. Factors are divided in one step (not
- * through the base unit) so that, for example, 12 in is exactly 1 ft.
+ * `value` in `from` expressed in `to`, at the category's condition if it has
+ * one. Factors are divided in one step (not through the base unit) so that,
+ * for example, 12 in is exactly 1 ft.
  */
-export const convert = (value: number, from: Unit, to: Unit) => {
+export const convert = (value: number, from: Unit, to: Unit, condition = 1) => {
   if (from === to) return value
-  if (!from.toBase && !to.fromBase) return (value * (from.factor ?? 1)) / (to.factor ?? 1)
-  return fromBase(to, toBase(from, value))
+  if (!from.toBase && !to.fromBase) return (value * factorOf(from, condition)) / factorOf(to, condition)
+  return fromBase(to, toBase(from, value, condition), condition)
 }
+
+/** Voltages that suit a language better than the default: Hong Kong's mains are 220 V, Japan's 100 V. */
+export const LOCALE_CONDITIONS: Record<string, Partial<Record<CategoryId, number>>> = {
+  'zh-HK': { current: 220 },
+  'ja-JP': { current: 100 },
+}
+
+/**
+ * What IATA's guidance for passengers allows for a lithium-ion battery of
+ * this many watt-hours: up to 100 Wh freely, up to 160 Wh with the airline's
+ * approval, nothing larger.
+ */
+export const flightRule = (wh: number): 'ok' | 'approval' | 'no' => (wh <= 100 ? 'ok' : wh <= 160 ? 'approval' : 'no')
 
 /** Starting pair of units per category (the converter remembers the visitor's own). */
 export const DEFAULT_PAIRS: Record<CategoryId, [string, string]> = {
@@ -363,12 +556,16 @@ export const DEFAULT_PAIRS: Record<CategoryId, [string, string]> = {
   power: ['kw', 'hp'],
   angle: ['deg', 'rad'],
   fuel: ['l100', 'mpg-us'],
+  battery: ['mah', 'wh'],
+  current: ['w', 'a'],
+  cooking: ['cup-us', 'g'],
+  pixels: ['px', 'cm'],
 }
 
 /** Pairs that suit a language better than the defaults: Hong Kong flats in square feet and catties at the market, Japanese flats in tsubo. */
 export const LOCALE_PAIRS: Record<string, Partial<Record<CategoryId, [string, string]>>> = {
   'zh-HK': { area: ['ft2', 'm2'], mass: ['kg', 'hk-catty'] },
-  'ja-JP': { area: ['m2', 'tsubo'], fuel: ['kml', 'l100'] },
+  'ja-JP': { area: ['m2', 'tsubo'], fuel: ['kml', 'l100'], cooking: ['tbsp-metric', 'g'] },
 }
 
 // ---------------------------------------------------------------------------
@@ -510,16 +707,27 @@ export interface UnitMatch {
 /** The local units a language means by an ambiguous character: 斤 is a Hong Kong catty in Hong Kong and a kin in Japan. */
 export const LOCAL_UNIT_PREFIX: Record<string, string> = { 'zh-HK': 'hk-', 'ja-JP': 'jp-' }
 
+/** Units of the regular categories; the extras repeat some of them (g, W, cm), which search lists only once. */
+const REGULAR_UNIT_IDS = new Set(CATEGORIES.filter((category) => !category.condition).flatMap((category) => category.units.map((unit) => unit.id)))
+
 /**
  * Units whose symbol, name or alias match the text, best first. `names`
  * gives a unit's names in the page's language; `prefer` is the id prefix of
- * the units that win a tie (see LOCAL_UNIT_PREFIX).
+ * the units that win a tie (see LOCAL_UNIT_PREFIX). The extras' copies of
+ * regular units are left out unless `everyCopy` is set.
  */
-export const searchUnits = (query: string, names: (unit: Unit) => string[], prefer = '', limit = 8): UnitMatch[] => {
+export const searchUnits = (
+  query: string,
+  names: (unit: Unit) => string[],
+  prefer = '',
+  limit = 8,
+  everyCopy = false,
+): UnitMatch[] => {
   const q = normalize(query)
   if (!q) return []
   const matches: UnitMatch[] = []
   for (const { category, unit } of ALL_UNITS) {
+    if (!everyCopy && category.condition && REGULAR_UNIT_IDS.has(unit.id)) continue
     let score = 0
     if (unit.symbol === query.trim()) score = 100
     const keys = [unit.symbol, unit.id, ...(unit.aliases ?? []), ...names(unit)].map(normalize)
@@ -529,6 +737,8 @@ export const searchUnits = (query: string, names: (unit: Unit) => string[], pref
       else if (key.startsWith(q)) score = Math.max(score, 60 - Math.min(20, key.length - q.length))
       else if (q.length >= 2 && key.includes(q)) score = Math.max(score, 30)
     }
+    // Several units can share a symbol (cup); the one that is also called by it wins (the US cup).
+    if (score === 100 && unit.aliases?.some((alias) => normalize(alias) === q)) score += 0.5
     if (score && prefer && unit.id.startsWith(prefer)) score += 1
     if (score) matches.push({ category, unit, score })
   }
@@ -538,6 +748,7 @@ export const searchUnits = (query: string, names: (unit: Unit) => string[], pref
 /**
  * Reads "5 ft to cm", "5ft in cm", "100 km/h", "3.5 坪 m2": a value and a
  * unit, optionally followed by the unit to convert to (of the same kind).
+ * A pair that only an extra holds goes there: "10000 mAh to Wh", "1 cup to g".
  */
 export const parseQuery = (query: string, names: (unit: Unit) => string[], prefer = '') => {
   const text = query.normalize('NFKC').trim()
@@ -546,28 +757,29 @@ export const parseQuery = (query: string, names: (unit: Unit) => string[], prefe
   const value = evaluate(match[1])
   if (value === null) return null
   const rest = match[2].trim()
-  // Try every split of the rest into "<unit> [to|in|=|→] <unit>", longest source unit first.
-  const separators = /^(.+?)\s*(?:\s(?:to|in|into|as)\s|→|->|=|>|轉|换|換|に|を)\s*(.+)$/i
-  const best = (part: string, category?: Category) =>
-    searchUnits(part, names, prefer, 30).find(
-      (found) => found.score >= 90 && (!category || found.category === category),
-    )
-  const split = separators.exec(rest)
-  if (split) {
-    const from = best(split[1])
-    if (from) {
-      const to = best(split[2], from.category)
+  // Units the text names outright, regular categories first.
+  const candidates = (part: string) => searchUnits(part, names, prefer, 60, true).filter((found) => found.score >= 90)
+  // The first source unit whose category also has the target unit.
+  const pair = (source: string, target: string) => {
+    const targets = candidates(target)
+    for (const from of targets.length ? candidates(source) : []) {
+      const to = targets.find((found) => found.category === from.category)
       if (to) return { value, category: from.category, from: from.unit, to: to.unit }
     }
+    return null
   }
-  const from = best(rest)
+  // Try every split of the rest into "<unit> [to|in|=|→] <unit>", longest source unit first.
+  const separators = /^(.+?)\s*(?:\s(?:to|in|into|as)\s|→|->|=|>|轉|换|換|に|を)\s*(.+)$/i
+  const split = separators.exec(rest)
+  const found = split && pair(split[1], split[2])
+  if (found) return found
+  const from = candidates(rest)[0]
   if (from) return { value, category: from.category, from: from.unit, to: null }
   // "5 ft cm": no separator.
   const words = rest.split(' ')
   for (let i = words.length - 1; i > 0; i--) {
-    const source = best(words.slice(0, i).join(' '))
-    const target = source && best(words.slice(i).join(' '), source.category)
-    if (source && target) return { value, category: source.category, from: source.unit, to: target.unit }
+    const result = pair(words.slice(0, i).join(' '), words.slice(i).join(' '))
+    if (result) return result
   }
   return null
 }

@@ -2,7 +2,7 @@
 
 import { Icon } from '@/components/Icon'
 import type { ReactNode } from 'react'
-import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import { Fragment, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { useI18n, useTranslation } from '@/i18n'
 import { clsxm } from '@/lib/helper'
 import { Segmented, ToolPanel } from '../ui'
@@ -12,9 +12,11 @@ import {
   DEFAULT_PAIRS,
   GROUP_ORDER,
   LOCAL_UNIT_PREFIX,
+  LOCALE_CONDITIONS,
   LOCALE_PAIRS,
   convert,
   evaluate,
+  flightRule,
   formatValue,
   fromBase,
   getCategory,
@@ -25,14 +27,17 @@ import {
   toBase,
   type Category,
   type CategoryId,
+  type Condition,
   type Unit,
 } from './units'
 
 /**
  * Unit converter: two boxes, either of which can be typed in (numbers or
  * sums), the value in every unit of the category below, and a search box that
- * finds a unit or reads "5 ft to cm". The category, units, value and
- * precision are remembered in the browser.
+ * finds a unit or reads "5 ft to cm". The extras (mAh to Wh, watts to amps,
+ * cups to grams, pixels to centimetres) take one more number, picked from
+ * typical values or typed. The category, units, value, precision and those
+ * numbers are remembered in the browser.
  */
 
 const STORAGE_KEY = 'tools.units.v1'
@@ -48,6 +53,8 @@ interface State {
   side: Side
   text: string
   digits: number
+  /** The extras' voltage, density or resolution, where the visitor changed it. */
+  conditions: Partial<Record<CategoryId, number>>
 }
 
 const initialState = (locale: string): State => ({
@@ -56,6 +63,7 @@ const initialState = (locale: string): State => ({
   side: 'from',
   text: '1',
   digits: 8,
+  conditions: {},
 })
 
 const loadState = (fallback: State): State => {
@@ -69,16 +77,33 @@ const loadState = (fallback: State): State => {
         pairs[category.id] = [pair[0], pair[1]]
       }
     }
+    const conditions: State['conditions'] = {}
+    for (const category of CATEGORIES) {
+      const value = saved.conditions?.[category.id]
+      if (category.condition && typeof value === 'number' && Number.isFinite(value) && value > 0) conditions[category.id] = value
+    }
     return {
       category: getCategory(saved.category) ? saved.category : fallback.category,
       pairs,
       side: saved.side === 'to' ? 'to' : 'from',
       text: typeof saved.text === 'string' ? saved.text.slice(0, 100) : fallback.text,
       digits: DIGIT_OPTIONS.includes(saved.digits) ? saved.digits : fallback.digits,
+      conditions,
     }
   } catch {
     return fallback
   }
+}
+
+/** A footnote under the list of units, by category. */
+const NOTES: Partial<Record<CategoryId, string>> = {
+  area: 'noteJo',
+  fuel: 'noteFuel',
+  time: 'noteTime',
+  battery: 'noteBattery',
+  current: 'noteCurrent',
+  cooking: 'noteCooking',
+  pixels: 'notePixels',
 }
 
 const INPUT_CLASS =
@@ -117,11 +142,15 @@ export const UnitConverter = () => {
   const [fromId, toId] = state.pairs[category.id]
   const fromUnit = getUnit(category, fromId) ?? category.units[0]
   const toUnit = getUnit(category, toId) ?? category.units[1]
+  // The extras' voltage, density or resolution; 1 (unused) elsewhere.
+  const conditionOf = (entry: Category) =>
+    entry.condition ? (state.conditions[entry.id] ?? LOCALE_CONDITIONS[locale]?.[entry.id] ?? entry.condition.default) : 1
+  const condition = conditionOf(category)
 
   const typed = evaluate(state.text)
-  const fromValue = typed === null ? null : state.side === 'from' ? typed : convert(typed, toUnit, fromUnit)
-  const toValue = typed === null ? null : state.side === 'to' ? typed : convert(typed, fromUnit, toUnit)
-  const base = fromValue === null ? null : toBase(fromUnit, fromValue)
+  const fromValue = typed === null ? null : state.side === 'from' ? typed : convert(typed, toUnit, fromUnit, condition)
+  const toValue = typed === null ? null : state.side === 'to' ? typed : convert(typed, fromUnit, toUnit, condition)
+  const base = fromValue === null ? null : toBase(fromUnit, fromValue, condition)
   const format = (value: number, grouping = true) => formatValue(value, state.digits, locale, grouping)
 
   const update = (change: Partial<State>) => setState((current) => ({ ...current, ...change }))
@@ -230,28 +259,37 @@ export const UnitConverter = () => {
               }))
             }
             currentPair={(found) => state.pairs[found.id]}
+            conditionOf={conditionOf}
           />
 
           <div role="radiogroup" aria-label={t('tools.units.category')} className="flex flex-wrap gap-1.5">
-            {CATEGORIES.map((entry) => {
+            {CATEGORIES.map((entry, index) => {
               const active = entry.id === category.id
+              const firstExtra = entry.condition && !CATEGORIES[index - 1]?.condition
               return (
-                <button
-                  key={entry.id}
-                  type="button"
-                  role="radio"
-                  aria-checked={active}
-                  onClick={() => update({ category: entry.id })}
-                  className={clsxm(
-                    'inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-medium transition',
-                    active
-                      ? 'border-accent bg-accent text-white shadow-sm dark:text-zinc-900'
-                      : 'border-gray-200 bg-white text-gray-700 hover:border-gray-300 hover:bg-gray-50 dark:border-zinc-700 dark:bg-zinc-800 dark:text-gray-200 dark:hover:bg-zinc-700',
+                <Fragment key={entry.id}>
+                  {firstExtra && (
+                    <span aria-hidden className="ml-1 flex items-center gap-1.5 self-center text-xs font-medium text-gray-500 dark:text-gray-400">
+                      <span className="h-5 w-px bg-gray-200 dark:bg-zinc-700" />
+                      {t('tools.units.extras')}
+                    </span>
                   )}
-                >
-                  <Icon icon={entry.icon} className="text-base" aria-hidden />
-                  {t(`tools.units.cat.${entry.id}`)}
-                </button>
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={active}
+                    onClick={() => update({ category: entry.id })}
+                    className={clsxm(
+                      'inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-medium transition',
+                      active
+                        ? 'border-accent bg-accent text-white shadow-sm dark:text-zinc-900'
+                        : 'border-gray-200 bg-white text-gray-700 hover:border-gray-300 hover:bg-gray-50 dark:border-zinc-700 dark:bg-zinc-800 dark:text-gray-200 dark:hover:bg-zinc-700',
+                    )}
+                  >
+                    <Icon icon={entry.icon} className="text-base" aria-hidden />
+                    {t(`tools.units.cat.${entry.id}`)}
+                  </button>
+                </Fragment>
               )
             })}
           </div>
@@ -270,13 +308,25 @@ export const UnitConverter = () => {
             {unitBox('to')}
           </div>
 
+          {category.condition && (
+            <ConditionField
+              key={category.id}
+              category={category}
+              condition={category.condition}
+              value={condition}
+              // Between two units of the same kind (mAh and Ah) the number makes no difference.
+              unused={!!fromUnit.scaled === !!toUnit.scaled}
+              onChange={(value) => setState((current) => ({ ...current, conditions: { ...current.conditions, [category.id]: value } }))}
+            />
+          )}
+
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 pt-4 dark:border-zinc-800">
             <p className="flex flex-col gap-0.5 font-mono text-sm text-gray-600 tabular-nums dark:text-gray-400" data-testid="units-formula">
               <span>
-                1 {fromUnit.symbol} = {format(convert(1, fromUnit, toUnit))} {toUnit.symbol}
+                1 {fromUnit.symbol} = {format(convert(1, fromUnit, toUnit, condition))} {toUnit.symbol}
               </span>
               <span>
-                1 {toUnit.symbol} = {format(convert(1, toUnit, fromUnit))} {fromUnit.symbol}
+                1 {toUnit.symbol} = {format(convert(1, toUnit, fromUnit, condition))} {fromUnit.symbol}
               </span>
             </p>
             <div className="flex items-center gap-2">
@@ -294,6 +344,8 @@ export const UnitConverter = () => {
         </div>
       </ToolPanel>
 
+      {category.id === 'battery' && <FlightRules wh={base} format={format} />}
+
       <ToolPanel title={t('tools.units.allUnits', { category: t(`tools.units.cat.${category.id}`) })} icon={category.icon}>
         <div className="flex flex-col gap-5">
           {GROUP_ORDER.map((group) => {
@@ -306,7 +358,7 @@ export const UnitConverter = () => {
                 </h3>
                 <ul className="grid gap-1.5 sm:grid-cols-2">
                   {units.map((unit) => {
-                    const value = base === null ? null : fromBase(unit, base)
+                    const value = base === null ? null : fromBase(unit, base, condition)
                     const text = value === null ? '–' : format(value)
                     const isFrom = unit.id === fromUnit.id
                     const isTo = unit.id === toUnit.id
@@ -377,9 +429,7 @@ export const UnitConverter = () => {
             </section>
           )}
 
-          {category.id === 'area' && <p className="text-xs text-gray-500 dark:text-gray-400">{t('tools.units.noteJo')}</p>}
-          {category.id === 'fuel' && <p className="text-xs text-gray-500 dark:text-gray-400">{t('tools.units.noteFuel')}</p>}
-          {category.id === 'time' && <p className="text-xs text-gray-500 dark:text-gray-400">{t('tools.units.noteTime')}</p>}
+          {NOTES[category.id] && <p className="text-xs text-gray-500 dark:text-gray-400">{t(`tools.units.${NOTES[category.id]}`)}</p>}
         </div>
       </ToolPanel>
     </div>
@@ -397,6 +447,7 @@ const UnitSearch = ({
   onPickUnit,
   onPickQuery,
   currentPair,
+  conditionOf,
 }: {
   names: (unit: Unit) => string[]
   prefer: string
@@ -404,6 +455,7 @@ const UnitSearch = ({
   onPickUnit: (category: Category, unit: Unit) => void
   onPickQuery: (category: Category, from: Unit, to: Unit, value: number) => void
   currentPair: (category: Category) => [string, string]
+  conditionOf: (category: Category) => number
 }) => {
   const t = useTranslation()
   const [query, setQuery] = useState('')
@@ -426,7 +478,7 @@ const UnitSearch = ({
       key: 'query',
       label: (
         <span className="font-mono tabular-nums">
-          {format(value)} {from.symbol} = <strong className="text-accent">{format(convert(value, from, to))}</strong> {to.symbol}
+          {format(value)} {from.symbol} = <strong className="text-accent">{format(convert(value, from, to, conditionOf(category)))}</strong> {to.symbol}
         </span>
       ),
       detail: t(`tools.units.cat.${category.id}`),
@@ -532,5 +584,144 @@ const UnitSearch = ({
         </ul>
       )}
     </div>
+  )
+}
+
+/**
+ * The extras' one more number: a typical value to pick (a battery type, a
+ * country's mains, an ingredient, a print resolution) or one to type.
+ */
+const ConditionField = ({
+  category,
+  condition,
+  value,
+  unused,
+  onChange,
+}: {
+  category: Category
+  condition: Condition
+  value: number
+  unused: boolean
+  onChange: (value: number) => void
+}) => {
+  const t = useTranslation()
+  const { locale } = useI18n()
+  const id = useId()
+  // What is being typed, until the box loses focus; otherwise the value itself.
+  const [draft, setDraft] = useState<string | null>(null)
+  const preset = condition.presets.find((entry) => entry.value === value)
+  const parsed = draft === null ? value : evaluate(draft)
+  const invalid = parsed === null || parsed <= 0
+  const number = (entry: number) => new Intl.NumberFormat(locale, { maximumFractionDigits: 3 }).format(entry)
+
+  return (
+    <div
+      data-testid="units-condition"
+      className="flex flex-col gap-2 rounded-xl border border-gray-200 bg-gray-50/70 p-3 dark:border-zinc-700 dark:bg-zinc-800/40"
+    >
+      <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto]">
+        <div className="flex min-w-0 flex-col gap-1">
+          <label htmlFor={`${id}-preset`} className="text-xs font-medium text-gray-600 dark:text-gray-400">
+            {t(`tools.units.presetLabel.${category.id}`)}
+          </label>
+          <select
+            id={`${id}-preset`}
+            value={preset?.id ?? 'custom'}
+            onChange={(event) => {
+              const picked = condition.presets.find((entry) => entry.id === event.target.value)
+              if (picked) {
+                setDraft(null)
+                onChange(picked.value)
+              }
+            }}
+            className={SELECT_CLASS}
+          >
+            {condition.presets.map((entry) => (
+              <option key={entry.id} value={entry.id}>
+                {t(`tools.units.presets.${entry.id}`)} ({number(entry.value)} {condition.symbol})
+              </option>
+            ))}
+            {!preset && <option value="custom">{t('tools.units.custom')}</option>}
+          </select>
+        </div>
+        <div className="flex flex-col gap-1">
+          <label htmlFor={`${id}-value`} className="text-xs font-medium text-gray-600 dark:text-gray-400">
+            {t(`tools.units.cond.${condition.id}`)}
+          </label>
+          <div className="flex items-center gap-2">
+            <input
+              id={`${id}-value`}
+              type="text"
+              inputMode="decimal"
+              autoComplete="off"
+              spellCheck={false}
+              value={draft ?? String(value)}
+              onChange={(event) => {
+                setDraft(event.target.value)
+                const next = evaluate(event.target.value)
+                if (next !== null && next > 0) onChange(next)
+              }}
+              onFocus={(event) => event.target.select()}
+              onBlur={() => setDraft(null)}
+              aria-invalid={invalid}
+              className="w-28 rounded-lg border border-gray-300 bg-white px-3 py-2 font-mono text-sm tabular-nums text-gray-900 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40 dark:border-zinc-700 dark:bg-zinc-800 dark:text-gray-100"
+            />
+            <span className="text-sm text-gray-500 dark:text-gray-400">{condition.symbol}</span>
+          </div>
+        </div>
+      </div>
+      <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-500 dark:text-gray-400">
+        <span className="font-mono">{t(`tools.units.formula.${category.id}`)}</span>
+        {invalid && <span className="text-red-600 dark:text-red-400">{t('tools.units.conditionInvalid')}</span>}
+        {!invalid && unused && <span data-testid="condition-unused">{t('tools.units.conditionUnused')}</span>}
+      </p>
+    </div>
+  )
+}
+
+const FLIGHT_STYLES = {
+  ok: {
+    icon: 'mingcute:check-circle-line',
+    active: 'border-emerald-300 bg-emerald-50 text-emerald-900 dark:border-emerald-700/70 dark:bg-emerald-950/40 dark:text-emerald-100',
+  },
+  approval: {
+    icon: 'mingcute:warning-line',
+    active: 'border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-700/70 dark:bg-amber-950/40 dark:text-amber-100',
+  },
+  no: {
+    icon: 'mingcute:close-circle-line',
+    active: 'border-red-300 bg-red-50 text-red-900 dark:border-red-800/70 dark:bg-red-950/40 dark:text-red-100',
+  },
+} as const
+
+/** Whether a battery of this many watt-hours can fly, by IATA's limits for passengers. */
+const FlightRules = ({ wh, format }: { wh: number | null; format: (value: number) => string }) => {
+  const t = useTranslation()
+  const rule = wh !== null && wh > 0 ? flightRule(wh) : null
+  return (
+    <ToolPanel title={t('tools.units.flight.title')} icon="mingcute:airplane-line">
+      <div className="flex flex-col gap-3">
+        <p className="text-sm text-gray-700 dark:text-gray-300" aria-live="polite">
+          {rule ? t('tools.units.flight.yours', { wh: format(wh!) }) : t('tools.units.flight.enter')}
+        </p>
+        <ul className="flex flex-col gap-1.5" data-testid="flight-rules">
+          {(['ok', 'approval', 'no'] as const).map((entry) => (
+            <li
+              key={entry}
+              data-rule={entry}
+              data-active={entry === rule || undefined}
+              className={clsxm(
+                'flex items-start gap-2.5 rounded-xl border px-3 py-2 text-sm transition-colors',
+                entry === rule ? FLIGHT_STYLES[entry].active : 'border-gray-100 text-gray-500 dark:border-zinc-800 dark:text-gray-400',
+              )}
+            >
+              <Icon icon={FLIGHT_STYLES[entry].icon} className="mt-0.5 shrink-0 text-base" aria-hidden />
+              <span>{t(`tools.units.flight.${entry}`)}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="text-xs text-gray-500 dark:text-gray-400">{t('tools.units.flight.spare')}</p>
+      </div>
+    </ToolPanel>
   )
 }

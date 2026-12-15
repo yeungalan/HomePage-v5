@@ -41,4 +41,6 @@ export const FLIGHT_ROUTES: FlightRoute[] = [
   { srcIata: 'KUL', dstIata: 'LBJ' },
   { srcIata: 'BKI', dstIata: 'HKG' },
   { srcIata: 'HND', dstIata: 'KOJ' },
+  { srcIata: 'NRT', dstIata: 'CTS' },
+  { srcIata: 'CTS', dstIata: 'WKJ' },
 ];
